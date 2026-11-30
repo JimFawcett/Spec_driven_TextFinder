@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_CSharp_Output.html - C# thread, page 5
+-->
+<head>
+  <title>Spec-Driven C#: Output</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_CSharp_Output.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../CSharp_Spec_driven_TextFinder/CSharp_Spec_driven_Output">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven C#: Output</h2>
+        <h4 class="indent" id="subtitle">137 lines that replace Console.WriteLine and flush on disposal</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Matching.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Output.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Output.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Output.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>CSharp_TextFinder_Output</code>, the sink. It receives fully formed
+          strings, writes each as one line, and adds nothing but the terminator.
+          <ul>
+            <li>
+              Two write methods differing only in what they add, and the placement is the access
+              control - <code>WriteText</code> is on the class rather than the interface, so
+              traversal cannot emit unterminated text.
+            </li>
+            <li>
+              The class is <code>sealed</code>, since a sink whose <code>Output</code> a subclass
+              could override would put the emission order in the hands of a type this specification
+              does not describe.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            C# is the language the parent's line-terminator rule was written for.
+            <code>Console.WriteLine</code> terminates with <code>Environment.NewLine</code>, CRLF on
+            Windows, so the framework's most obvious way to write a line is the one the specification
+            forbids. The rule began in the C++ Output specification, and a cross-document review
+            promoted it to the parent on the C# case before any C# code existed. This component tests
+            that prediction, and the prediction held.
+          </t-b>
+          <t-b>
+            The sink does not use <code>Console.Out</code> at all. It wraps the standard output
+            stream in its own writer, which writes LF and no byte-order mark, so nothing a library
+            loaded later reconfigures can reach this program's output.
+          </t-b>
+          <t-b>
+            The process holds one sink and one buffer. Creating a second sink throws, because two
+            buffers over one stream would reorder output silently and only under load. A private
+            static field holds the rule, where Rust needs a <code>thread_local!</code> and a
+            <code>Cell</code> and C++ has no equivalent rule at all.
+          </t-b>
+          <t-b>
+            A failed write, such as a closed pipe or a full disk, flushes what it can, writes one
+            notice to stderr, and discards everything after. The failure never reaches a caller and
+            never changes the exit code, which reports whether TextFinder could do what it was asked,
+            not whether anyone received the output. The sink catches only the two exception types
+            stream writes document, so a defect in the library does not hide behind an output notice.
+          </t-b>
+          <t-b>
+            The sink performs no flush per line. It flushes when disposed, or on demand through
+            <code>Flush</code>. C# has no destructor that runs at scope exit and a finalizer might
+            never run, so the guarantee moves to the caller, which holds the sink in a
+            <code>using</code> statement. One ordering rule keeps the buffering from reordering
+            output: stdout gets flushed before anything writes to stderr.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Spec_CSharp_TextFinder_Output.md</summary>
+<div class="mdview">
+<h2>Spec_CSharp_TextFinder_Output — Output Library Specification</h2>
+<p>Specification for the <code>CSharp_TextFinder_Output</code> library of the C# TextFinder implementation. It is the output component that <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> §3.4 routes block lines and announcements through, and it implements the <code>IOutput</code> interface defined in <a href="../CSharp_Spec_driven_TextFinder/CSharp_Spec_driven_Dirnav/Spec_CSharp_TextFinder_Dirnav.md" target="_blank">Spec_CSharp_TextFinder_Dirnav.md</a> §4. It inherits structural decisions from <a href="../CSharp_Spec_driven_TextFinder/CSharp_TextFinder_Structure.md" target="_blank">CSharp_TextFinder_Structure.md</a> and is constructed by <a href="../CSharp_Spec_driven_TextFinder/CSharp_Spec_driven_TextFinder_Entry/Spec_CSharp_TextFinder_Entry.md" target="_blank">Spec_CSharp_TextFinder_Entry.md</a>.</p>
+<h3>1. Purpose</h3>
+<p><code>CSharp_TextFinder_Output</code> is the sink. It receives fully formed strings from <code>CSharp_TextFinder_Dirnav</code>, writes each as one line to stdout, and absorbs any write failure so that neither the traversal nor the binary has to reason about it.</p>
+<h3>2. Scope</h3>
+<p>This spec covers only the library. What is emitted, in what form, and under what gating is fixed by Spec_TextFinder.md §3.4 and produced by <code>CSharp_TextFinder_Dirnav</code>; this library chooses none of it.</p>
+<h3>3. Responsibilities</h3>
+<p>The library:</p>
+<ul>
+<li>Is a .NET class library targeting <code>net8.0</code>, written in idiomatic C# with nullable reference types enabled.</li>
+<li>Implements <code>IOutput</code> and its one method.</li>
+<li>Owns the process's only writer over standard output, and accepts the binary's own already-terminated text as well as the traversal's lines, so that one object controls the order everything reaches the stream in.</li>
+<li>Buffers stdout and flushes it when disposed.</li>
+</ul>
+<h3>4. Public Interface</h3>
+<p>Namespace <code>CSharp_TextFinder_Output</code> exports the following:</p>
+<pre><code class="language-csharp">public sealed class StdoutSink : IOutput, IDisposable
+{
+    public StdoutSink();
+
+    public void Output(string text);
+    public void WriteText(string text);
+    public void Flush();
+    public void Dispose();
+}
+</code></pre>
+<p>The class is <code>sealed</code>. Nothing in this project derives from it, and a sink whose <code>Output</code> a subclass could override would put the emission order §3.4 fixes in the hands of a type this specification does not describe.</p>
+<p>The constructor takes no arguments and throws in two cases. It throws <code>InvalidOperationException</code> when a <code>StdoutSink</code> already exists, so that the process holds one sink and one only; §7 records why a second would corrupt the output. And it lets an <code>IOException</code> from <code>Console.OpenStandardOutput</code> propagate, which is the failure of a process started with no usable standard output handle. <code>CSharp_TextFinder_Entry</code> catches both and exits 2, the code Spec_TextFinder.md §3.4 fixes for a failure that is not about the command line, and the failure that section names as its example.</p>
+<p>The one-sink rule is held by a private static <code>bool</code>, cleared by <code>Dispose</code>, so a sink disposed before another is created releases the right to make one. A static mutable field is a smell in general and is the right mechanism here: the thing being guarded is a process-wide resource, one process holds one standard output handle, and the field is read and written on one thread before any other could exist. No lock is taken.</p>
+<p><code>Flush</code> writes the buffer through to stdout. <code>CSharp_TextFinder_Entry</code> calls it at §4 step 6, where a diagnostic on stderr must follow text already written to stdout; nothing else needs it, since §7 flushes on <code>Dispose</code>.</p>
+<p>The type takes no configuration. <code>CSharp_TextFinder_Dirnav</code> formats every line in full before emitting it, so there is nothing left here to parameterize.</p>
+<p>Two methods write, and they differ only in what they add:</p>
+<ul>
+<li><code>Output</code>, the interface method, writes the string it is given followed by the single LF Spec_TextFinder.md §3.4 fixes. It is the method <code>CSharp_TextFinder_Dirnav</code> reaches, and the interface is the only thing that library knows about this one.</li>
+<li><code>WriteText</code> writes the string verbatim, adding nothing. It exists for the help text of Spec_TextFinder.md §5.1 and the option listing of §5.3, which <code>CSharp_TextFinder_Cmdline</code> returns already terminated. It is declared on the class and not on <code>IOutput</code>, so <code>CSharp_TextFinder_Dirnav</code> cannot reach it and cannot emit unterminated text.</li>
+</ul>
+<p>Once constructed, neither method throws and neither reports failure to a caller.</p>
+<h3>5. Destination and Line Termination</h3>
+<p>Output goes to stdout, the destination Spec_TextFinder.md §3.4 names.</p>
+<p>Spec_TextFinder.md §3.4 obliges an implementation to prevent its runtime translating the LF terminator to CRLF. C# is the language that obligation was written for: <code>Console.WriteLine</code> terminates with <code>Environment.NewLine</code>, which is CRLF on Windows, so the framework's most obvious way to write a line is the one this specification forbids. The cross-document review that promoted the rule from the C++ Output specification to the parent named this case as its argument, before any C# code existed.</p>
+<p>The sink therefore owns a <code>StreamWriter</code> over <code>Console.OpenStandardOutput()</code> with three properties fixed here:</p>
+<ul>
+<li><code>NewLine</code> is set to <code>&quot;\n&quot;</code>, so <code>WriteLine</code> emits one LF on every platform.</li>
+<li><code>AutoFlush</code> is <code>false</code>, per §7.</li>
+<li>The encoding is a <code>UTF8Encoding</code> constructed <code>encoderShouldEmitUTF8Identifier: false</code>, so no byte-order mark precedes the first line. <code>Encoding.UTF8</code> is rejected by name: that property's encoding emits a BOM when a <code>StreamWriter</code> opens a stream with it, which would put three bytes on stdout that §3.4 does not fix and that a fixture comparing bytes would see.</li>
+</ul>
+<p><code>Console.Out</code> is not used at all, and neither is <code>Console.Write</code>. The writer this library constructs wraps the standard output stream directly, so nothing the framework configures on <code>Console.Out</code> — its encoding, its newline, its autoflush — reaches this program's output.</p>
+<p><code>Output</code> adds the terminator and nothing else — no prefix, no separator, no trailing content — because the string arrives fully formatted.</p>
+<h3>6. Error Handling</h3>
+<p>A write that fails — a closed pipe, a full disk — sets an internal failed state. On the first such failure the library flushes stdout and then writes the single line <code>output failed</code> to stderr. The flush comes first so that every line already buffered reaches the stream ahead of the notice explaining why the lines stop; it is best-effort, since whatever broke the write may break it too. Thereafter the library discards every string it is given and writes nothing more, to stdout or stderr. The failed state is permanent and one notice is written, not one per discarded line, so a broken pipe does not turn a long search into a long stderr transcript.</p>
+<p>Every write is wrapped against <code>IOException</code> and <code>ObjectDisposedException</code>, the two the framework's stream writes document. A broader <code>catch</code> is not taken: an <code>OutOfMemoryException</code> or a <code>NullReferenceException</code> from this library is a defect in it rather than a stream failure, and swallowing one would hide that defect behind a notice about output.</p>
+<p>The flush performed on <code>Dispose</code> (§7) obeys the same rule. A failure there sets the failed state and writes the one notice, if no earlier failure has already written it, because the final flush is the write most likely to be the first one that fails: it is the only one that must reach the stream, and on a short search it is the only one that reaches it at all. Nothing follows it, so nothing is left to discard.</p>
+<p>The library never lets a failure reach <code>CSharp_TextFinder_Dirnav</code>, which goes on traversing, and never returns a status. A failed write does not affect the exit code, which Spec_CSharp_TextFinder_Entry.md §6 reserves for command-line and startup failures: a run whose output went nowhere still exits 0, the exit code answering whether TextFinder could do what it was asked rather than whether the reader received it.</p>
+<p>The <code>output failed</code> notice is written with <code>Console.Error.Write</code> and an explicit <code>\n</code>, so stderr carries LF here as it does everywhere else in this implementation.</p>
+<h3>7. Buffering and Disposal</h3>
+<p><code>AutoFlush</code> is <code>false</code>, so the <code>StreamWriter</code> defers a write until its buffer fills. With <code>AutoFlush</code> set the writer would flush on every call, and a search emitting many lines would pay one system call per line for nothing.</p>
+<p>No flush is performed per line. The stream is flushed when the sink is disposed, and <code>CSharp_TextFinder_Entry</code> reaches that disposal on every path out of <code>Main</code> by holding the sink in a <code>using</code> statement. <code>Flush</code> (§4) performs the same write on demand, for the one case that needs the buffer drained before the process ends.</p>
+<p>Disposal is the whole of the mechanism, and C# leaves no alternative. The language has no destructor that runs at scope exit, so the C++ destructor and the Rust <code>Drop</code> have no counterpart: a sink that flushed from a finalizer would flush at a time the runtime chooses, and the runtime is free to run no finalizer at all before the process exits. <code>IDisposable</code> plus a <code>using</code> statement in the caller is what makes the flush deterministic, so this library states the requirement and Spec_CSharp_TextFinder_Entry.md §4 discharges it.</p>
+<p><code>Dispose</code> is written to be safe to call twice, since a <code>using</code> statement on a sink already disposed by other means would otherwise fault. A second call flushes nothing and clears nothing.</p>
+<p>The deferral is why the process holds one sink and one only (§4). Two would wrap the same standard output stream with two independent buffers, and their contents would reach the stream in the order the buffers happened to fill rather than the order the lines were written — which would break the emission order Spec_TextFinder.md §3.4 fixes, silently and only under load.</p>
+<p>One rule keeps the deferral from reordering the output: <strong>stdout is flushed before any write to stderr.</strong> This library applies the rule to its own <code>output failed</code> notice (§6), and <code>CSharp_TextFinder_Entry</code> applies it to the diagnostic that follows the option listing on an invalid <code>/r</code> (Spec_CSharp_TextFinder_Entry.md §4 step 6). Because this object owns the only writer over standard output in the process, the binary's help text and option listing pass through <code>WriteText</code>, share this buffer, and reach the stream in the order written; that rule is the only coordination needed.</p>
+<h3>8. Build</h3>
+<p>Per <a href="../CSharp_Spec_driven_TextFinder/CSharp_TextFinder_Structure.md" target="_blank">CSharp_TextFinder_Structure.md</a>:</p>
+<ul>
+<li>.NET class library project <code>CSharp_TextFinder_Output</code>, targeting <code>net8.0</code>.</li>
+<li>References <code>CSharp_TextFinder_Dirnav</code> for the <code>IOutput</code> interface. Nothing references this project except <code>CSharp_TextFinder_Entry</code>, which supplies it as the generic argument to <code>Dirnav</code>.</li>
+<li>Its unit-test project sits under <code>test/</code> and is excluded from this project's compile items.</li>
+</ul>
+<h3>9. Non-Goals</h3>
+<ul>
+<li>The library does not format block lines or announcements, does not know one from the other, does not indent a detail line, and does not apply <code>/h</code>, <code>/n</code>, or <code>/L</code>; all of that is settled before a string reaches it.</li>
+<li>The library does not read files, paths, or the command line.</li>
+<li>The library does not write usage diagnostics; those go to stderr from <code>CSharp_TextFinder_Entry</code>.</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_CSharp_Output.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven C#: Output</h2>
+<p><code>Spec_Driven_Design_CSharp_Output.html</code> cites 7 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Page_Structure.md
+├── Spec_TextFinder.md
+└── CSharp_Spec_driven_TextFinder/
+    ├── CSharp_TextFinder_Structure.md
+    ├── CSharp_Spec_driven_Dirnav/
+    │   └── Spec_CSharp_TextFinder_Dirnav.md
+    ├── CSharp_Spec_driven_Output/
+    │   ├── Spec_CSharp_TextFinder_Output.md
+    │   └── src/
+    │       └── StdoutSink.cs
+    └── CSharp_Spec_driven_TextFinder_Entry/
+        └── Spec_CSharp_TextFinder_Entry.md
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="sink"></a>
+      <h3>1. &nbsp;The Sink</h3>
+      <t-b>
+        <code>CSharp_TextFinder_Output</code> receives fully formed strings from
+        <code>CSharp_TextFinder_Dirnav</code>, writes each as one line to stdout, and absorbs any
+        write failure so that neither the traversal nor the binary has to reason about it.
+      </t-b>
+<pre><code class="language-csharp">public sealed class StdoutSink : IOutput, IDisposable
+{
+    public StdoutSink();
+
+    public void Output(string text);
+    public void WriteText(string text);
+    public void Flush();
+    public void Dispose();
+}</code></pre>
+      <t-b>
+        The class is <code>sealed</code>. Nothing in this project derives from it, and a sink whose
+        <code>Output</code> a subclass could override would put the emission order &sect;3.4 fixes
+        in the hands of a type this specification does not describe. C++ reaches the same place from
+        the other direction, its sink deriving from a base class it may not itself be derived from
+        in practice; Rust has no inheritance to close off.
+      </t-b>
+      <t-b>
+        Two methods write, and they differ only in what they add.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><code>Output</code>, the interface method, writes the string it is given followed by
+            the single LF Spec_TextFinder.md &sect;3.4 fixes. It is the method
+            <code>CSharp_TextFinder_Dirnav</code> reaches, and the interface is the only thing that
+            library knows about this one.</li>
+          <li><code>WriteText</code> writes the string verbatim, adding nothing. It exists for the
+            help text of &sect;5.1 and the option listing of &sect;5.3, which
+            <code>CSharp_TextFinder_Cmdline</code> returns already terminated.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        <code>WriteText</code> is declared on the class and not on <code>IOutput</code>, and that
+        placement is the access control: <code>CSharp_TextFinder_Dirnav</code> holds a
+        <code>TOutput</code> constrained to the interface and can reach only what the interface
+        declares, so it cannot emit unterminated text. Both route through one private
+        <code>Emit(text, terminate)</code>, so the failed-state check and the write have one
+        definition.
+      </t-b>
+      <t-b>
+        The type takes no configuration. <code>CSharp_TextFinder_Dirnav</code> formats every line in
+        full before emitting it - a block's path line, a block's indented detail lines, and every
+        announcement alike - so there is nothing left here to parameterize. The library does not
+        know a block line from an announcement, does not indent a detail line, and does not apply
+        <code>/h</code>, <code>/n</code>, or <code>/L</code>.
+      </t-b>
+      <t-b>
+        Once constructed, neither method throws and neither reports failure to a caller.
+      </t-b>
+
+      <a id="terminator"></a>
+      <h3>2. &nbsp;The Rule Written for This Language</h3>
+      <t-b>
+        Spec_TextFinder.md &sect;3.4 obliges an implementation to prevent its runtime translating
+        the LF terminator to CRLF. C# is the language that obligation was written for.
+        <code>Console.WriteLine</code> terminates with <code>Environment.NewLine</code>, which is
+        CRLF on Windows, so the framework's most obvious way to write a line is the one the
+        specification forbids.
+      </t-b>
+      <t-b>
+        The rule did not start in the parent. It lived in the
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Output.html">C++ Output specification</a>
+        for several turns, binding C++ alone, and the cross-document review promoted it to
+        Spec_TextFinder.md &sect;3.4 with the C# case as its argument - before any C# code existed.
+        This component is where that prediction gets tested, and it held.
+      </t-b>
+      <t-b>
+        The sink owns a <code>StreamWriter</code> over <code>Console.OpenStandardOutput()</code>
+        with three properties fixed by the specification rather than left to the code:
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong><code>NewLine</code> is <code>"\n"</code></strong>, so
+            <code>WriteLine</code> emits one LF on every platform.</li>
+          <li><strong><code>AutoFlush</code> is <code>false</code></strong>, per Section 5.</li>
+          <li><strong>The encoding is a <code>UTF8Encoding</code> constructed
+            <code>encoderShouldEmitUTF8Identifier: false</code></strong>, so no byte-order mark
+            precedes the first line. <code>Encoding.UTF8</code> is rejected by name: that
+            property's encoding emits a BOM when a <code>StreamWriter</code> opens a stream with it,
+            which would put three bytes on stdout that &sect;3.4 does not fix and that a fixture
+            comparing bytes would see.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        <code>Console.Out</code> is not used at all, and neither is <code>Console.Write</code>. The
+        writer this library constructs wraps the standard output stream directly, so nothing the
+        framework configures on <code>Console.Out</code> - its encoding, its newline, its autoflush
+        - reaches this program's output. That is a stronger position than configuring
+        <code>Console.Out</code> would give, since a library loaded later could reconfigure it.
+      </t-b>
+      <t-b>
+        One requirement, four implementations, four mechanisms: C++ calls
+        <code>_setmode(1, _O_BINARY)</code> and throws if it fails; Rust does nothing at all, its
+        standard output performing no translation on any platform; Python wraps the byte stream
+        beneath the writer the interpreter gave it; C# replaces the writer. The
+        <a target="_blank" href="Spec_Driven_Design_CSharp_Testing.html">integration suite</a>
+        checks the bytes rather than the characters, and finds no CR and no BOM.
+      </t-b>
+      <t-b>
+        <code>Output</code> adds the terminator and nothing else - no prefix, no separator, no
+        trailing content - because the string arrives fully formatted.
+      </t-b>
+
+      <a id="onesink"></a>
+      <h3>3. &nbsp;One Sink, One Buffer</h3>
+      <t-b>
+        The constructor throws <code>InvalidOperationException</code> when a
+        <code>StdoutSink</code> already exists, so the process holds one sink and one only. It also
+        lets an <code>IOException</code> from <code>Console.OpenStandardOutput</code> propagate,
+        which is the failure of a process started with no usable standard output handle.
+        <code>CSharp_TextFinder_Entry</code> catches both and exits 2, the code &sect;3.4 fixes for
+        a failure that is not about the command line.
+      </t-b>
+      <t-b>
+        The reason for the rule is the buffer of Section 5. Two sinks would wrap the same standard
+        output stream with two independent buffers, and their contents would reach the stream in the
+        order the buffers happened to fill rather than the order the lines were written - which
+        would break the emission order &sect;3.4 fixes, silently and only under load. A rule against
+        a second sink is cheaper to enforce than a defect that appears only on long searches.
+      </t-b>
+      <t-b>
+        The rule is held by a private static <code>bool</code>, cleared by <code>Dispose</code>, so
+        a sink disposed before another is created releases the right to make one. A static mutable
+        field is a smell in general and the specification argues that it is right here: the thing
+        being guarded is a process-wide resource, one process holds one standard output handle, and
+        the field is read and written on one thread before any other could exist. No lock is taken.
+      </t-b>
+      <t-b>
+        Rust reaches the same conclusion through a <code>thread_local!</code> <code>Cell</code>,
+        which it needs because a plain <code>static</code> there must be <code>Sync</code>. C#
+        places no such bound on a static field, so the same rule costs one field here and two
+        constructs there. C++ has no equivalent rule at all, its sink being a local of
+        <code>main</code> that nothing else constructs.
+      </t-b>
+      <t-b>
+        <code>CSharp_TextFinder_Entry</code> builds exactly one sink, so its own code cannot provoke
+        the exception. It handles the case because a constructor with a failure mode that callers
+        ignore is a constructor whose failure mode will eventually be reached, and because that
+        exception is what gives exit code 2 a path in this implementation at all.
+      </t-b>
+
+      <a id="errors"></a>
+      <h3>4. &nbsp;Error Handling</h3>
+      <t-b>
+        A write that fails - a closed pipe, a full disk - sets an internal failed state. On the
+        first such failure the library flushes stdout and then writes the single line
+        <code>output failed</code> to stderr. Thereafter it discards every string it is given and
+        writes nothing more, to stdout or stderr.
+      </t-b>
+      <t-b>
+        Three properties of that sequence are stated in the specification rather than left to the
+        code.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>The flush comes first</strong>, so every line already buffered reaches the
+            stream ahead of the notice explaining why the lines stop. It is best-effort: whatever
+            broke the write may break it too, and that inner flush is itself wrapped.</li>
+          <li><strong>The failed state is permanent.</strong> One notice, not one per discarded
+            line, which is what keeps a broken pipe from turning a long search into a long stderr
+            transcript.</li>
+          <li><strong>The failure reaches no caller.</strong> The library never throws after
+            construction, never returns a status, and never lets the failure reach
+            <code>CSharp_TextFinder_Dirnav</code>, which goes on traversing.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Every write is wrapped against <code>IOException</code> and
+        <code>ObjectDisposedException</code>, the two the framework's stream writes document, and
+        the specification refuses a broader <code>catch</code> in as many words: an
+        <code>OutOfMemoryException</code> or a <code>NullReferenceException</code> from this library
+        is a defect in it rather than a stream failure, and swallowing one would hide that defect
+        behind a notice about output. The two types are named in one predicate,
+        <code>IsWriteFailure</code>, used from every catch filter in the file.
+      </t-b>
+      <t-b>
+        A method returning <code>void</code> where the operation returns a status is usually worth
+        questioning, and here it is the interface the structure document asked for. The
+        <code>IOutput</code> method returns nothing, so absorbing the failure is the contract; the
+        alternative is an interface method returning a status and a traversal that must decide what
+        to do about a sink it was given rather than chose.
+      </t-b>
+      <t-b>
+        The flush performed on <code>Dispose</code> obeys the same rule, and the specification names
+        that case separately for a reason: the final flush is the write most likely to be the first
+        one that fails, being the only one that must reach the stream and, on a short search, the
+        only one that reaches it at all. Nothing follows it, so nothing is left to discard.
+      </t-b>
+      <t-b>
+        A failed write does not affect the exit code, which the Entry specification reserves for
+        command-line and startup failures. A run whose output went nowhere still exits 0: the exit
+        code answers whether TextFinder could do what it was asked, not whether the reader received
+        it.
+      </t-b>
+      <t-b>
+        The notice is written with <code>Console.Error.Write</code> and an explicit
+        <code>\n</code>, so stderr carries LF here as it does everywhere else in this
+        implementation.
+      </t-b>
+
+      <a id="disposal"></a>
+      <h3>5. &nbsp;Buffering and Disposal</h3>
+      <t-b>
+        <code>AutoFlush</code> is <code>false</code>, so the <code>StreamWriter</code> defers a
+        write until its buffer fills. With <code>AutoFlush</code> set the writer would flush on
+        every call, and a search emitting 92 lines - the count invocation 2 of the
+        <a target="_blank" href="Spec_Driven_Design_CSharp_Demonstration.html">demonstration</a>
+        reports - would pay 92 system calls for nothing.
+      </t-b>
+      <t-b>
+        No flush is performed per line. The stream is flushed when the sink is disposed, and
+        <code>Flush</code> performs the same write on demand, for the one case that needs the buffer
+        drained before the process ends.
+      </t-b>
+      <t-b>
+        Disposal is the whole of the mechanism, and C# leaves no alternative. The language has no
+        destructor that runs at scope exit, so the C++ implementation's reliance on one and the Rust
+        implementation's on <code>Drop</code> have no counterpart here. A sink that flushed from a
+        finalizer would flush at a time the runtime chooses, and the runtime is free to run no
+        finalizer at all before the process exits - which on a short search would mean losing the
+        whole output.
+      </t-b>
+      <t-b>
+        That moves the guarantee out of this type and into its caller, and both specifications say
+        so on their own side. This one states the requirement and records that the type cannot
+        enforce it alone; Spec_CSharp_TextFinder_Entry.md &sect;4 discharges it with a
+        <code>using</code> statement covering the rest of <code>Main</code>. The
+        <a target="_blank" href="Spec_Driven_Design_CSharp_Entry.html">Entry page</a> covers why the
+        construction sits outside that statement.
+      </t-b>
+      <t-b>
+        <code>Dispose</code> is written to be safe to call twice, since a <code>using</code>
+        statement on a sink already disposed by other means would otherwise fault. A second call
+        flushes nothing and clears nothing. The unit suite asserts it, because the property is one a
+        later edit could remove without any other test noticing.
+      </t-b>
+      <t-b>
+        One rule keeps the deferral from reordering the output:
+      </t-b>
+      <t-b>
+        <strong>stdout is flushed before any write to stderr.</strong>
+      </t-b>
+      <t-b>
+        This library applies the rule to its own <code>output failed</code> notice, and
+        <code>CSharp_TextFinder_Entry</code> applies it to the diagnostic that follows the option
+        listing on an invalid <code>/r</code>. Invocation 10 of the demonstration is that case: nine
+        listing lines on stdout, then two diagnostic lines on stderr, in that order.
+      </t-b>
+      <t-b>
+        Because this object owns the only writer over standard output in the process, the binary's
+        help text and option listing pass through <code>WriteText</code> rather than through a
+        writer of their own. They therefore share this buffer and reach the stream in the order
+        written, and the ordering rule above is the only coordination needed.
+      </t-b>
+
+      <a id="source"></a>
+      <h3>6. &nbsp;Source</h3>
+      <t-b>
+        <code>StdoutSink.cs</code> in full. At 137 lines it makes the smallest of the three
+        libraries, and the ratio to its 109-line specification is the point of the component: a sink
+        that does one thing can be specified exhaustively.
+      </t-b>
+      <h5 class="indent">src/StdoutSink.cs</h5>
+<pre><code class="language-csharp">// StdoutSink.cs - the process's one stdout writer, per Spec_CSharp_TextFinder_Output.md
+
+using System.Text;
+using CSharp_TextFinder_Dirnav;
+
+namespace CSharp_TextFinder_Output;
+
+// §4: sealed, so no subclass can override the emission order Spec_TextFinder.md §3.4 fixes.
+public sealed class StdoutSink : IOutput, IDisposable
+{
+    // §4: the one-sink rule. A static field needs no lock here: one process holds one
+    // standard output handle, and this is read and written on one thread before any
+    // other could exist. Rust needs a thread_local Cell for the same rule because a
+    // plain static there must be Sync; C# places no such bound on a static field.
+    private static bool _taken;
+
+    private readonly StreamWriter _writer;
+    private bool _failed;
+    private bool _disposed;
+
+    public StdoutSink()
+    {
+        if (_taken)
+        {
+            throw new InvalidOperationException("a StdoutSink already exists");
+        }
+
+        // §5: Console.WriteLine terminates with Environment.NewLine, CRLF on Windows, so
+        // this writer is built over the standard output stream with NewLine fixed to LF.
+        // Encoding.UTF8 would emit a byte-order mark; this encoding does not.
+        Stream standardOutput = Console.OpenStandardOutput();
+        _writer = new StreamWriter(standardOutput, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false))
+        {
+            AutoFlush = false,
+            NewLine = "\n",
+        };
+
+        _taken = true;
+    }
+
+    // §4: the interface method. The string, then the single LF §3.4 fixes.
+    public void Output(string text) =&gt; Emit(text, terminate: true);
+
+    // §4: declared on the class and not on IOutput, so Dirnav cannot emit unterminated text.
+    public void WriteText(string text) =&gt; Emit(text, terminate: false);
+
+    // §7: for the one case that needs the buffer drained before the process ends.
+    public void Flush()
+    {
+        if (_failed || _disposed) return;
+
+        try
+        {
+            _writer.Flush();
+        }
+        catch (Exception e) when (IsWriteFailure(e))
+        {
+            Fail();
+        }
+    }
+
+    // §7: disposal is the whole of the flush mechanism. C# has no scope-exit destructor,
+    // and a finalizer may never run, so the caller's using statement carries the guarantee.
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+
+        if (!_failed)
+        {
+            try
+            {
+                _writer.Flush();
+            }
+            catch (Exception e) when (IsWriteFailure(e))
+            {
+                // §6: the final flush is the write most likely to be the first that fails.
+                _failed = true;
+                Console.Error.Write("output failed\n");
+            }
+        }
+
+        try
+        {
+            _writer.Dispose();
+        }
+        catch (Exception e) when (IsWriteFailure(e))
+        {
+            // Dispose flushes again; the notice above already reported the failure.
+        }
+
+        _taken = false;
+    }
+
+    private void Emit(string text, bool terminate)
+    {
+        if (_failed || _disposed) return;
+
+        try
+        {
+            if (terminate)
+            {
+                _writer.WriteLine(text);
+            }
+            else
+            {
+                _writer.Write(text);
+            }
+        }
+        catch (Exception e) when (IsWriteFailure(e))
+        {
+            Fail();
+        }
+    }
+
+    // §6: flush first, then one notice, then discard everything after. The flush is
+    // best-effort, since whatever broke the write may break it too.
+    private void Fail()
+    {
+        _failed = true;
+
+        try
+        {
+            _writer.Flush();
+        }
+        catch (Exception e) when (IsWriteFailure(e))
+        {
+        }
+
+        Console.Error.Write("output failed\n");
+    }
+
+    // §6: the two the framework's stream writes document. A broader catch would hide a
+    // defect in this library behind a notice about output.
+    private static bool IsWriteFailure(Exception e) =&gt;
+        e is IOException or ObjectDisposedException;
+}</code></pre>
+      <t-b>
+        <code>Dispose</code> repeats the failure handling rather than calling <code>Fail</code>,
+        because <code>Fail</code> flushes first and the flush is what has just been attempted. The
+        duplication is four lines and the alternative is a flush of a buffer that was reported
+        unwritable one statement earlier. The <code>_writer.Dispose()</code> that follows is wrapped
+        for the same reason: it flushes again, and by then the notice has already been written.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>7. &nbsp;Prompt Records</h3>
+      <t-b>
+        This page carries none. Page_Structure.md &sect;8 assigns it
+        <code>Prompts_Spec_CSharp_TextFinder_Output.md</code> and its <code>Fix</code> companion,
+        and neither was written: this thread produced one record covering every turn, and it sits on
+        the <a target="_blank" href="Spec_Driven_Design_CSharp_Process.html">Process page</a>, whose
+        Section 3.2 traces the terminator rule from the C++ specification through the parent to this
+        component.
+      </t-b>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#sink">the sink</a></menu-elem>
+        <menu-elem class="secElem"><a href="#terminator">the terminator rule</a></menu-elem>
+        <menu-elem class="secElem"><a href="#onesink">one sink</a></menu-elem>
+        <menu-elem class="secElem"><a href="#errors">error handling</a></menu-elem>
+        <menu-elem class="secElem"><a href="#disposal">buffering and disposal</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenCSharpPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 5, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

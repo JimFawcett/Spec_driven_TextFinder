@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Cpp_Demonstration.html - C++ thread, page 7
+-->
+<head>
+  <title>Spec-Driven C++: Demonstration</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Cpp_Demonstration.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Cpp_Spec_driven_TextFinder">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven C++: Demonstration</h2>
+        <h4 class="indent" id="subtitle">the built executable run against this project's own tree, 2026-09-24</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Demonstration.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Demonstration.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Demonstration.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page shows the C++ executable run against this project's own tree, in the 11
+          invocations the page structure fixes.
+          <ul>
+            <li>
+              Every block below is captured output. Nothing is paraphrased, reconstructed from the
+              specification, or edited after capture.
+            </li>
+            <li>
+              Each block takes the same six parts - purpose, echoed command line, at most 14
+              output lines, the run summary when the excerpt withheld it, stderr lines, and the
+              total line count with the exit code.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            All four implementations' demonstration drivers run the same invocation set against this
+            project's own tree. The invocations walk through the program's behavior: the bare
+            command line that lists the defaults, the default expression, searches with and without
+            line numbers and matched text, path-only results, a search limited to one directory
+            level, announcements with the resolved option set, two roots, a root that cannot be
+            opened, a malformed expression, and the help text.
+          </t-b>
+          <t-b>
+            The set is chosen so a reader can compare this capture against another implementation's.
+            <ul class="tight">
+              <li>Every pattern stays inside the portable regular-expression subset, and none of the
+                patterns that match turns on which engine an implementation uses.</li>
+              <li>A pattern naming one language's construct appears only in an invocation rooted
+                where that language's files sit.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            The page separates what must agree across implementations - exit codes, fixed text, and
+            the paths and run summary of the one search where every implementation selects the same
+            files - from what belongs to each run alone. Each language's extension list includes the
+            sources of the languages before it, so the C++ run selects the fewest files, and every
+            path it reports appears in the other three captures.
+          </t-b>
+          <t-b>
+            The capture is dated because seven of the 11 invocations count files in this project:
+            their output moves when a document is added or removed, and the run summary moves with
+            it in every invocation that traverses. A page whose counts disagree with a fresh run is
+            stale rather than wrong, and recapturing takes one command. When new documents moved the
+            one block comparable across implementations, all four implementations were recaptured
+            over one tree state, and this capture replaced the earlier one rather than standing
+            beside it.
+          </t-b>
+          <t-b>
+            The page closes with the demonstration source and its prompt record, whose own capture
+            predates the two-level block form and stays as evidence of how a capture goes stale.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Cpp_Demonstration.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven C++: Demonstration</h2>
+<p><code>Spec_Driven_Design_Cpp_Demonstration.html</code> cites 37 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Important_Notes.md
+├── Page_Structure.md
+├── Project_Tree.md
+├── Prompts_Fix_Constitution.md
+├── Prompts_Fix_Spec_TextFinder.md
+├── Prompts_Page_Structure.md
+├── Prompts_Spec_TextFinder.md
+├── README.md
+├── Spec_TextFinder.md
+├── Text_Tone.md
+└── Cpp_Spec_driven_TextFinder/
+    ├── Cpp_TextFinder_Structure.md
+    ├── Prompts_Build_Cpp_TextFinder.md
+    ├── Prompts_Cpp_Spec_driven_TextFinder_Tests.md
+    ├── Prompts_Final_Tweaks_TextFinder.md
+    ├── run_demo.bat
+    ├── Cpp_Spec_driven_Cmdline/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Cmdline.md
+    │   ├── Spec_Cpp_TextFinder_Cmdline.md
+    │   └── src/
+    │       ├── Cpp_TextFinder_Cmdline_TestDriver.cpp
+    │       ├── Cpp_TextFinder_Cmdline_UnitTest.ixx
+    │       └── Cpp_TextFinder_Cmdline.ixx
+    ├── Cpp_Spec_driven_Dirnav/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Dirnav.md
+    │   ├── Spec_Cpp_TextFinder_Dirnav.md
+    │   └── src/
+    │       ├── Cpp_TextFinder_Dirnav_TestDriver.cpp
+    │       ├── Cpp_TextFinder_Dirnav_UnitTest.ixx
+    │       └── Cpp_TextFinder_Dirnav.ixx
+    ├── Cpp_Spec_driven_Output/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Output.md
+    │   ├── Spec_Cpp_TextFinder_Output.md
+    │   └── src/
+    │       ├── Cpp_TextFinder_Output_UnitTest.ixx
+    │       └── Cpp_TextFinder_Output.ixx
+    ├── Cpp_Spec_driven_TextFinder_Entry/
+    │   └── Prompts_Spec_Cpp_TextFinder_Entry.md
+    └── src/
+        ├── Cpp_TextFinder_Demo_Driver.cpp
+        ├── Cpp_TextFinder_Demo.ixx
+        └── Cpp_TextFinder_IntegrationTest.ixx
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="what"></a>
+      <h3>1. &nbsp;What the Demonstration Runs</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Demo.ixx</code> runs the built executable against this project's own
+        tree, rooted at <code>Spec_driven_TextFinder/</code>, and shows the 11 invocations
+        Page_Structure.md &sect;7.1 fixes. Seven of them supply
+        <code>-P . -p "md, ixx, cpp"</code>, so each search covers the project's documents together
+        with the C++ sources; the other four are the bare command line of invocation 1 and three of
+        this implementation's own - one rooted in two of its component directories, one in its
+        structure document, and one asking for help.
+      </t-b>
+      <t-b>
+        Every block below is captured output. Nothing on this page is paraphrased, reconstructed
+        from the specification, or edited after capture, per Page_Structure.md &sect;7.3. The
+        capture is dated, and Section 5 says what that means for a reader comparing it against a
+        fresh run.
+      </t-b>
+      <t-b>
+        Each block takes the same six parts, per Page_Structure.md &sect;7.2: the purpose in one
+        or two lines, the command line echoed as <code>$ &lt;executable&gt; &lt;arguments&gt;</code>,
+        at most 14 output lines followed by a <code>... N more</code> line where <code>N</code> is
+        the number withheld, the run summary of Spec_TextFinder.md &sect;3.6 when that excerpt
+        withheld it, each stderr line prefixed <code>[stderr]</code>, and the total line count with
+        the exit code. The count is of the whole run rather than of the excerpt, so <code>N</code>
+        plus 14 equals it whenever a <code>... N more</code> line appears.
+      </t-b>
+      <t-b>
+        The fifth part is the newest and exists because of where &sect;3.6 puts its line. The
+        summary is the last thing a traversing run writes, so on every invocation emitting more
+        than 14 lines the excerpt ends before reaching it, and a block that stopped there would
+        withhold the one line reporting what the run reached. It is shown after the
+        <code>... N more</code> line and counted among the lines that line withholds.
+      </t-b>
+      <t-b>
+        A divergence this page carried for several revisions has been retired. &sect;7.1 fixed a set
+        of six invocations while this driver ran eight, and the table now fixes eleven - the set
+        all four drivers run. This driver gained the three it lacked: two roots, an unopenable
+        root, and the help text. The blocks below are still what the executable actually produced,
+        since &sect;7.3 forbids reconstructing a result from a document.
+      </t-b>
+      <t-b>
+        Two rules govern which patterns a demonstration may use, and this set satisfies both.
+        Every pattern stays inside the portable subset of Spec_TextFinder.md &sect;6.1, and none of
+        the patterns that match uses <code>.</code>, a character class, or a class escape, so none
+        turns on which engine an implementation names. And a pattern naming a construct of one
+        language appears only where it searches that language: invocations 1 through 7 draw on
+        <code>too large</code>, an announcement &sect;3.4 fixes, and
+        <code>Spec_TextFinder.md</code>, a document every implementation searches, while
+        <code>^export </code> and <code>import</code> are confined to invocations 8 and 9, whose
+        roots hold C++ files and nothing else.
+      </t-b>
+
+      <a id="header"></a>
+      <h3>2. &nbsp;The Header</h3>
+      <t-b>
+        The driver writes four fields before the first block: the date of the capture, the platform
+        path of the executable, the search root, and the extension list. This is the whole of the
+        header. &sect;7.2 once called for a fifth naming the platform, and named four; it now calls
+        for the four every driver writes, and leaves the platform to the prose that needs it.
+      </t-b>
+<pre><code class="language-text">Cpp_TextFinder demonstration
+  date:       2026-09-24
+  executable: C:/github/JimFawcett/NewSite/Code/Projects/Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder/build/Cpp_Spec_driven_TextFinder_Entry/Cpp_TextFinder.exe
+  root:       C:/github/JimFawcett/NewSite/Code/Projects/Spec_driven_TextFinder
+  extensions: "md, ixx, cpp"</code></pre>
+      <t-b>
+        The date comes from <code>std::chrono::current_zone()</code> rather than UTC, which would
+        read as the previous day late in the evening. The executable and the root are compiled in
+        by CMake and can be overridden by two optional arguments, so the same driver can be pointed
+        at another build or another tree.
+      </t-b>
+
+      <a id="blocks"></a>
+      <h3>3. &nbsp;The Eleven Blocks</h3>
+
+      <a id="block1"></a>
+      <h4>3.1 &nbsp;No Switch at All</h4>
+      <t-b>
+        The bare command line of Spec_TextFinder.md &sect;3.1. It names no work, so
+        <code>Cpp_TextFinder</code> lists the options a real invocation would start from and exits
+        0 without traversing. Look for the <code>/v</code> line: it reads <code>false</code>,
+        because this listing reports an option set in which <code>/v</code> was never set.
+      </t-b>
+<pre><code class="language-text">1. No switch at all. The command line names no work, so Cpp_TextFinder lists the
+   options a real invocation would start from and exits 0 (Spec_TextFinder.md §3.1).
+  $ Cpp_TextFinder
+
+      /P .
+      /p
+      /r .
+      /s true
+      /h true
+      /v false
+      /H false
+      /n false
+      /L false
+
+  9 line(s), exit 0</code></pre>
+      <t-b>
+        Nine lines, matching the nine &sect;5.3 fixes, in &sect;5 table order. The
+        <code>/p</code> line carries no value and no trailing space, which is the rule that lets
+        this text serve as a test fixture.
+      </t-b>
+
+      <a id="block2"></a>
+      <h4>3.2 &nbsp;The Default Expression</h4>
+      <t-b>
+        The no-content case of &sect;3.3: the default <code>/r</code> of <code>.</code> with
+        neither <code>/n</code> nor <code>/L</code> needs no file content, so every selected file
+        of non-zero size is reported by its path line alone and none of them is opened.
+      </t-b>
+<pre><code class="language-text">2. Default expression. The default /r of . with no /n or /L needs no file content,
+   so each selected file is reported by its path line alone (Spec_TextFinder.md §3.3).
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp"
+
+      Constitution.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_TestDriver.cpp
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_TestDriver.cpp
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+      ... 58 more
+      accessed 71 files, 58 directories
+
+  72 line(s), exit 0</code></pre>
+      <t-b>
+        72 lines for 71 selected files, the extra one being the run summary. What the count alone
+        does not show is that this invocation performed no reads: the size test ran on filesystem
+        metadata and nothing else, which is why this is the fastest of the 11 and why a binary file
+        among these paths would be reported rather than skipped.
+      </t-b>
+      <t-b>
+        <code>accessed 71 files, 58 directories</code> is the arithmetic of the no-content case laid
+        bare: every selected file matched, so the file count equals the number of path lines above
+        it. A zero-length file would break that equality - counted but blockless - and this tree
+        holds none among these extensions.
+      </t-b>
+
+      <a id="block3"></a>
+      <h4>3.3 &nbsp;The Two-Level Block</h4>
+      <t-b>
+        The block form of &sect;3.4 with both optional fields on: a path written once, then an
+        indented detail line per match carrying the line number and the line's text. The pattern
+        <code>too large</code> is one of the four announcements the specification fixes, so it
+        appears as a literal in the documents and in the sources of every implementation.
+      </t-b>
+<pre><code class="language-text">3. The two-level block of §3.4: a path written once, then an indented detail line
+   per match carrying the line number and the line's text.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "too large" -n true -L true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+        73 - [Spec_TextFinder.md](../../Spec_TextFinder.md) gained: symlink and non-file/non-directory root handling in §3.2; the three admission tests in §3.3 — 10 MB, no NUL byte, valid UTF-8 — with whole-file reading justified by "skipped entirely rather than searched in part"; path rendering and a four-row announcement table in §3.4 (`searched`, `skipped`, `too large`, `cannot open`) with the `/h` gating; the dotfile rule, extension case-sensitivity, the non-empty-regex requirement, and the new `/h` meaning across the `/p`, `/r`, and `/h` rows of §5; an empty-`/r` row in §5.2; and the NUL test named in §7.
+        80 - - **`too large` and `cannot open` ignore `/h`; `searched` and `skipped` obey it.** Item 6 suppressed announcements but item 3 wanted failures visible; silencing a 10 MB skip under the default would hide requested work that did not happen.
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+        84 - No file announcement accompanies that block. `searched` reports a file that was read and matched nothing and `skipped` reports one a content test rejected, and in this case neither happened — every selected file matches — so the library emits neither, whatever `/h` says. A selected file of zero size produces no block and draws no announcement either. The size test still runs on filesystem metadata, so a file above the limit still draws the error announcement `too large`, and one whose metadata cannot be read still draws `cannot open`.
+        117 - The file count is incremented in the one place a file is examined: immediately after the `/p` test of §6 admits it and before its size is taken. Everything §3.6 excludes is therefore excluded by construction rather than by a second test — an entry refused by `/p`, a symbolic link, an entry beneath a pruned directory, an entry whose name will not render, and an entry that is neither a regular file nor a directory all fail or bypass that test and never reach the increment, though the last two draw `cannot open` on the way past. A file admitted and then announced `too large` or `cannot open` is counted, the increment standing ahead of both.
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+        264 -         if (size &gt; sizeLimit) { emit("too large " + displayPath(file)); return; }
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+        315 -     check.equal(relative(search(root / "big.txt", commands), root), "too large big.txt",
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+        33 - 1. Parent §3.4 contradicted itself in consecutive sentences — "under the default /h `true` no file announcement appears and the output holds match records alone," then "`too large` and `cannot open` are emitted whatever /h says." Both are file announcements.
+        58 - &gt; 1. treat "too large" and "cannot open" as error announcements not file announcements.  Make any name changes appropriate to this new definition
+        78 - Parent §3.4 now distinguishes **file announcements** — `searched` and `skipped`, gated on `/h` — from **error announcements** — `too large` and `cannot open`, emitted whatever `/h` says — in separate tables, which retires the self-contradiction: under the default the output holds match records and error announcements. The new names propagated to the `/h` row, the §5.1 help text, Dirnav §5 rule 6 and §8, and Entry's diagnostics section. Parent §3.4 also gained the terminator rule moved out of the Output spec: a single LF for every record and announcement on every platform, with implementations obliged to stop their runtime translating it.
+      ... 75 more
+      accessed 71 files, 58 directories
+
+  89 line(s), exit 0</code></pre>
+      <t-b>
+        89 lines over 18 files: 18 path lines, 70 detail lines, and the run summary. The first path
+        carries two detail lines, 73 and 80, and appears once - the whole point of the two-level
+        form. Line 117 of <code>Spec_Cpp_TextFinder_Dirnav.md</code> is &sect;8.1 of that
+        specification describing where the file count is incremented, which is the demonstration
+        finding the rule that produced its own last line.
+      </t-b>
+
+      <a id="block4"></a>
+      <h4>3.4 &nbsp;The Same Search with /L false</h4>
+      <t-b>
+        The same 89 lines with the text field off, leaving the line number alone on each detail
+        line - the same 18 files, the same 70 matches, and the same two counts in the summary.
+        Comparing this block against the one above it isolates what <code>/L</code> controls, and
+        the summary's staying put shows what it does not: <code>/n</code> and <code>/L</code> select
+        what a detail line carries, not what the run reached.
+      </t-b>
+<pre><code class="language-text">4. The same search with /L false, leaving the line number alone on each detail line.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "too large" -n true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+        73
+        80
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+        84
+        117
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+        264
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+        315
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+        33
+        58
+        78
+      ... 75 more
+      accessed 71 files, 58 directories
+
+  89 line(s), exit 0</code></pre>
+      <t-b>
+        The line count is identical, 89, and every path and every number is the same. Only the
+        bytes after each number changed, which is what "the fields <code>/n</code> and
+        <code>/L</code> select" means in practice: the gating chooses fields, not matches.
+      </t-b>
+
+      <a id="block5"></a>
+      <h4>3.5 &nbsp;Path-Only Blocks</h4>
+      <t-b>
+        Which documents cite the parent specification. Neither <code>/n</code> nor <code>/L</code>,
+        so every block is its path line and evaluation of each file stops at its first match. The
+        pattern escapes the dot - <code>Spec_TextFinder\.md</code> - so the expression stays inside
+        the &sect;6.1 subset and matches a literal filename rather than any character.
+      </t-b>
+<pre><code class="language-text">5. Which documents cite the parent specification. Neither /n nor /L, so every block
+   is its path line and no path is written twice.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "Spec_TextFinder\.md"
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output.ixx
+      ... 43 more
+      accessed 71 files, 58 directories
+
+  57 line(s), exit 0</code></pre>
+      <t-b>
+        57 lines for 56 files. No path is written twice, and no file announcement appears: under
+        the default <code>/h true</code>, the 15 selected files that matched nothing contribute
+        nothing at all. Block 3.7 turns that off and shows them. The summary reports the same
+        <code>accessed 71 files, 58 directories</code> as 3.2, since the same files were examined
+        whatever the expression found in them - which is how a reader can tell from this block alone
+        that 15 files were hidden rather than never reached.
+      </t-b>
+
+      <a id="block6"></a>
+      <h4>3.6 &nbsp;One Level Deep</h4>
+      <t-b>
+        The same search with <code>-s false</code>, which searches the files directly within the
+        root and enters no subdirectory.
+      </t-b>
+<pre><code class="language-text">6. The same search one level deep, /s false entering no subdirectory.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "Spec_TextFinder\.md" -s false
+
+      Important_Notes.md
+      Page_Structure.md
+      Project_Tree.md
+      Prompts_Fix_Constitution.md
+      Prompts_Fix_Spec_TextFinder.md
+      Prompts_Page_Structure.md
+      Prompts_Spec_TextFinder.md
+      README.md
+      Text_Tone.md
+      accessed 14 files, 1 directories
+
+  10 line(s), exit 0</code></pre>
+      <t-b>
+        Ten lines: nine documents at the project root and the summary, with none of the C++
+        sources that appeared in 3.5. Every path here lacks a <code>/</code>, which is the visible
+        signature of a one-level search. The result also shows the root of <code>.</code>
+        contributing no leading <code>./</code>, per &sect;3.4.
+      </t-b>
+      <t-b>
+        <code>accessed 14 files, 1 directories</code> is the clearest statement on this page of what
+        <code>-s false</code> does: one directory read, no descent. It is also the one count on this
+        page that every implementation reports alike, since all four select the same 14 documents
+        at the project root - which Section 4 makes the strongest row of its comparable column.
+      </t-b>
+
+      <a id="block7"></a>
+      <h4>3.7 &nbsp;Announcements and the Resolved Option Set</h4>
+      <t-b>
+        <code>-h false</code> adds a line for each file that matched nothing - the files 3.5 left
+        silent - alongside the listing <code>-v true</code> writes ahead of the search.
+      </t-b>
+<pre><code class="language-text">7. /h false adds a line for each file that matched nothing - the files case 5 left
+   silent - alongside the resolved option set from /v true.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "Spec_TextFinder\.md" -h false -v true
+
+      /P .
+      /p md, ixx, cpp
+      /r Spec_TextFinder\.md
+      /s true
+      /h false
+      /v true
+      /H false
+      /n false
+      /L false
+      searched Constitution.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      ... 67 more
+      accessed 71 files, 58 directories
+
+  81 line(s), exit 0</code></pre>
+      <t-b>
+        81 lines against 3.5's 57: nine listing lines plus 15 <code>searched</code> announcements
+        added to the same 56 paths and the same summary. The listing's <code>/r</code> line carries
+        the expression verbatim as typed, backslash included, and its <code>/h</code> and
+        <code>/v</code> lines report the values that produced this output.
+        <code>searched Constitution.md</code> is the first line after the listing, which shows
+        announcements interleaved with blocks in traversal order rather than collected at the end.
+      </t-b>
+      <t-b>
+        This is the one block where &sect;3.4's partition can be checked against the program's own
+        count rather than against another block. Under <code>-h false</code> every examined file
+        appears exactly once, so the 56 paths plus the 15 announcements must equal the 71 the
+        summary reports - and they do. The summary is not an announcement and takes no part in that
+        partition; it reports the total the two sides add up to.
+      </t-b>
+
+      <a id="block8"></a>
+      <h4>3.8 &nbsp;Two Roots</h4>
+      <t-b>
+        Two <code>-P</code> arguments, traversed in the order given. Each path begins with the root
+        whose subtree holds it, per &sect;3.4, and the skip list prunes <code>build/</code> beneath
+        both. This is the one invocation whose pattern names a construct of one language, so it is
+        held to two C++ component directories rather than let loose on the tree.
+      </t-b>
+<pre><code class="language-text">8. Two roots, traversed in the order /P gave them. Each path begins with the root
+   whose subtree holds it, and the skip list prunes build/ beneath both.
+  $ Cpp_TextFinder -P Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline -P Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output -p "ixx, cpp" -r "^export " -n true -L true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+        3 - export module Cpp_TextFinder_Cmdline;
+        9 - export struct ProgramCommands {
+        21 - export std::expected&lt;ProgramCommands, std::string&gt; parse(int argc, char* argv[]);
+        22 - export std::string usageLine();
+        23 - export std::string helpText();
+        24 - export std::string optionsText(const ProgramCommands&amp; commands);
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+        3 - export module Cpp_TextFinder_Cmdline_UnitTest;
+        8 - export int runCmdlineUnitTests(std::ostream&amp; log);
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output.ixx
+        10 - export module Cpp_TextFinder_Output;
+        15 - export class Cpp_TextFinder_Output : public Output {
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output_UnitTest.ixx
+      ... 3 more
+      accessed 6 files, 4 directories
+
+  17 line(s), exit 0</code></pre>
+      <t-b>
+        The six detail lines under <code>Cpp_TextFinder_Cmdline.ixx</code> are that library's whole
+        public interface, which the
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Cmdline.html">Cmdline page</a> lists in its
+        Section 1. The anchor <code>^</code> is what keeps the count to six: <code>export</code>
+        appears in this project only at a declaration's start, and a module interface unit is the
+        one place C++ puts the keyword where a line-anchored pattern can find it.
+      </t-b>
+      <t-b>
+        <code>accessed 6 files, 4 directories</code> is the block that shows why the count is not a
+        count of what was reported. Four files produced blocks and two did not - the test drivers,
+        hidden by the default <code>/h true</code> - so the file count exceeds the paths above it by
+        exactly the files <code>/h</code> hid. The four directories are the two roots and the
+        <code>src/</code> beneath each.
+      </t-b>
+
+      <a id="block9"></a>
+      <h4>3.9 &nbsp;An Unopenable Root</h4>
+      <t-b>
+        A root path that does not exist is announced and the run still exits 0. The second root is a
+        regular file, which &sect;3.2 has searched as a single file rather than traversed.
+      </t-b>
+<pre><code class="language-text">9. A root path that cannot be opened is announced and the run still exits 0, while
+   an error announcement ignores /h true.
+  $ Cpp_TextFinder -P no_such_directory -P Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md -r import
+
+      cannot open no_such_directory
+      Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md
+      accessed 1 files, 0 directories
+
+  3 line(s), exit 0</code></pre>
+      <t-b>
+        Three lines showing four rules. The announcement appears under the default
+        <code>/h true</code>, because &sect;3.4 gates file announcements on <code>/h</code> and
+        error announcements on nothing. It reaches stdout rather than stderr, since
+        <code>Cpp_TextFinder_Dirnav</code> emits it through the same <code>Output</code> as every
+        block line, and the binary neither formats nor inspects it. And the exit code is 0: a root
+        that could not be searched is a result, not a usage failure, so
+        <code>Cpp_TextFinder_Entry</code> has nothing to report.
+      </t-b>
+      <t-b>
+        The fourth rule is the summary's, and this is the smallest block that states it:
+        <code>accessed 1 files, 0 directories</code>. The unopenable root counts as neither, no
+        attempt on it having reached the tests the count is about, while the root that resolved to a
+        regular file counts as one file and adds no directory. The uninflected <code>1 files</code>
+        is &sect;3.6's accepted cost, visible here rather than argued for.
+      </t-b>
+      <t-b>
+        The second root carries no <code>-p</code> filter, so the extension filter admits it. A
+        <code>-p ixx</code> on the same command line would have dropped it silently, since a root
+        path escapes the skip list and does not escape the extension filter.
+      </t-b>
+
+      <a id="block10"></a>
+      <h4>3.10 &nbsp;A Malformed Expression</h4>
+      <t-b>
+        <code>-r "export("</code> is an unbalanced group that <code>std::regex</code> will not
+        compile. &sect;5.2 puts the option listing on stdout first, so the <code>/r</code> line
+        shows what failed, then the diagnostic on stderr.
+      </t-b>
+<pre><code class="language-text">10. A malformed expression. §5.2 puts the option listing on stdout first, so the /r
+    line shows what failed, then the diagnostic on stderr, and the exit code is 1.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "export("
+
+      /P .
+      /p md, ixx, cpp
+      /r export(
+      /s true
+      /h true
+      /v false
+      /H false
+      /n false
+      /L false
+      [stderr] invalid regex for switch: /r
+      [stderr] usage: Cpp_TextFinder [/P path] [/p "ext, ext"] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool]
+
+  9 line(s), exit 1</code></pre>
+      <t-b>
+        Nine lines on stdout and exit 1. Three rules are visible at once: the listing appears
+        whatever <code>/v</code> says, since the <code>/v</code> line itself reads
+        <code>false</code>; the diagnostic is a reason line followed by the &sect;5.1 usage line,
+        with <code>&lt;executable&gt;</code> resolved to <code>Cpp_TextFinder</code>; and the
+        listing reaches the stream ahead of the diagnostic, which the binary buys with an explicit
+        flush because <code>std::cerr</code> is unit-buffered and stdout is not.
+      </t-b>
+      <t-b>
+        The run traversed nothing. Compilation happens at
+        <code>Cpp_TextFinder_Dirnav</code> construction, before the first root path is visited, so
+        a bad pattern costs no file reads. It also writes no run summary: &sect;3.6 gives the line
+        to runs that begin traversal, and this one exits at step 7 of the startup sequence.
+      </t-b>
+
+      <a id="block11"></a>
+      <h4>3.11 &nbsp;The Help Text</h4>
+      <t-b>
+        <code>/H true</code> writes the text &sect;5.1 fixes to stdout and exits 0, traversing
+        nothing. This block uses the <code>/</code> introducer where the others use
+        <code>-</code>, which &sect;4 makes equivalent.
+      </t-b>
+<pre><code class="language-text">11. The help text of §5.1, written to stdout under /H, traversing nothing.
+  $ Cpp_TextFinder /H true
+
+      usage: Cpp_TextFinder [/P path] [/p "ext, ext"] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool]
+      
+        /P  path (.)             root path for traversal; repeat to add more root paths
+        /p  "ext, ext" ()        comma-separated bare extensions to search; empty searches every file
+        /r  regex (.)            regular expression evaluated against each line
+        /s  true|false (true)    recurse into subdirectories
+        /h  true|false (true)    hide files that matched nothing; errors always appear
+        /v  true|false (false)   list the resolved option set before traversal
+        /H  true|false (false)   print this help and exit
+        /n  true|false (false)   add a detail line per match, carrying the line number
+        /L  true|false (false)   add a detail line per match, carrying the line text
+      
+      A matching file prints its path on one line; /n and /L add indented detail
+      lines beneath it. A path is never printed twice. A search ends with a line
+      ... 8 more
+
+  22 line(s), exit 0</code></pre>
+      <t-b>
+        22 lines, of which the first is the usage line invocation 10 sent to stderr.
+        <code>helpText()</code> is built from <code>usageLine()</code>, so the two agree by
+        construction rather than by proofreading, and the integration suite asserts that this
+        capture starts with what the library returns.
+      </t-b>
+      <t-b>
+        It was 21 until &sect;3.6 arrived. The block-form paragraph gained a sentence -
+        "A search ends with a line counting the files and directories it reached." - because a help
+        text that described the block form without naming that line would leave one line of every
+        run unexplained. The excerpt cuts off mid-sentence at line 14, which is the 14-line rule
+        doing its job rather than a truncated capture. Like invocation 10, this one traverses
+        nothing and writes no run summary.
+      </t-b>
+      <t-b>
+        The help text reaches stdout after <code>Cpp_TextFinder_Output</code> has put the stream
+        into binary mode, which is step 2 of the startup sequence and ahead of step 3's help. Were
+        the order reversed, these 22 lines would carry CRLF on Windows while the rest of the
+        program's stdout carried LF, and the integration suite asserts the absence of CR here for
+        that reason.
+      </t-b>
+<pre><code class="language-text">demonstration complete</code></pre>
+
+      <a id="comparability"></a>
+      <h3>4. &nbsp;Comparability</h3>
+      <t-b>
+        The extension list is cumulative, per Page_Structure.md &sect;0: <code>ixx, cpp</code> here,
+        <code>ixx, cpp, rs</code> for Rust, <code>ixx, cpp, rs, cs</code> for C#, and all six for
+        Python. Each run therefore reports the project's documents, its own sources, and the sources
+        of every implementation written before it - which for this one, first in the order, means
+        its own alone. Comparability is stated against the part two runs share, per &sect;7.4.
+      </t-b>
+      <t-b>
+        That makes this page the narrowest of the four and the widest at once. It selects the fewest
+        files, being first; and every file it selects, the other three select too, so its whole path
+        list is a subset of each of theirs. A reader comparing this capture against the C# one is
+        comparing a list against a longer list that contains it, not two lists that diverge.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:26rem;" />
+          <col style="width:30rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Must agree across implementations</th>
+          <th class="darkItem">Is each run's own</th>
+        </tr>
+        <tr>
+          <td class="lightItem">Block 3.6's paths, in the same order, that invocation being the only one of the seven where two runs select the same files</td>
+          <td class="lightItem">The source paths, and the line counts that follow from them</td>
+        </tr>
+        <tr>
+          <td class="lightItem">The exit code, &sect;3.4 fixing all three values</td>
+          <td class="lightItem">The header's executable and search root</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Block 3.10's two stderr lines in full, but for the executable name &sect;5.1 parameterizes</td>
+          <td class="lightItem">The echoed command line's executable and extension list</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Block 3.7's nine listing lines, but for the <code>/p</code> line</td>
+          <td class="lightItem">Blocks 3.8 and 3.9, rooted in this implementation's own directories</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Block 3.11's 22 help lines, but for that same executable name</td>
+          <td class="lightItem">The two counts in every run summary, which include this implementation's own sources</td>
+        </tr>
+        <tr>
+          <td class="lightItem">The form of every run summary: one line, two decimal counts, neither noun inflected</td>
+          <td class="lightItem">&mdash;</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Block 3.6's <code>accessed 14 files, 1 directories</code>, which all four implementations report alike</td>
+          <td class="lightItem">&mdash;</td>
+        </tr>
+      </table>
+      <t-b>
+        The last row is the newest and the sharpest. Two numbers agreeing across four
+        implementations is a narrower claim than nine paths agreeing, and a stronger one: the paths
+        could agree while a count disagreed, and that would be a defect in whichever implementation
+        counted differently. Run over the shared documents with the same command line, all four
+        report <code>accessed 14 files, 1 directories</code> and the same nine paths in the same
+        order.
+      </t-b>
+      <t-b>
+        Block 3.6 carries both of those rows, and &sect;7.4 now states why it carries them alone.
+        The paths-agree claim holds only where two runs select the same files, and the cumulative
+        extension list means that is true for one invocation of the seven: 3.6 reads the project
+        root with <code>-s false</code>, where no implementation's sources sit. Everywhere else the
+        lists agree as sets over the documents and not as sequences, because a path list is one
+        depth-first walk and the sources one run selects interleave with the documents both do.
+      </t-b>
+      <t-b>
+        A mismatch in the shared part is a defect in one of the two implementations or an ambiguity
+        in <code>Spec_TextFinder.md</code>, and the page reporting it says which. A disagreement in
+        the exit code in particular is a defect rather than a difference of convention, since the
+        three values are fixed rather than left to the implementation.
+      </t-b>
+      <t-b>
+        Comparing two implementations means comparing captures taken over the same tree state on
+        the same platform. Spec_TextFinder.md &sect;6 permits a line-for-line comparison only under
+        that condition, because &sect;3.2 leaves a directory's entries in filesystem order.
+      </t-b>
+
+      <a id="dated"></a>
+      <h3>5. &nbsp;The Capture Is Dated</h3>
+      <t-b>
+        Seven of the 11 invocations count files in this project, so their output moves when a
+        document is added to the tree or removed from it, and the run summary of &sect;3.6 moves
+        with it in each of the eight that traverse. This page therefore states the date of its
+        capture, 2026-09-24, and a page whose counts disagree with a fresh run is stale rather than
+        wrong.
+      </t-b>
+      <t-b>
+        The summary sharpens that. Before &sect;3.6, a reader comparing this page against a fresh
+        run had to count a block's lines to notice the tree had moved; now every traversing block
+        ends in two numbers that say so outright.
+      </t-b>
+      <t-b>
+        The tree moves for reasons the program has nothing to do with. Adding
+        <code>README.md</code> and the page structure moved four counts in one day. Moving the
+        superseded page structure into <code>archive/</code> dropped two more, since
+        <code>archive</code> is the first of the 11 default skip-list names. Adding a dated
+        demonstration record added one, and this capture's block 3.3 reports that record among its
+        matches.
+      </t-b>
+      <t-b>
+        Writing the Rust, C#, and Python specifications moved those counts again, which is why this
+        capture replaced <code>Demo_9-16-2026.md</code>: invocation 2 went from 62 lines to 72,
+        invocations 3 and 4 from 74 to 89, invocation 5 from 48 to 57, and invocation 7 from 71 to
+        81. None of that is the C++ implementation changing - its extension list is still
+        <code>ixx, cpp</code> and its own sources are untouched. The Python thread added four
+        component specifications, a structure document, a prompt record, and the project's shared
+        <code>Fixture/</code>, and the review that thread ran added
+        <code>Important_Notes.md</code> at the project root.
+      </t-b>
+      <t-b>
+        Invocation 6 moved by exactly that last file: nine paths where the 2026-09-16 capture
+        reported eight, and <code>accessed 14 files, 1 directories</code> where it reported 13.
+        That is the one block &sect;7.4 makes comparable across implementations, so all four
+        captures were retaken on 2026-09-24 over one tree state rather than left to disagree by
+        date. The replaced capture was deleted rather than kept beside this one, since two
+        dated captures of one implementation invite a reader to compare counts that were never taken
+        over the same tree.
+      </t-b>
+      <t-b>
+        A page rebuilt after the tree changes is recaptured in full rather than edited in place,
+        since the counts appear both in the blocks and in the prose around them. Recapturing is one
+        command:
+      </t-b>
+<pre><code class="language-bash">run_demo.bat</code></pre>
+
+      <a id="source"></a>
+      <h3>6. &nbsp;Source</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Demo.ixx</code> in full, then its driver. The 11
+        <code>show</code> calls at the bottom are the 11 blocks above, and their purpose strings
+        are the prose the capture carries. <code>show</code> is also where the run summary is
+        rescued from the withheld tail, per &sect;7.2 part 4: after writing the
+        <code>... N more</code> line it tests the run's last line for the <code>accessed </code>
+        prefix and writes it too. <code>invoke</code> redirects stdout and stderr to files
+        and reads them back in binary, which is what lets the demonstration report both streams
+        without interleaving them.
+      </t-b>
+      <h5 class="indent">Cpp_TextFinder_Demo.ixx</h5>
+<pre><code class="language-cpp">// Cpp_TextFinder_Demo.ixx - runs Cpp_TextFinder against this project and shows what it produces
+
+export module Cpp_TextFinder_Demo;
+
+import std;
+
+export int runDemo(std::ostream&amp; log, const std::filesystem::path&amp; executable,
+                   const std::filesystem::path&amp; projectRoot);
+
+namespace {
+
+// Extensions this demonstration searches, per the /p rules of Spec_TextFinder.md §5.
+const std::string extensions = R"("md, ixx, cpp")";
+
+constexpr std::size_t shownLines = 14;
+
+struct Run {
+    int exitCode{0};
+    std::string out;
+    std::string err;
+};
+
+std::string readBytes(const std::filesystem::path&amp; path) {
+    std::ifstream file{path, std::ios::binary};
+    return std::string{std::istreambuf_iterator&lt;char&gt;{file}, std::istreambuf_iterator&lt;char&gt;{}};
+}
+
+Run invoke(const std::filesystem::path&amp; executable, const std::string&amp; arguments,
+           const std::filesystem::path&amp; workingDirectory) {
+    const std::filesystem::path outPath = workingDirectory / "demo.stdout";
+    const std::filesystem::path errPath = workingDirectory / "demo.stderr";
+
+    const std::filesystem::path previous = std::filesystem::current_path();
+    std::filesystem::current_path(workingDirectory);
+
+    std::string command = "\"" + executable.string() + "\" " + arguments +
+                          " &gt; \"" + outPath.string() + "\" 2&gt; \"" + errPath.string() + "\"";
+#ifdef _WIN32
+    command = "\"" + command + "\"";   // cmd /c strips the outermost pair
+#endif
+
+    const int status = std::system(command.c_str());
+    std::filesystem::current_path(previous);
+
+    Run result;
+#ifdef _WIN32
+    result.exitCode = status;
+#else
+    result.exitCode = (status &amp; 0xFF00) &gt;&gt; 8;
+#endif
+    result.out = readBytes(outPath);
+    result.err = readBytes(errPath);
+    std::filesystem::remove(outPath);
+    std::filesystem::remove(errPath);
+    return result;
+}
+
+std::string today() {
+    const std::chrono::zoned_time local{std::chrono::current_zone(), std::chrono::system_clock::now()};
+    const std::chrono::year_month_day date{std::chrono::floor&lt;std::chrono::days&gt;(local.get_local_time())};
+    return std::format("{:%Y-%m-%d}", date);
+}
+
+std::vector&lt;std::string&gt; lines(const std::string&amp; text) {
+    std::vector&lt;std::string&gt; collected;
+    std::istringstream stream{text};
+    for (std::string line; std::getline(stream, line);) {
+        if (!line.empty() &amp;&amp; line.back() == '\r') line.pop_back();
+        collected.push_back(line);
+    }
+    return collected;
+}
+
+void show(std::ostream&amp; log, const std::filesystem::path&amp; executable,
+          const std::filesystem::path&amp; projectRoot, std::string_view purpose,
+          const std::string&amp; arguments) {
+    log &lt;&lt; "\n" &lt;&lt; purpose &lt;&lt; "\n";
+    log &lt;&lt; "  $ Cpp_TextFinder" &lt;&lt; (arguments.empty() ? "" : " ") &lt;&lt; arguments &lt;&lt; "\n\n";
+
+    const Run run = invoke(executable, arguments, projectRoot);
+    const std::vector&lt;std::string&gt; out = lines(run.out);
+
+    for (std::size_t i = 0; i &lt; out.size() &amp;&amp; i &lt; shownLines; ++i) log &lt;&lt; "      " &lt;&lt; out[i] &lt;&lt; "\n";
+    if (out.size() &gt; shownLines) {
+        log &lt;&lt; "      ... " &lt;&lt; (out.size() - shownLines) &lt;&lt; " more\n";
+
+        // Page_Structure.md §7.2 part 4: the run summary is the last line a traversing run
+        // writes, so the excerpt above never reaches it. Show it rather than withhold it.
+        if (out.back().starts_with("accessed ")) log &lt;&lt; "      " &lt;&lt; out.back() &lt;&lt; "\n";
+    }
+    if (out.empty()) log &lt;&lt; "      (no output)\n";
+
+    for (const std::string&amp; line : lines(run.err)) log &lt;&lt; "      [stderr] " &lt;&lt; line &lt;&lt; "\n";
+
+    log &lt;&lt; "\n  " &lt;&lt; out.size() &lt;&lt; " line(s), exit " &lt;&lt; run.exitCode &lt;&lt; "\n";
+}
+
+} // namespace
+
+int runDemo(std::ostream&amp; log, const std::filesystem::path&amp; executable,
+            const std::filesystem::path&amp; projectRoot) {
+    log &lt;&lt; "Cpp_TextFinder demonstration\n";
+    log &lt;&lt; "  date:       " &lt;&lt; today() &lt;&lt; "\n";
+    log &lt;&lt; "  executable: " &lt;&lt; executable.string() &lt;&lt; "\n";
+    log &lt;&lt; "  root:       " &lt;&lt; projectRoot.string() &lt;&lt; "\n";
+    log &lt;&lt; "  extensions: " &lt;&lt; extensions &lt;&lt; "\n";
+
+    if (!std::filesystem::exists(executable)) {
+        log &lt;&lt; "\n  executable not found\n";
+        return 1;
+    }
+    if (!std::filesystem::is_directory(projectRoot)) {
+        log &lt;&lt; "\n  project root not found\n";
+        return 1;
+    }
+
+    const std::string root = "-P . -p " + extensions;
+
+    show(log, executable, projectRoot,
+         "1. No switch at all. The command line names no work, so Cpp_TextFinder lists the\n"
+         "   options a real invocation would start from and exits 0 (Spec_TextFinder.md §3.1).",
+         "");
+
+    show(log, executable, projectRoot,
+         "2. Default expression. The default /r of . with no /n or /L needs no file content,\n"
+         "   so each selected file is reported by its path line alone (Spec_TextFinder.md §3.3).",
+         root);
+
+    show(log, executable, projectRoot,
+         "3. The two-level block of §3.4: a path written once, then an indented detail line\n"
+         "   per match carrying the line number and the line's text.",
+         root + R"( -r "too large" -n true -L true)");
+
+    show(log, executable, projectRoot,
+         "4. The same search with /L false, leaving the line number alone on each detail line.",
+         root + R"( -r "too large" -n true)");
+
+    show(log, executable, projectRoot,
+         "5. Which documents cite the parent specification. Neither /n nor /L, so every block\n"
+         "   is its path line and no path is written twice.",
+         root + R"( -r "Spec_TextFinder\.md")");
+
+    show(log, executable, projectRoot,
+         "6. The same search one level deep, /s false entering no subdirectory.",
+         root + R"( -r "Spec_TextFinder\.md" -s false)");
+
+    show(log, executable, projectRoot,
+         "7. /h false adds a line for each file that matched nothing - the files case 5 left\n"
+         "   silent - alongside the resolved option set from /v true.",
+         root + R"( -r "Spec_TextFinder\.md" -h false -v true)");
+
+    show(log, executable, projectRoot,
+         "8. Two roots, traversed in the order /P gave them. Each path begins with the root\n"
+         "   whose subtree holds it, and the skip list prunes build/ beneath both.",
+         R"(-P Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline )"
+         R"(-P Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output )"
+         R"(-p "ixx, cpp" -r "^export " -n true -L true)");
+
+    show(log, executable, projectRoot,
+         "9. A root path that cannot be opened is announced and the run still exits 0, while\n"
+         "   an error announcement ignores /h true.",
+         R"(-P no_such_directory )"
+         R"(-P Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md -r import)");
+
+    show(log, executable, projectRoot,
+         "10. A malformed expression. §5.2 puts the option listing on stdout first, so the /r\n"
+         "    line shows what failed, then the diagnostic on stderr, and the exit code is 1.",
+         root + R"( -r "export(")");
+
+    show(log, executable, projectRoot,
+         "11. The help text of §5.1, written to stdout under /H, traversing nothing.",
+         "/H true");
+
+    log &lt;&lt; "\ndemonstration complete\n";
+    return 0;
+}</code></pre>
+      <h5 class="indent">Cpp_TextFinder_Demo_Driver.cpp</h5>
+<pre><code class="language-cpp">// Cpp_TextFinder_Demo_Driver.cpp - runs the Cpp_TextFinder demonstration
+//
+// CMake supplies TEXTFINDER_EXE and DEMO_ROOT; arguments override them, so the demonstration
+// can be pointed at another build or another tree.
+
+import std;
+import Cpp_TextFinder_Demo;
+
+int main(int argc, char* argv[]) {
+    const std::filesystem::path executable = (argc &gt; 1) ? std::filesystem::path{argv[1]}
+                                                        : std::filesystem::path{TEXTFINDER_EXE};
+    const std::filesystem::path root = (argc &gt; 2) ? std::filesystem::path{argv[2]}
+                                                  : std::filesystem::path{DEMO_ROOT};
+
+    return runDemo(std::cout, executable, root);
+}</code></pre>
+      <h5 class="indent">run_demo.bat</h5>
+<pre><code class="language-batch">@echo off
+rem run_demo.bat - runs the Cpp_TextFinder demonstration and reports its status
+rem
+rem Two optional arguments override the executable and the demo root, both of which
+rem CMake compiled into the driver.
+rem
+rem Spec_TextFinder.md §6.2: the runner builds what it is about to run, announces the
+rem status the demonstration returned, and holds the console after its summary.
+
+setlocal enabledelayedexpansion
+cd /d "%~dp0"
+
+set "BUILD=%~dp0build"
+set "DEMO=%BUILD%\Cpp_TextFinder_Demo_Driver.exe"
+
+echo Build directory: %BUILD%
+
+call :build
+if not "!BUILD_FAILED!"=="0" (
+  echo.
+  echo   build failed; the demonstration counts as failed
+  echo --- Demo: NOT RUN ---
+  call :hold
+  exit /b 1
+)
+
+if not exist "%DEMO%" (
+  echo.
+  echo   not built: %DEMO%
+  echo --- Demo: NOT RUN ---
+  call :hold
+  exit /b 1
+)
+
+echo.
+"%DEMO%" %1 %2
+set "STATUS=!ERRORLEVEL!"
+
+echo.
+if "!STATUS!"=="0" (
+  echo --- Demo: exit status !STATUS! ^(OK^) ---
+) else (
+  echo --- Demo: exit status !STATUS! ^(FAILED^) ---
+)
+call :hold
+exit /b !STATUS!
+
+rem --- §6.2: configure when there is no cache, then build. ---
+:build
+set "BUILD_FAILED=0"
+call :compiler
+if not exist "%BUILD%\CMakeCache.txt" (
+  echo.
+  echo === configuring ===
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+  if errorlevel 1 (
+    set "BUILD_FAILED=1"
+    exit /b 0
+  )
+)
+echo.
+echo === building ===
+cmake --build build
+if errorlevel 1 set "BUILD_FAILED=1"
+exit /b 0
+
+rem --- The Output module's global fragment includes &lt;io.h&gt;, so the build needs the MSVC
+rem     environment. A Developer Command Prompt already carries it; otherwise vswhere
+rem     locates one and vcvars64.bat establishes it for this script alone. ---
+:compiler
+where cl &gt;nul 2&gt;&amp;1 &amp;&amp; exit /b 0
+set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+if not exist "!VSWHERE!" (
+  echo   no cl and no vswhere; run from a Developer Command Prompt
+  exit /b 0
+)
+set "VSPATH="
+for /f "usebackq tokens=*" %%i in (`"!VSWHERE!" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSPATH=%%i"
+if not defined VSPATH (
+  echo   vswhere found no C++ toolset; run from a Developer Command Prompt
+  exit /b 0
+)
+if not exist "!VSPATH!\VC\Auxiliary\Build\vcvars64.bat" (
+  echo   no vcvars64.bat under !VSPATH!; run from a Developer Command Prompt
+  exit /b 0
+)
+echo   MSVC environment from !VSPATH!
+call "!VSPATH!\VC\Auxiliary\Build\vcvars64.bat" &gt;nul
+exit /b 0
+
+rem --- §6.2: hold the console unless a capture suppressed it. ---
+:hold
+if not "%TEXTFINDER_NO_PAUSE%"=="" exit /b 0
+echo.
+pause
+exit /b 0</code></pre>
+
+      <a id="records"></a>
+      <h3>7. &nbsp;Prompt Records</h3>
+      <t-b>
+        The record of the switch-default, first-match, and demonstration changes. Its turns sit
+        inside the C++ directory and no earlier row of Page_Structure.md &sect;8 claims them, which
+        is what assigns it to this page. It carries a demonstration capture of its own, taken
+        before the two-level block form of &sect;3.4 replaced the single-line record, so the
+        output shown inside it differs from the output shown above - which is the staleness
+        Section 5 describes, preserved deliberately as process evidence.
+      </t-b>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Final_Tweaks_TextFinder.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Final Tweaks</h2>
+<p>Recorded 2026-09-10. Earlier work is in <a href="../Cpp_Spec_driven_TextFinder/Prompts_Build_Cpp_TextFinder.md" target="_blank">Prompts_Build_Cpp_TextFinder.md</a> and <a href="../Cpp_Spec_driven_TextFinder/Prompts_Cpp_Spec_driven_TextFinder_Tests.md" target="_blank">Prompts_Cpp_Spec_driven_TextFinder_Tests.md</a>. The turns below changed <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> as well as the C++ specifications, sources, and tests, and added a demonstration.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>change the specified default values of /n and /L to false.  If /r has default value &quot;.&quot; which matches everything, do not read file before signalling match.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Took both as specification changes first, then code, then tests.</p>
+<p><strong>Defaults.</strong> <code>/n</code> and <code>/L</code> now default to <code>false</code> in the parent §5 table, the §5.1 help text, and §3.4's description of the fields, in the Cmdline specification's <code>ProgramCommands</code>, and in the code. A bare command line now emits paths alone.</p>
+<p><strong>Reporting without reading.</strong> Parent §3.3 gained the case: when the expression is the default <code>.</code> and <code>/n</code> and <code>/L</code> are both <code>false</code>, a record carries only the path and one match settles it, so every selected file of non-zero size is reported without being opened. <code>Cpp_TextFinder_Dirnav</code> computes the condition once at construction. The size test still applies, reading only filesystem metadata, so <code>too large</code> survives and a huge file is still never opened; empty files are excluded, having no line to match.</p>
+<p>Flagged three consequences, written into §3.3 rather than left implicit: a binary file is reported, since without content the NUL and UTF-8 tests cannot run and §7's &quot;does not search binary files&quot; softens to &quot;does not search, but does list&quot;; a file whose lines are all empty is reported, which <code>.</code> would not in fact have matched; and no <code>skipped</code> announcement arises in this mode. Offered two ways to narrow the shortcut and awaited a decision.</p>
+<p>Tests updated for the new defaults and three added. All passed: 48, 22, 8, 41 — 119 in total.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<blockquote>
+<p>leave as-is</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Left the behavior as built, noting that the three consequences are documented in §3.3, so they are specified rather than incidental.</p>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>create a new demonstration (works just like integration test but more specific). The demo files are placed in same folder as integration tests.  The demo root is the project directory, /p has values &quot;md,ixx,cpp&quot;. Then, run demo, showing output.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created <a href="../Cpp_Spec_driven_TextFinder/src/Cpp_TextFinder_Demo.ixx" target="_blank">Cpp_TextFinder_Demo.ixx</a> and <a href="../Cpp_Spec_driven_TextFinder/src/Cpp_TextFinder_Demo_Driver.cpp" target="_blank">Cpp_TextFinder_Demo_Driver.cpp</a> beside the integration test, built the same way: a module exporting one entry point, a driver, and CMake definitions supplying the executable path through <code>$&lt;TARGET_FILE:Cpp_TextFinder&gt;</code> and the demonstration root through <code>get_filename_component</code> on the parent directory, so the root is <code>Spec_driven_TextFinder</code> itself. Every case runs with <code>-p &quot;md, ixx, cpp&quot;</code>.</p>
+<p>Six cases: the bare expression listing files without reading them; <code>^export module</code> with <code>/n</code> and <code>/L</code> showing that the <code>.md</code> specifications and the <code>.ixx</code> sources agree on every module name; <code>Spec_TextFinder\.md</code> as paths only; the same search under <code>/s false</code>; <code>/h false</code> with <code>/v true</code> showing the option listing ahead of announcements and records; and a malformed expression refused before traversal. Output is capped at fourteen lines a case with the true count printed beneath.</p>
+<p>Running it exposed something the tests had not: cases three and four repeated the same path many times — 90 and 17 lines. That is §3.4 working as written, a record per matching <em>line</em>, but with <code>/n</code> and <code>/L</code> newly defaulting to <code>false</code> the common invocation now produces duplicate paths. Flagged it as a §3.4 change needing authorization rather than making it.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>make the fix to show only one match for each matched file, e.g., exit after first match with both n and L using default values.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Rewrote parent §3.4: with either field present a record is emitted for every matching line; with both at their defaults a record carries the path alone, which tells no two matches in one file apart, so a single record is emitted per matching file and evaluation of that file stops at its first match. The Dirnav specification records the same in §8.</p>
+<p>In code, <code>Cpp_TextFinder_Dirnav</code> computes <code>pathOnly_</code> at construction and the line loop returns after emitting when it holds; <code>contentNotNeeded_</code> is now derived from it.</p>
+<p>Three tests added — a Dirnav pair proving a four-line file with three matches yields one record but three when <code>/n</code> is on, and an integration check that a two-match file emits its path once. All passed: 48, 24, 8, 42 — 122 in total.</p>
+<p>Re-ran the demonstration: case three fell from 90 lines to 26 and case four from 17 to 4, each file named once. Case five still shows several records for one file, correctly, because <code>-n true</code> is set there.</p>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>show the output generated</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Reproduced the whole demonstration inline, since command output reaches the assistant but not reliably the user's terminal, and noted that the <code>... N more</code> lines are the demonstration's own display cap rather than anything TextFinder did.</p>
+<pre><code class="language-text">Cpp_TextFinder demonstration
+  executable: .../Cpp_Spec_driven_TextFinder_Entry/Cpp_TextFinder.exe
+  root:       .../Code/Projects/Spec_driven_TextFinder
+  extensions: &quot;md, ixx, cpp&quot;
+
+1. Bare expression. The default /r of . with no /n or /L needs no file content,
+   so every selected file is listed from its path alone (Spec_TextFinder.md §3.3).
+  $ Cpp_TextFinder -P . -p &quot;md, ixx, cpp&quot;
+
+      Constitution.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_TestDriver.cpp
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_TestDriver.cpp
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+      ... 25 more
+
+  39 line(s), exit 0
+
+2. Where each C++ module is declared, with line numbers and matched text.
+  $ Cpp_TextFinder -P . -p &quot;md, ixx, cpp&quot; -r &quot;^export module&quot; -n true -L true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md - 27 - export module Cpp_TextFinder_Cmdline;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx - 3 - export module Cpp_TextFinder_Cmdline;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx - 3 - export module Cpp_TextFinder_Cmdline_UnitTest;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md - 27 - export module Cpp_TextFinder_Dirnav;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx - 3 - export module Cpp_TextFinder_Dirnav;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx - 3 - export module Cpp_TextFinder_Dirnav_UnitTest;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Spec_Cpp_TextFinder_Output.md - 26 - export module Cpp_TextFinder_Output;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output.ixx - 10 - export module Cpp_TextFinder_Output;
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output_UnitTest.ixx - 3 - export module Cpp_TextFinder_Output_UnitTest;
+      Cpp_Spec_driven_TextFinder/src/Cpp_TextFinder_Demo.ixx - 3 - export module Cpp_TextFinder_Demo;
+      Cpp_Spec_driven_TextFinder/src/Cpp_TextFinder_IntegrationTest.ixx - 3 - export module Cpp_TextFinder_IntegrationTest;
+
+  11 line(s), exit 0
+
+3. Which documents cite the parent specification, paths only.
+  $ Cpp_TextFinder -P . -p &quot;md, ixx, cpp&quot; -r &quot;Spec_TextFinder\.md&quot;
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Prompts_Spec_Cpp_TextFinder_Entry.md
+      ... 12 more
+
+  26 line(s), exit 0
+
+4. The same search one level deep, /s false entering no subdirectory.
+  $ Cpp_TextFinder -P . -p &quot;md, ixx, cpp&quot; -r &quot;Spec_TextFinder\.md&quot; -s false
+
+      Project_Tree.md
+      Prompts_Fix_Constitution.md
+      Prompts_Fix_Spec_TextFinder.md
+      Prompts_Spec_TextFinder.md
+
+  4 line(s), exit 0
+
+5. Announcements turned on with /h false, alongside the resolved option set from /v true.
+  $ Cpp_TextFinder -P . -p &quot;md, ixx, cpp&quot; -r &quot;usageLine&quot; -h false -v true -n true
+
+      /P .
+      /p md, ixx, cpp
+      /r usageLine
+      /s true
+      /h false
+      /v true
+      /H false
+      /n true
+      /L false
+      searched Constitution.md
+      searched Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md - 69
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md - 77
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md - 104
+      ... 59 more
+
+  73 line(s), exit 0
+
+6. A malformed expression, refused before traversal with the diagnostic of §5.2.
+  $ Cpp_TextFinder -P . -p &quot;md, ixx, cpp&quot; -r &quot;export(&quot;
+
+      (no output)
+      [stderr] invalid regex for switch: /r
+      [stderr] usage: Cpp_TextFinder [/P path] [/p &quot;ext, ext&quot;] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool]
+
+  0 line(s), exit 1
+
+demonstration complete
+</code></pre>
+<p>This is the run as it stood at this turn. A later run differs in two ways that reflect the project, not the program: the header carries the date line added in Turn 6, and case three finds one more file, this record among them.</p>
+<hr>
+<h3>Turn 6</h3>
+<h4>User</h4>
+<blockquote>
+<p>In the demonstration, write the date as a new second line</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added the date as the second line of the header, labelled and aligned with the three lines beneath it so the header stays uniform:</p>
+<pre><code class="language-text">Cpp_TextFinder demonstration
+  date:       2026-09-10
+  executable: ...
+  root:       ...
+  extensions: &quot;md, ixx, cpp&quot;
+</code></pre>
+<p>Took it from <code>std::chrono::current_zone()</code> rather than UTC, which would read as the previous day late in the evening.</p>
+<hr>
+<h3>Turn 7</h3>
+<h4>User</h4>
+<blockquote>
+<p>Create a batch file that executes the demo and place with the other batch files</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created <a href="../Cpp_Spec_driven_TextFinder/run_demo.bat" target="_blank">run_demo.bat</a> beside the two test scripts and added it to <a href="../Project_Tree.md" target="_blank">Project_Tree.md</a>. It follows their shape — <code>%~dp0</code> to locate the build directory, a <code>not built:</code> report if the driver is missing, the exit status announced, and the process exit code passed through — and carries the <code>pause</code> the user had added to the other two, a demonstration being the likeliest of the three to be launched by double-click. Two optional arguments pass through to override the executable and the root.</p>
+<hr>
+<h3>Turn 8</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Final_Tweaks_TextFinder.md containing all the prompts and replies from today</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Cpp_Spec_driven_TextFinder/Prompts_Final_Tweaks_TextFinder.md" target="_blank">Prompts_Final_Tweaks_TextFinder.md</a>, and added it to <a href="../Project_Tree.md" target="_blank">Project_Tree.md</a>. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#what">what it runs</a></menu-elem>
+        <menu-elem class="secElem"><a href="#header">header</a></menu-elem>
+        <menu-elem class="secElem"><a href="#blocks">eleven blocks</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block1">no switch</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block2">default regex</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block3">two-level block</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block4">/L false</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block5">path only</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block6">one level</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block7">announcements</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block8">two roots</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block9">unopenable root</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block10">malformed regex</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block11">help text</a></menu-elem>
+        <menu-elem class="secElem"><a href="#comparability">comparability</a></menu-elem>
+        <menu-elem class="secElem"><a href="#dated">dated capture</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenCppPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 7, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

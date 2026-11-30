@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Process_Documents.html - Process thread, page 3
+-->
+<head>
+  <title>Spec-Driven Process: Documents, Order, and Citation</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Process_Documents.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/15/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../README.md">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Process: Documents, Order, and Citation</h2>
+        <h4 class="indent" id="subtitle">five document kinds, the order they come in, and why a spec cites rather than restates</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers the document set itself - what kinds there are, what order they come
+          in, and how they refer to one another.
+          <ul>
+            <li>
+              Five kinds. Three bind code, one records how the others were written and binds
+              nothing, and <code>Project_Tree.md</code> is a map.
+            </li>
+            <li>
+              Each document narrows what the next may decide, and the project was built in that
+              order: constitution, project spec, structure document, component specs, code, tests.
+            </li>
+            <li>
+              Order does not freeze a document. It means a later document cannot redefine an
+              earlier one, which is why ten rules moved up rather than down.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The three kinds that bind code are the project specification, a structure document for
+            each language, and a specification for each component. The constitution binds code only
+            indirectly, by naming which files do and where work may reach. It also states that the
+            conversation records are not inputs to code, so a design conversation cannot become an
+            unwritten requirement.
+          </t-b>
+          <t-b>
+            The records show the order at work. The C++ command-line and traversal specifications
+            were each written with the project specification as the model for content and an
+            earlier component specification as the model for structure and style.
+          </t-b>
+          <t-b>
+            A component specification cites the rule it implements rather than restating it, and the
+            chain runs from a line of code to the project specification in three or four hops. Each
+            component specification also names the component that uses it, so a reader can follow
+            the chain in either direction. A correction to a cited rule reaches every component at once; a
+            correction to four copies reaches them one at a time and can miss some.
+          </t-b>
+          <t-b>
+            The reviews found duplication and removed it. One review found the switch table in four
+            places and the <code>/P</code> accumulation rule stated five times; a later pass moved
+            toolchain minimums, repeated across three component specifications, into the structure
+            document. Two redundancies survived every pass, both deliberately: the quoted help text
+            and diagnostic table, which repeat what the switch table says, and two warnings in the
+            C++ traversal specification, each of which stops an implementer writing something
+            plausible and wrong.
+          </t-b>
+          <t-b>
+            The page closes with <code>Project_Tree.md</code>, which lists the project's files and
+            the role of each.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Process_Documents.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Process: Documents, Order, and Citation</h2>
+<p><code>Spec_Driven_Design_Process_Documents.html</code> cites 152 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Important_Notes.md
+├── Page_Structure.md
+├── Project_Tree.md
+├── Prompts_Constitution.md
+├── Prompts_Fix_Constitution.md
+├── Prompts_Fix_Spec_TextFinder.md
+├── Prompts_Page_Structure.md
+├── Prompts_Pages.md
+├── Prompts_Spec_TextFinder.md
+├── Prompts_Text_Tone.md
+├── README.md
+├── Spec_TextFinder.md
+├── Text_Tone.md
+├── Cpp_Spec_driven_TextFinder/
+│   ├── CMakeLists.txt
+│   ├── Cpp_TextFinder_Structure.md
+│   ├── Demo_9-24-2026.md
+│   ├── Prompts_Build_Cpp_TextFinder.md
+│   ├── Prompts_Cpp_Spec_driven_TextFinder_Tests.md
+│   ├── Prompts_Cpp_TextFinder_Structure.md
+│   ├── Prompts_Final_Tweaks_TextFinder.md
+│   ├── Prompts_Fix_Cpp_TextFinder_Structure.md
+│   ├── Prompts_Fix_Spec_Cpp_TextFinder.md
+│   ├── run_demo.bat
+│   ├── run_integration_tests.bat
+│   ├── run_unit_tests.bat
+│   ├── Cpp_Spec_driven_Cmdline/
+│   │   ├── CMakeLists.txt
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Cmdline.md
+│   │   ├── Spec_Cpp_TextFinder_Cmdline.md
+│   │   └── src/
+│   │       ├── Cpp_TextFinder_Cmdline_TestDriver.cpp
+│   │       ├── Cpp_TextFinder_Cmdline_UnitTest.ixx
+│   │       └── Cpp_TextFinder_Cmdline.ixx
+│   ├── Cpp_Spec_driven_Dirnav/
+│   │   ├── CMakeLists.txt
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Dirnav.md
+│   │   ├── Spec_Cpp_TextFinder_Dirnav.md
+│   │   └── src/
+│   │       ├── Cpp_TextFinder_Dirnav_TestDriver.cpp
+│   │       ├── Cpp_TextFinder_Dirnav_UnitTest.ixx
+│   │       └── Cpp_TextFinder_Dirnav.ixx
+│   ├── Cpp_Spec_driven_Output/
+│   │   ├── CMakeLists.txt
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Output.md
+│   │   ├── Spec_Cpp_TextFinder_Output.md
+│   │   └── src/
+│   │       ├── Cpp_TextFinder_Output_TestDriver.cpp
+│   │       ├── Cpp_TextFinder_Output_UnitTest.ixx
+│   │       └── Cpp_TextFinder_Output.ixx
+│   ├── Cpp_Spec_driven_TextFinder_Entry/
+│   │   ├── CMakeLists.txt
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Entry.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Entry.md
+│   │   ├── Spec_Cpp_TextFinder_Entry.md
+│   │   └── src/
+│   │       └── main.cpp
+│   └── src/
+│       ├── Cpp_TextFinder_Demo_Driver.cpp
+│       ├── Cpp_TextFinder_Demo.ixx
+│       ├── Cpp_TextFinder_IntegrationTest_Driver.cpp
+│       └── Cpp_TextFinder_IntegrationTest.ixx
+├── CSharp_Spec_driven_TextFinder/
+│   ├── CSharp_TextFinder_Structure.md
+│   ├── CSharp_TextFinder.sln
+│   ├── Demo_9-24-2026.md
+│   ├── Prompts_Build_CSharp_TextFinder.md
+│   ├── run_demo.bat
+│   ├── run_integration_tests.bat
+│   ├── run_unit_tests.bat
+│   ├── CSharp_Spec_driven_Cmdline/
+│   │   ├── CSharp_TextFinder_Cmdline.csproj
+│   │   ├── Spec_CSharp_TextFinder_Cmdline.md
+│   │   ├── src/
+│   │   │   ├── CommandLine.cs
+│   │   │   └── ProgramCommands.cs
+│   │   └── test/
+│   │       ├── CSharp_TextFinder_Cmdline_UnitTest.csproj
+│   │       └── UnitTests.cs
+│   ├── CSharp_Spec_driven_Dirnav/
+│   │   ├── CSharp_TextFinder_Dirnav.csproj
+│   │   ├── Spec_CSharp_TextFinder_Dirnav.md
+│   │   ├── src/
+│   │   │   ├── Dirnav.cs
+│   │   │   └── IOutput.cs
+│   │   └── test/
+│   │       ├── CSharp_TextFinder_Dirnav_UnitTest.csproj
+│   │       └── UnitTests.cs
+│   ├── CSharp_Spec_driven_Output/
+│   │   ├── CSharp_TextFinder_Output.csproj
+│   │   ├── Spec_CSharp_TextFinder_Output.md
+│   │   ├── src/
+│   │   │   └── StdoutSink.cs
+│   │   └── test/
+│   │       ├── CSharp_TextFinder_Output_UnitTest.csproj
+│   │       └── UnitTests.cs
+│   ├── CSharp_Spec_driven_TextFinder_Entry/
+│   │   ├── CSharp_TextFinder_Entry.csproj
+│   │   ├── Spec_CSharp_TextFinder_Entry.md
+│   │   └── src/
+│   │       └── Program.cs
+│   ├── demo/
+│   │   ├── CSharp_TextFinder_Demo.csproj
+│   │   └── Demo.cs
+│   └── test/
+│       ├── CSharp_TextFinder_IntegrationTest.csproj
+│       └── IntegrationTests.cs
+├── Fixture/
+│   ├── cases.txt
+│   ├── Fixture.md
+│   └── tree/
+│       ├── alpha.txt
+│       ├── binary.bin
+│       ├── bom.txt
+│       ├── cr.md
+│       ├── crlf.txt
+│       ├── empty.txt
+│       ├── invalid.txt
+│       ├── noext
+│       └── sub/
+│           └── deep.txt
+├── Python_Spec_driven_TextFinder/
+│   ├── Demo_9-24-2026.md
+│   ├── Prompts_Build_Python_TextFinder.md
+│   ├── Python_TextFinder
+│   ├── Python_TextFinder_Structure.md
+│   ├── Python_TextFinder.bat
+│   ├── run_demo.bat
+│   ├── run_integration_tests.bat
+│   ├── run_unit_tests.bat
+│   ├── demo/
+│   │   └── demo.py
+│   ├── Python_Spec_driven_Cmdline/
+│   │   ├── Spec_Python_TextFinder_Cmdline.md
+│   │   ├── src/
+│   │   │   └── python_textfinder_cmdline/
+│   │   │       ├── __init__.py
+│   │   │       ├── command_line.py
+│   │   │       └── program_commands.py
+│   │   └── test/
+│   │       └── unit_tests.py
+│   ├── Python_Spec_driven_Dirnav/
+│   │   ├── Spec_Python_TextFinder_Dirnav.md
+│   │   ├── src/
+│   │   │   └── python_textfinder_dirnav/
+│   │   │       ├── __init__.py
+│   │   │       ├── dirnav.py
+│   │   │       └── output.py
+│   │   └── test/
+│   │       └── unit_tests.py
+│   ├── Python_Spec_driven_Output/
+│   │   ├── Spec_Python_TextFinder_Output.md
+│   │   ├── src/
+│   │   │   └── python_textfinder_output/
+│   │   │       ├── __init__.py
+│   │   │       └── stdout_sink.py
+│   │   └── test/
+│   │       └── unit_tests.py
+│   ├── Python_Spec_driven_TextFinder_Entry/
+│   │   ├── Spec_Python_TextFinder_Entry.md
+│   │   └── src/
+│   │       └── python_textfinder_entry/
+│   │           ├── __init__.py
+│   │           ├── __main__.py
+│   │           └── entry.py
+│   └── test/
+│       └── integration_tests.py
+└── Rust_Spec_driven_TextFinder/
+    ├── Cargo.lock
+    ├── Cargo.toml
+    ├── Demo_9-24-2026.md
+    ├── Prompts_Build_Rust_TextFinder.md
+    ├── Prompts_maintainability_Rust_TextFinder.md
+    ├── run_demo.bat
+    ├── run_integration_tests.bat
+    ├── run_unit_tests.bat
+    ├── Rust_TextFinder_Structure.md
+    ├── Rust_Spec_driven_Cmdline/
+    │   ├── Cargo.toml
+    │   ├── Spec_Rust_TextFinder_Cmdline.md
+    │   └── src/
+    │       ├── lib.rs
+    │       └── unit_tests.rs
+    ├── Rust_Spec_driven_Dirnav/
+    │   ├── Cargo.toml
+    │   ├── Spec_Rust_TextFinder_Dirnav.md
+    │   └── src/
+    │       ├── lib.rs
+    │       └── unit_tests.rs
+    ├── Rust_Spec_driven_Output/
+    │   ├── Cargo.toml
+    │   ├── Spec_Rust_TextFinder_Output.md
+    │   └── src/
+    │       ├── lib.rs
+    │       └── unit_tests.rs
+    └── Rust_Spec_driven_TextFinder_Entry/
+        ├── Cargo.toml
+        ├── Spec_Rust_TextFinder_Entry.md
+        ├── src/
+        │   └── main.rs
+        └── tests/
+            ├── demonstration.rs
+            └── integration.rs
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="kinds"></a>
+      <h3>1. &nbsp;Five Document Kinds</h3>
+      <t-b>
+        The project carries five kinds of document. Three of the five bind code, one binds code only
+        indirectly, and one records how the others were written.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:20rem;" />
+          <col style="width:8rem;" />
+          <col style="width:30rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Kind</th>
+          <th class="darkItem">Binds code</th>
+          <th class="darkItem">Scope</th>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Constitution.md</code></td>
+          <td class="lightItem">indirectly</td>
+          <td class="lightItem">The whole tree. Names which files bind code and where work may reach</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Spec_TextFinder.md</code></td>
+          <td class="lightItem">yes</td>
+          <td class="lightItem">Every implementation. Language-neutral behavior</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>[lang]_TextFinder_Structure.md</code></td>
+          <td class="lightItem">yes</td>
+          <td class="lightItem">One language. Components, dependency direction, build, and the one interface declaration</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Spec_[lang]_TextFinder_*.md</code></td>
+          <td class="lightItem">yes</td>
+          <td class="lightItem">One component of one language. The interface in that language</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Prompts_*.md</code></td>
+          <td class="lightItem">no</td>
+          <td class="lightItem">Records of the conversations that produced the rest</td>
+        </tr>
+      </table>
+      <t-b>
+        <code>Project_Tree.md</code> sits outside that classification. It lists every file with a
+        legend line and binds nothing; Section 5 reproduces it.
+      </t-b>
+      <t-b>
+        The <code>Prompts_*.md</code> exclusion is stated in Constitution.md rather than left to
+        convention, and it was tightened once: the second turn of the constitution's refinement
+        asked that these files be marked as documenting the design process and not usable as
+        input for creating or editing code. Without that line a design conversation becomes an
+        unwritten requirement, and the specification stops being the whole of what the code
+        derives from.
+      </t-b>
+
+      <a id="order"></a>
+      <h3>2. &nbsp;The Order They Come In</h3>
+      <t-b>
+        Each document narrows what the next may decide, and the project was built in that order.
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li><code>Constitution.md</code> first, so the rules were in place before any
+            specification existed.</li>
+          <li><code>Spec_TextFinder.md</code> next, fixing behavior for all four languages while
+            no language had been chosen.</li>
+          <li><code>Cpp_TextFinder_Structure.md</code>, naming three libraries, one binary, the
+            dependency direction, and the build.</li>
+          <li>Four component specifications - Entry, Cmdline, Dirnav, Output - each written
+            against the two documents above it.</li>
+          <li>Code, from those documents alone.</li>
+          <li>Tests and a demonstration, against the same documents.</li>
+        </ol>
+      </t-b>
+      <t-b>
+        The order is visible in the records. The Cmdline specification was written with the
+        instruction to use the project specification as an example of content and the Entry
+        specification as an example of structure and style; the Dirnav specification was written
+        the same way against Cmdline; and the Output specification against the project spec and
+        Dirnav. Each new document had two documents above it and one beside it.
+      </t-b>
+      <t-b>
+        Order does not mean a document stops changing once the next one starts. It means a later
+        document cannot redefine an earlier one. &sect;2 of the project specification says each
+        implementation "refines this document without redefining it", and the ten rules promoted
+        out of the C++ Dirnav specification moved up rather than down for exactly that reason.
+      </t-b>
+
+      <a id="citation"></a>
+      <h3>3. &nbsp;The Citation Chain</h3>
+      <t-b>
+        A component specification does not restate the rule it implements. It cites the section
+        that fixes it. The chain runs from a line of code to the project specification in three
+        or four hops.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:22rem;" />
+          <col style="width:34rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Hop</th>
+          <th class="darkItem">Example</th>
+        </tr>
+        <tr>
+          <td class="lightItem">Code cites its component spec</td>
+          <td class="lightItem"><code>// §7: the three admission tests of Spec_TextFinder.md §3.3.</code> in <code>Cpp_TextFinder_Dirnav.ixx</code></td>
+        </tr>
+        <tr>
+          <td class="lightItem">Component spec cites the project spec</td>
+          <td class="lightItem">Dirnav &sect;7 opens "A selected file is put to the three admission tests of Spec_TextFinder.md &sect;3.3"</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Component spec cites the structure doc</td>
+          <td class="lightItem">Each Build section reads "Per Cpp_TextFinder_Structure.md", which holds the language level and toolchain floors once</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Component spec cites its siblings</td>
+          <td class="lightItem">Output &sect;4 cites Spec_Cpp_TextFinder_Entry.md &sect;4 step 2 for who constructs it</td>
+        </tr>
+      </table>
+      <t-b>
+        The chain is bidirectional in practice. A component specification names its consumer in the
+        opening paragraph - the Cmdline spec names Entry, the Dirnav spec names Entry and takes its commands from Cmdline,
+        the Output spec names Dirnav and Entry - so a reader who arrives at any one document can
+        reach both the rule above it and the component that depends on it.
+      </t-b>
+
+      <a id="whycite"></a>
+      <h3>4. &nbsp;Why a Spec Cites Rather Than Restates</h3>
+      <t-b>
+        A correction applied to a citation reaches every component at once. A correction applied to
+        four copies reaches them one at a time, and reaches three of them wrong.
+      </t-b>
+      <t-b>
+        The records measure the cost of the alternative. A review of the Cmdline specification
+        found the switch table in four places - the project spec's &sect;5, the
+        <code>ProgramCommands</code> field comments, the Cmdline spec's own table, and the verbatim
+        help block - and the <code>/P</code> accumulation rule stated five times. The fix removed
+        the Cmdline table and left the struct's field comments carrying the mapping and its
+        initializers carrying the defaults, which is why the C++ spec now says the initializers are
+        "the sole authority in code for the defaults of Spec_TextFinder.md &sect;5."
+      </t-b>
+      <t-b>
+        A later pass found the same duplication in the Build sections: the toolchain minimums
+        appeared verbatim in three component specifications and <code>Language: C++23</code> in
+        those three plus the structure document, making any floor change a four-place edit. All of
+        it moved to the structure document, leaving each component's Build section with its own
+        target name and its module-versus-translation-unit status.
+      </t-b>
+      <t-b>
+        Two redundancies survived every pass, and both survived deliberately. &sect;5.1's help text
+        and &sect;5.2's diagnostic table repeat what &sect;5 already says, because the help text
+        is fixed text a test compares against and the table supplies the wording each implementation is
+        expected to adopt. And two warnings in the C++ Dirnav spec were kept
+        by name -
+        <code>std::filesystem::path::extension()</code> disagrees with &sect;5 on dot-files, and
+        <code>directory_iterator</code> yields entries in an unspecified order - on the ground that
+        each stops an implementer writing something plausible and wrong.
+      </t-b>
+
+      <a id="tree"></a>
+      <h3>5. &nbsp;The Map</h3>
+      <t-b>
+        <code>Project_Tree.md</code> lists every file in the project with a legend line naming its
+        role. It is maintained by hand as documents are added, and the records show it updated in
+        nearly every turn that created a file.
+      </t-b>
+      <h5 class="indent">Project_Tree.md</h5>
+<div class="mdview">
+<h2>Project Tree — Spec_driven_TextFinder</h2>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Prompts_Constitution.md
+├── Prompts_Fix_Constitution.md
+├── Important_Notes.md
+├── Spec_TextFinder.md
+├── Spec_TextFinder.docx
+├── Prompts_Spec_TextFinder.md
+├── Prompts_Fix_Spec_TextFinder.md
+├── Prompts_Fix_Specifications_2.md
+├── Page_Structure.md
+├── Prompts_Page_Structure.md
+├── Text_Tone.md
+├── Prompts_Text_Tone.md
+├── Prompts_Pages.md
+├── Page_Tree_*.md
+├── Project_Tree.md
+├── README.md
+├── Lessons_Learned.md
+├── render_markdown_skill.md
+├── Spec_Driven_TextFinder_Overview.pptx
+├── Spec_Driven_TextFinder_Cpp.pptx
+├── CLAUDE.md
+├── archive/
+├── Fixture/
+│   ├── Fixture.md
+│   ├── cases.txt
+│   ├── .gitattributes
+│   ├── tree/
+│   │   ├── alpha.txt
+│   │   ├── crlf.txt
+│   │   ├── cr.md
+│   │   ├── empty.txt
+│   │   ├── bom.txt
+│   │   ├── binary.bin
+│   │   ├── invalid.txt
+│   │   ├── .gitignore
+│   │   ├── noext
+│   │   ├── sub/
+│   │   │   └── deep.txt
+│   │   └── build/
+│   │       └── pruned.txt
+│   └── expected/
+│       └── &lt;one .txt per case in cases.txt&gt;
+├── Cpp_Spec_driven_TextFinder/
+│   ├── Cpp_TextFinder_Structure.md
+│   ├── Prompts_Cpp_TextFinder_Structure.md
+│   ├── Prompts_Fix_Cpp_TextFinder_Structure.md
+│   ├── Prompts_Fix_Spec_Cpp_TextFinder.md
+│   ├── Prompts_Build_Cpp_TextFinder.md
+│   ├── Prompts_Cpp_Spec_driven_TextFinder_Tests.md
+│   ├── Prompts_Final_Tweaks_TextFinder.md
+│   ├── CMakeLists.txt
+│   ├── run_unit_tests.bat
+│   ├── run_integration_tests.bat
+│   ├── run_demo.bat
+│   ├── Demo_9-24-2026.md
+│   ├── Cpp_TextFinder_Demonstration.md
+│   ├── src/
+│   │   ├── Cpp_TextFinder_IntegrationTest.ixx
+│   │   ├── Cpp_TextFinder_IntegrationTest_Driver.cpp
+│   │   ├── Cpp_TextFinder_Demo.ixx
+│   │   └── Cpp_TextFinder_Demo_Driver.cpp
+│   ├── Cpp_Spec_driven_TextFinder_Entry/
+│   │   ├── Spec_Cpp_TextFinder_Entry.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Entry.md
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Entry.md
+│   │   ├── CMakeLists.txt
+│   │   └── src/
+│   │       └── main.cpp
+│   ├── Cpp_Spec_driven_Cmdline/
+│   │   ├── Spec_Cpp_TextFinder_Cmdline.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Cmdline.md
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+│   │   ├── CMakeLists.txt
+│   │   └── src/
+│   │       ├── Cpp_TextFinder_Cmdline.ixx
+│   │       ├── Cpp_TextFinder_Cmdline_UnitTest.ixx
+│   │       └── Cpp_TextFinder_Cmdline_TestDriver.cpp
+│   ├── Cpp_Spec_driven_Dirnav/
+│   │   ├── Spec_Cpp_TextFinder_Dirnav.md
+│   │   ├── Prompts_Spec_Cpp_TextFinder_Dirnav.md
+│   │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+│   │   ├── CMakeLists.txt
+│   │   └── src/
+│   │       ├── Cpp_TextFinder_Dirnav.ixx
+│   │       ├── Cpp_TextFinder_Dirnav_UnitTest.ixx
+│   │       └── Cpp_TextFinder_Dirnav_TestDriver.cpp
+│   └── Cpp_Spec_driven_Output/
+│       ├── Spec_Cpp_TextFinder_Output.md
+│       ├── Prompts_Spec_Cpp_TextFinder_Output.md
+│       ├── Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+│       ├── CMakeLists.txt
+│       └── src/
+│           ├── Cpp_TextFinder_Output.ixx
+│           ├── Cpp_TextFinder_Output_UnitTest.ixx
+│           └── Cpp_TextFinder_Output_TestDriver.cpp
+├── Rust_Spec_driven_TextFinder/
+│   ├── Rust_TextFinder_Structure.md
+│   ├── Prompts_Build_Rust_TextFinder.md
+│   ├── Prompts_maintainability_Rust_TextFinder.md
+│   ├── Cargo.toml
+│   ├── Cargo.lock
+│   ├── run_unit_tests.bat
+│   ├── run_integration_tests.bat
+│   ├── run_demo.bat
+│   ├── Demo_9-24-2026.md
+│   ├── Rust_Spec_driven_TextFinder_Entry/
+│   │   ├── Spec_Rust_TextFinder_Entry.md
+│   │   ├── Cargo.toml
+│   │   ├── src/
+│   │   │   └── main.rs
+│   │   └── tests/
+│   │       ├── integration.rs
+│   │       └── demonstration.rs
+│   ├── Rust_Spec_driven_Cmdline/
+│   │   ├── Spec_Rust_TextFinder_Cmdline.md
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   │       ├── lib.rs
+│   │       └── unit_tests.rs
+│   ├── Rust_Spec_driven_Dirnav/
+│   │   ├── Spec_Rust_TextFinder_Dirnav.md
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   │       ├── lib.rs
+│   │       └── unit_tests.rs
+│   └── Rust_Spec_driven_Output/
+│       ├── Spec_Rust_TextFinder_Output.md
+│       ├── Cargo.toml
+│       └── src/
+│           ├── lib.rs
+│           └── unit_tests.rs
+├── CSharp_Spec_driven_TextFinder/
+│   ├── CSharp_TextFinder_Structure.md
+│   ├── Prompts_Build_CSharp_TextFinder.md
+│   ├── CSharp_TextFinder.sln
+│   ├── run_unit_tests.bat
+│   ├── run_integration_tests.bat
+│   ├── run_demo.bat
+│   ├── Demo_9-24-2026.md
+│   ├── test/
+│   │   ├── CSharp_TextFinder_IntegrationTest.csproj
+│   │   └── IntegrationTests.cs
+│   ├── demo/
+│   │   ├── CSharp_TextFinder_Demo.csproj
+│   │   └── Demo.cs
+│   ├── CSharp_Spec_driven_TextFinder_Entry/
+│   │   ├── Spec_CSharp_TextFinder_Entry.md
+│   │   ├── CSharp_TextFinder_Entry.csproj
+│   │   └── src/
+│   │       └── Program.cs
+│   ├── CSharp_Spec_driven_Cmdline/
+│   │   ├── Spec_CSharp_TextFinder_Cmdline.md
+│   │   ├── CSharp_TextFinder_Cmdline.csproj
+│   │   ├── src/
+│   │   │   ├── ProgramCommands.cs
+│   │   │   └── CommandLine.cs
+│   │   └── test/
+│   │       ├── CSharp_TextFinder_Cmdline_UnitTest.csproj
+│   │       └── UnitTests.cs
+│   ├── CSharp_Spec_driven_Dirnav/
+│   │   ├── Spec_CSharp_TextFinder_Dirnav.md
+│   │   ├── CSharp_TextFinder_Dirnav.csproj
+│   │   ├── src/
+│   │   │   ├── IOutput.cs
+│   │   │   └── Dirnav.cs
+│   │   └── test/
+│   │       ├── CSharp_TextFinder_Dirnav_UnitTest.csproj
+│   │       └── UnitTests.cs
+│   └── CSharp_Spec_driven_Output/
+│       ├── Spec_CSharp_TextFinder_Output.md
+│       ├── CSharp_TextFinder_Output.csproj
+│       ├── src/
+│       │   └── StdoutSink.cs
+│       └── test/
+│           ├── CSharp_TextFinder_Output_UnitTest.csproj
+│           └── UnitTests.cs
+└── Python_Spec_driven_TextFinder/
+    ├── Python_TextFinder_Structure.md
+    ├── Prompts_Build_Python_TextFinder.md
+    ├── Python_TextFinder.bat
+    ├── Python_TextFinder
+    ├── run_unit_tests.bat
+    ├── run_integration_tests.bat
+    ├── run_demo.bat
+    ├── Demo_9-24-2026.md
+    ├── test/
+    │   └── integration_tests.py
+    ├── demo/
+    │   └── demo.py
+    ├── Python_Spec_driven_TextFinder_Entry/
+    │   ├── Spec_Python_TextFinder_Entry.md
+    │   └── src/
+    │       └── python_textfinder_entry/
+    │           ├── __init__.py
+    │           ├── entry.py
+    │           └── __main__.py
+    ├── Python_Spec_driven_Cmdline/
+    │   ├── Spec_Python_TextFinder_Cmdline.md
+    │   ├── src/
+    │   │   └── python_textfinder_cmdline/
+    │   │       ├── __init__.py
+    │   │       ├── program_commands.py
+    │   │       └── command_line.py
+    │   └── test/
+    │       └── unit_tests.py
+    ├── Python_Spec_driven_Dirnav/
+    │   ├── Spec_Python_TextFinder_Dirnav.md
+    │   ├── src/
+    │   │   └── python_textfinder_dirnav/
+    │   │       ├── __init__.py
+    │   │       ├── output.py
+    │   │       └── dirnav.py
+    │   └── test/
+    │       └── unit_tests.py
+    └── Python_Spec_driven_Output/
+        ├── Spec_Python_TextFinder_Output.md
+        ├── src/
+        │   └── python_textfinder_output/
+        │       ├── __init__.py
+        │       └── stdout_sink.py
+        └── test/
+            └── unit_tests.py
+</code></pre>
+<p>Build output and editor settings are omitted: <code>build/</code>, <code>target/</code>, <code>bin/</code>, <code>obj/</code>, <code>__pycache__/</code>, and <code>.vscode/</code>. The first five are names the default skip list of Spec_TextFinder.md §3.2 prunes, so a demonstration rooted here does not report them either. Each is ignored by a path-scoped rule in the repository's root <code>.gitignore</code>, so no name common in the rest of the site is ignored on its account.</p>
+<h3>Legend</h3>
+<h4>Project level</h4>
+<ul>
+<li><code>Constitution.md</code> — governing rules for this project (<code>Spec_driven_TextFinder/</code> and its children)</li>
+<li><code>Spec_*.md</code> — behavioral specifications; authoritative source for code</li>
+<li><code>*Structure.md</code> — project/component structure; authoritative source for code</li>
+<li><code>Spec_TextFinder.docx</code> — a Word copy of <code>Spec_TextFinder.md</code>. The Markdown is the authority, and Constitution.md rule 1 derives no code from the copy</li>
+<li><code>Page_Structure.md</code> — the set of Spec-Driven pages in <code>Code/</code> (the <code>Spec_Driven_Design_*.html</code> pages and the three <code>LLM_*.html</code> pages of the References thread), what each covers, and how a reader moves among them</li>
+<li><code>Text_Tone.md</code> — the rules governing the prose those pages carry</li>
+<li><code>Important_Notes.md</code> — open questions and deferred decisions: a case no document settles, a rule one implementation has outrun, or a change landed in <code>Spec_TextFinder.md</code> and not yet in every implementation. Not a specification, and nothing in it authorizes code</li>
+<li><code>Fixture/</code> — the shared conformance artifact of Spec_TextFinder.md §6.2: one tree, one list of command lines, and the stdout and exit code each must produce. Captured output, not a source; Constitution.md rule 1 admits no code derived from it. <code>.gitattributes</code> sets <code>* -text</code> so git never normalizes the CRLF and bare-CR files</li>
+<li><code>README.md</code> — what TextFinder is, for a reader arriving at the folder</li>
+<li><code>Page_Tree_*.md</code> — one per page of the six threads that serve the two goals of Page_Structure.md §1, 42 in all, named for the page it belongs to; the References thread has none. Each names every file its page cites and places it in the tree; a directory holding no cited file does not appear. The page renders its own in a <code>&lt;details&gt;</code> block ahead of its Section 1, so the file is the source and the block is the view</li>
+<li><code>Project_Tree.md</code> — this document; <code>Code/Spec_Driven_Design_Project_Tree.html</code> renders it</li>
+<li><code>Lessons_Learned.md</code> — what the project taught about spec-driven design with Claude Code, in two lists: the author's own, and lessons Claude drew from the review of 2026-09-24 and the work that followed it</li>
+<li><code>render_markdown_skill.md</code> — reader documentation for the render-md-details skill, which renders the project's Markdown documents into the Spec-Driven pages. The skill's <code>SKILL.md</code>, under <code>.claude/skills/render-md-details/</code> at the repository root, is the operational contract and wins where the two disagree</li>
+<li><code>Spec_Driven_TextFinder_Overview.pptx</code> — a 26-slide deck summarizing the two goals and the Process and Behavior threads</li>
+<li><code>Spec_Driven_TextFinder_Cpp.pptx</code> — a 28-slide deck summarizing the C++ thread</li>
+<li><code>CLAUDE.md</code> — instructions Claude Code loads in every session working in this folder: re-read a file immediately before editing it, and keep the hand edits made between turns</li>
+<li><code>archive/</code> — superseded documents, kept for reference; not enumerated here, and pruned by the skip list</li>
+</ul>
+<h4>Prompt records</h4>
+<ul>
+<li><code>Prompts_*.md</code> — records of the spec-driven design conversations; not inputs to code</li>
+<li><code>Prompts_Fix_*.md</code> — records of subsequent refinement conversations for the same artifact</li>
+<li><code>Prompts_Fix_Spec_Cpp_TextFinder.md</code> — refinements reaching across every C++ component and the project spec</li>
+<li><code>Prompts_Fix_Specifications_2.md</code> — record of a second specification pass on 2026-10-08: moving platform and character-type requirements to the documents that own them, then compressing the whole corpus</li>
+<li><code>Prompts_Build_&lt;Lang&gt;_TextFinder.md</code> — record of turning one language's specifications into working code; the Python one also records the writing of those specifications, the two having happened in one session, so that thread has no separate <code>Prompts_Spec_*.md</code></li>
+<li><code>Prompts_Cpp_Spec_driven_TextFinder_Tests.md</code> — record of building and running the C++ test suites</li>
+<li><code>Prompts_maintainability_Rust_TextFinder.md</code> — record of reviewing the finished Rust implementation for idiom and code smells; a review of code already written rather than a conversation that produced any</li>
+<li><code>Prompts_Final_Tweaks_TextFinder.md</code> — record of the switch-default, first-match, and demonstration changes</li>
+<li><code>Prompts_Pages.md</code> — record of generating the web pages Page_Structure.md defines</li>
+</ul>
+<p>Page_Structure.md §8 assigns each record to exactly one page: a record produced at the project level goes to the Process thread, one produced inside a language's folder to that language's thread.</p>
+<h4>Shared by every implementation</h4>
+<ul>
+<li><code>Spec_&lt;Lang&gt;_TextFinder_&lt;Component&gt;.md</code> — one component specification per component folder, citing the project spec</li>
+<li><code>run_unit_tests.bat</code>, <code>run_integration_tests.bat</code> — run the suites, announcing each and its exit status</li>
+<li><code>run_demo.bat</code> — runs the demonstration</li>
+<li><code>Demo_&lt;date&gt;.md</code> — a capture of the demonstration's output, stating the date it was taken; a stale capture is replaced by a fresh one rather than edited (Spec_TextFinder.md §6.2)</li>
+</ul>
+<h4>C++</h4>
+<ul>
+<li><code>src/</code> — implementation of the sibling <code>Spec_*.md</code>, one per component</li>
+<li><code>*_UnitTest.ixx</code> — tests for that component, exporting one entry point; <code>*_TestDriver.cpp</code> runs it</li>
+<li><code>Cpp_TextFinder_IntegrationTest.ixx</code> — drives the built executable end to end, covering the Entry binary</li>
+<li><code>Cpp_TextFinder_Demo.ixx</code> — runs the executable against this project's own tree and shows the output</li>
+<li><code>Cpp_TextFinder_Demonstration.md</code> — a later capture of that output, dated 2026-10-09; <code>Demo_9-24-2026.md</code> holds the first</li>
+<li><code>CMakeLists.txt</code> — build definition; the top-level one configures the whole project</li>
+</ul>
+<h4>Rust</h4>
+<ul>
+<li><code>lib.rs</code>, <code>main.rs</code> — implementation of the sibling <code>Spec_Rust_*.md</code>, one package per component</li>
+<li><code>unit_tests.rs</code> — the unit suite for the library it sits beside, compiled under <code>#[cfg(test)]</code></li>
+<li><code>tests/integration.rs</code> — drives the built executable end to end, covering the Entry binary</li>
+<li><code>tests/demonstration.rs</code> — runs the executable against this project's own tree and shows the output</li>
+<li><code>Cargo.toml</code> — package definition; the top-level one is the workspace holding the four members</li>
+</ul>
+<h4>C#</h4>
+<ul>
+<li><code>src/</code> — implementation of the sibling <code>Spec_CSharp_*.md</code>, one project per component</li>
+<li><code>test/UnitTests.cs</code> — the unit suite for the component it sits under, its own console project</li>
+<li><code>test/IntegrationTests.cs</code> — drives the built executable end to end, covering the Entry binary</li>
+<li><code>demo/Demo.cs</code> — runs the executable against this project's own tree and shows the output</li>
+<li><code>*.csproj</code> — project definition; <code>CSharp_TextFinder.sln</code> holds all nine</li>
+</ul>
+<p>Each C# suite is a console project returning its failure count rather than a <code>dotnet test</code> target, because every test adapter arrives as a NuGet package and Spec_TextFinder.md §6 admits no third-party test framework. That is why the unit suites sit in a <code>test/</code> folder beside <code>src/</code> rather than inside it, and why a suite sees only its component's public surface.</p>
+<h4>Python</h4>
+<ul>
+<li><code>src/&lt;package&gt;/</code> — implementation of the sibling <code>Spec_Python_*.md</code>, one package per component</li>
+<li><code>test/unit_tests.py</code> — the unit suite for the component it sits under, run as a script</li>
+<li><code>test/integration_tests.py</code> — drives the assembled program end to end, covering the Entry binary</li>
+<li><code>demo/demo.py</code> — runs the program against this implementation's own tree and shows the output</li>
+<li><code>Python_TextFinder.bat</code>, <code>Python_TextFinder</code> — launchers, one per platform, that set <code>PYTHONPATH</code> and invoke <code>python -m python_textfinder_entry</code>; <code>Python_TextFinder</code> is the name the help text of Spec_TextFinder.md §5.1 carries</li>
+</ul>
+<p>There is no project file and no build definition, because Python compiles on import. Imports resolve through <code>PYTHONPATH</code>, carrying the four <code>src/</code> folders, which the launchers and the three runners set. Spec_TextFinder.md §6.2 has a runner build what it is about to run, so each runner invokes <code>python -m compileall</code> over those four folders first and counts every suite as failed if that reports an error.</p>
+<p>Each Python suite runs its cases through <code>unittest</code> and exits with the number that failed. Unlike the C# implementation, which had to hand-write a runner because every .NET test adapter arrives as a NuGet package, this one uses a framework that ships with the interpreter and so satisfies the dependency rule of Spec_TextFinder.md §6 without writing one; <code>pytest</code> is third-party and is not used.</p>
+</div>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#kinds">five kinds</a></menu-elem>
+        <menu-elem class="secElem"><a href="#order">order</a></menu-elem>
+        <menu-elem class="secElem"><a href="#citation">citation chain</a></menu-elem>
+        <menu-elem class="secElem"><a href="#whycite">why cite</a></menu-elem>
+        <menu-elem class="secElem"><a href="#tree">the map</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenProcessPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 3, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Cpp_Dirnav.html - C++ thread, page 4
+-->
+<head>
+  <title>Spec-Driven C++: Dirnav</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Cpp_Dirnav.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven C++: Dirnav</h2>
+        <h4 class="indent" id="subtitle">traversal, admission, matching, and emission in one class template</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Traversal.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>Cpp_TextFinder_Dirnav</code>, which walks, selects, reads,
+          matches, and formats. It is the only component that touches file contents, and it writes
+          to no stream.
+          <ul>
+            <li>
+              A class template constrained on the <code>Output</code> base class it declares and
+              does not implement, so the polymorphism is a compile-time check rather than a
+              runtime dispatch.
+            </li>
+            <li>
+              One instance serves every root path, so the expression compiles once per run.
+            </li>
+            <li>
+              <code>search</code> returns nothing - every failure it meets is announced through
+              <code>Output</code>, so the caller has nothing to report on its behalf.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            Every line Dirnav produces goes to the <code>Output</code> object the binary supplies,
+            at the moment Dirnav produces it, and nothing accumulates per file. The
+            <code>void</code> return of <code>search</code> came out of review: the original
+            <code>bool</code> reported an unopenable root and a root that was neither file nor
+            directory the same way, and once Dirnav announced root failures itself, the return value
+            had no consumer.
+          </t-b>
+          <t-b>
+            The specification rejects several standard-library calls by name, because the plausible
+            call gives the wrong answer here.
+            <ul class="tight">
+              <li><code>path::extension()</code> returns nothing for <code>.gitignore</code>, where
+                the project specification gives it an extension.</li>
+              <li><code>recursive_directory_iterator</code> would have to be told after the fact
+                about <code>/s</code> and the skip list, so Dirnav writes its own recursion over
+                <code>directory_iterator</code>.</li>
+              <li><code>generic_string()</code> passes invalid bytes through silently on POSIX and
+                throws out of the walk on Windows.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            Dirnav's own <code>renderPath</code> replaces that last call. It behaves the same on
+            both platforms, leaves no conversion that could throw, and reports whether it had to
+            substitute a character. An entry whose name will not render draws
+            <code>cannot open</code> before every test but the symbolic-link check, so the code
+            after that gate always holds a name.
+          </t-b>
+          <t-b>
+            Two behaviors take little code. Two constructor flags record the no-content case - the
+            default expression, with neither line numbers nor matched lines requested - and a
+            selected file that passes the size test and is not empty then yields its path line
+            without being opened. The run counts take two increments, each at the one point that
+            decides the count, so where those two lines sit excludes everything the specification
+            excludes.
+          </t-b>
+          <t-b>
+            The build taught one language rule: helpers placed in an anonymous namespace compile but
+            do not link when a class template calls them from another translation unit.
+            Non-exported <code>inline</code> functions at module scope fix it, and the source
+            records why. The page closes with the source and the prompt records.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Spec_Cpp_TextFinder_Dirnav.md</summary>
+<div class="mdview">
+<h2>Spec_Cpp_TextFinder_Dirnav — Directory Navigation Library Specification</h2>
+<p>Specification for the <code>Cpp_TextFinder_Dirnav</code> library of the C++ TextFinder implementation. This document is the C++ binding of <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> §3.2–§3.4, which remain the authority for traversal, matching, and output behavior; it inherits structural decisions from <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>. Its consumer is <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>; it takes its commands from <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a>.</p>
+<h3>1. Purpose</h3>
+<p><code>Cpp_TextFinder_Dirnav</code> walks a directory tree, reads each selected file, evaluates the regular expression against each line, and formats every matching file into the block Spec_TextFinder.md §3.4 fixes, emitting each of its lines as it is produced. It is the only component that touches file contents, and it writes to no stream.</p>
+<h3>2. Scope</h3>
+<p>This spec covers only the library. Command-line parsing is specified in Spec_Cpp_TextFinder_Cmdline.md, skip-list ownership and process-level concerns in Spec_Cpp_TextFinder_Entry.md, and the destination of emitted strings in Spec_Cpp_TextFinder_Output.md.</p>
+<h3>3. Responsibilities</h3>
+<p>The library:</p>
+<ul>
+<li>Is implemented as a C++ module targeting C++23, using modern idiomatic C++ constructs.</li>
+<li>Defines the abstract base class <code>Output</code> and binds to a concrete implementation of it through a template parameter.</li>
+<li>Compiles the <code>/r</code> expression once at construction and reuses it for every line of every file across every root path.</li>
+<li>Implements the traversal, file-admission, matching, and announcement behavior of Spec_TextFinder.md §3.2–§3.4, emitting every block line and announcement through <code>Output</code>.</li>
+</ul>
+<h3>4. Public Interface</h3>
+<p>The module interface unit <code>Cpp_TextFinder_Dirnav.ixx</code> declares module <code>Cpp_TextFinder_Dirnav</code> and exports the following at global scope, matching the unqualified type usage in Spec_Cpp_TextFinder_Entry.md:</p>
+<pre><code class="language-cpp">export module Cpp_TextFinder_Dirnav;
+
+import std;
+import Cpp_TextFinder_Cmdline;
+
+export class Output {
+public:
+    virtual ~Output() = default;
+    virtual void output(const std::string&amp; text) = 0;
+};
+
+export using SkipList = std::vector&lt;std::string&gt;;
+
+export template &lt;typename Out&gt;
+    requires std::derived_from&lt;Out, Output&gt;
+class Cpp_TextFinder_Dirnav {
+public:
+    Cpp_TextFinder_Dirnav(Out&amp; out, const SkipList&amp; skips, const ProgramCommands&amp; commands);
+    void search(const std::filesystem::path&amp; root);
+    void emitRunSummary();
+};
+</code></pre>
+<p>Member definitions live in the interface unit, since <code>Cpp_TextFinder_Dirnav</code> is a template.</p>
+<p>The constructor compiles <code>commands.regexText</code> with <code>std::regex</code>, constructed with <code>std::regex::ECMAScript</code> — the engine Spec_TextFinder.md §6.1 assigns to C++ — and lets <code>std::regex_error</code> propagate when it will not compile; <code>Cpp_TextFinder_Entry</code> catches it and reports the malformed-regex usage diagnostic of Spec_TextFinder.md §5.2. <code>Cpp_TextFinder_Cmdline</code> guarantees the text is non-empty. All three constructor arguments are retained by reference and are owned by <code>Cpp_TextFinder_Entry</code>, which keeps them alive for the lifetime of the instance; the skip list and the commands are consulted but never modified.</p>
+<p><code>search</code> traverses one root path and returns nothing: every failure it meets is announced through <code>Output</code> per §5. A single instance is reused across every root path, so the compiled expression is built once per run, and <code>search</code> carries no state from one call to the next but for the two run counts of §8.1, which accumulate across calls by design.</p>
+<p><code>emitRunSummary</code> writes the run summary Spec_TextFinder.md §3.6 requires and is called once, by <code>Cpp_TextFinder_Entry</code>, after the last <code>search</code> returns. It takes no argument and returns nothing: the counts are this instance's own, and the sole reason the call sits with the caller is that only the caller knows which root was the last. The library exposes no accessor for either count — the summary line is the whole of what they are for.</p>
+<h3>5. Traversal Rules</h3>
+<ol>
+<li><strong>Root paths.</strong> Per Spec_TextFinder.md §3.2 and §3.4.</li>
+<li><strong>Order and descent.</strong> The depth-first order of Spec_TextFinder.md §3.2, with the recursion written explicitly: one function iterates a directory and calls itself on each subdirectory it decides to enter, so that entries are handled as <code>std::filesystem::directory_iterator</code> yields them, without being collected or reordered. <code>std::filesystem::recursive_directory_iterator</code> is not used — the library controls its own descent. <code>directory_iterator</code> enumerates a single level only; its order is unspecified by the standard and is whatever the platform facility §3.2 names returns.</li>
+<li><strong>Recursion.</strong> Subdirectories are descended only when <code>/s</code> is <code>true</code>.</li>
+<li><strong>Skip list.</strong> Per Spec_TextFinder.md §3.2.</li>
+<li><strong>Symbolic links.</strong> A directory entry that is a symbolic link is passed over silently, whatever its target, since no attempt is made to open it.</li>
+<li><strong>Unrenderable names.</strong> An entry whose name this implementation cannot render as text — §8 names which those are — is not entered and not searched, and draws <code>cannot open &lt;path&gt;</code> per Spec_TextFinder.md §3.4, with the text §8 produces. The test runs on every entry immediately after the symbolic-link test of rule 5, and therefore before the skip-list test, before the extension filter of §6, and before any attempt to open — which is what §3.4 requires, that rule being written over every such file rather than over the selected ones.</li>
+<li><strong>Failed opens.</strong> Per Spec_TextFinder.md §3.4.</li>
+</ol>
+<p>A symbolic link is tested before rule 6, so one whose name cannot be rendered is passed over silently like any other link rather than announced: rule 5 turns on the entry's kind, which costs no conversion, and §3.2 asks for silence there.</p>
+<h3>6. File Selection</h3>
+<p>Selection follows the <code>/p</code> rules of Spec_TextFinder.md §5. The list arrives from <code>Cpp_TextFinder_Cmdline</code> already normalized to bare extensions.</p>
+<p><code>std::filesystem::path::extension()</code> does not implement those rules: it returns an empty string for <code>.gitignore</code>, whereas §5 gives that file the extension <code>gitignore</code>. The extension is therefore taken as the text after the last <code>.</code> in the file name, with no special case for a leading dot, and a name holding no <code>.</code> at all has no extension. <code>u8string()</code> is not used: it returns <code>std::u8string</code>, which will not compare against the <code>std::string</code> extensions <code>Cpp_TextFinder_Cmdline</code> supplies. The name comes from the helper §8 fixes rather than from <code>filename().string()</code>, whose conversion can throw on Windows; §5 rule 6 has already refused every entry that helper cannot render, so selection sees a name and never a failure.</p>
+<p>Selection applies uniformly: a root path that is a regular file is filtered by <code>/p</code> like any other file.</p>
+<h3>7. Content Decoding and Line Splitting</h3>
+<p>A selected file is put to the three admission tests of Spec_TextFinder.md §3.3. The size test is applied to the size reported by the filesystem, so a file above the limit is never read into memory; the NUL and UTF-8 tests are applied to the bytes read. UTF-8 validation rejects truncated sequences, overlong encodings, encoded surrogates, and scalar values above U+10FFFF.</p>
+<p>The constructor records whether the run satisfies §3.3's no-content case — <code>regexText</code> equal to <code>.</code> with <code>lineNumbers</code> and <code>matchedLine</code> both <code>false</code>. When it does, a selected file that passes the size test and is not empty produces a block of its path line alone, <code>std::ifstream</code> is never opened for it, and §3.3's rule that no file announcement accompanies that block applies unchanged.</p>
+<p>Lines are then split per Spec_TextFinder.md §3.3, and line numbers count every line, including those that do not match.</p>
+<h3>8. Matching and Emission</h3>
+<p>The compiled expression is evaluated against each line with <code>std::regex_search</code>, which gives the anywhere-in-the-line match Spec_TextFinder.md §3.3 requires. The line is passed as its bytes, so <code>.</code>, a character class, and a class escape each match one byte rather than one Unicode scalar value; Spec_TextFinder.md §6.1 records that as this implementation's divergence from the other three on a non-ASCII line.</p>
+<p>Blocks are emitted as Spec_TextFinder.md §3.4 fixes — form, indent, field separator, emission timing, and the single path line per matching file. The library tracks per file whether it has written that line, returns from the loop at the first match when <code>lineNumbers</code> and <code>matchedLine</code> are both <code>false</code>, and otherwise runs to the end of the file writing one detail line as each matching line is evaluated. Nothing is accumulated: <code>Output</code> receives each line as it is produced.</p>
+<p><code>&lt;path&gt;</code> begins with the root path <code>search</code> was given, and a leading <code>./</code> contributed by a root path of <code>.</code> is removed. <code>generic_u8string()</code> is not used: <code>Output::output</code> takes a <code>std::string</code>, not the <code>std::u8string</code> it returns.</p>
+<p>Spec_TextFinder.md §3.4 leaves to this document which names this implementation cannot render as text, and they are these: on POSIX, a name holding a byte sequence that is not valid UTF-8; on Windows, a name holding an unpaired surrogate code unit. Both follow from the native string type <code>std::filesystem::path</code> carries on each platform — <code>char</code> on POSIX, <code>wchar_t</code> on Windows — and the paragraphs below turn on that same split. §5 rule 6 fixes what happens to such an entry; §3.4 fixes what its announcement says.</p>
+<p><code>path::generic_string()</code> is not used either, and the reason is that rule. Its behavior is not the same on both platforms this implementation targets. On POSIX the native string is already <code>char</code>, so it copies bytes and cannot fail, and a name holding bytes that are not valid UTF-8 passes through unexamined. On Windows the native string is <code>wchar_t</code>, so it must convert UTF-16 to narrow, and an unpaired surrogate has no encoding — the standard has that conversion throw <code>std::system_error</code>. One platform therefore never reports the condition §3.4 defines, and the other reports it by throwing out of the walk.</p>
+<p>Rendering is performed instead by a helper that behaves identically on both and never throws. It produces the generic form with <code>/</code> separators, substitutes U+FFFD REPLACEMENT CHARACTER for each unit that will not render, and reports whether it substituted any. On POSIX it walks the bytes with the same validity test <code>validUtf8</code> applies to file contents, copying each valid sequence and substituting for each byte that begins none. On Windows it walks the UTF-16 units, encoding each to UTF-8 and substituting for each unpaired surrogate. It calls neither <code>generic_string()</code> nor <code>filename().string()</code>, so there is no conversion left to throw and nothing to catch.</p>
+<p>§5 rule 6 consumes the second return: an entry the helper had to substitute for is announced and skipped, and traversal continues with the next entry. Every name that survives that gate renders without substitution, so <code>baseName</code> and the block's path line receive text that is the name, and the U+FFFD form appears in one place only — the <code>cannot open</code> announcement naming the entry that failed the gate.</p>
+<p>Announcements go through the same <code>Output</code>, in the forms and under the gating of Spec_TextFinder.md §3.4, each emitted as the library reaches the entry it names. <code>commands.suppressOnNoMatch</code> is the <code>/h</code> field §3.4 gates file announcements on; under <code>/h false</code> a file searched without matching draws <code>searched &lt;path&gt;</code> once its last line has been evaluated, which is the first moment the library knows it matched nothing, and a file rejected by a content test draws <code>skipped &lt;path&gt;</code> at the point of rejection.</p>
+<h4>8.1 Run Summary</h4>
+<p>Spec_TextFinder.md §3.6 puts the two run counts in this library, for every implementation alike, and fixes the line they produce. Two <code>std::size_t</code> members hold them, both zero on construction, and neither is reset by <code>search</code>.</p>
+<p>The file count is incremented in the one place a file is examined: immediately after the <code>/p</code> test of §6 admits it and before its size is taken. Everything §3.6 excludes is therefore excluded by construction rather than by a second test — an entry refused by <code>/p</code>, a symbolic link, an entry beneath a pruned directory, an entry whose name will not render, and an entry that is neither a regular file nor a directory all fail or bypass that test and never reach the increment, though the last two draw <code>cannot open</code> on the way past. A file admitted and then announced <code>too large</code> or <code>cannot open</code> is counted, the increment standing ahead of both.</p>
+<p>The directory count is incremented at the head of the function §5 rule 2 recurses with, before <code>directory_iterator</code> is constructed, so a directory that cannot be enumerated is counted and announced alike. A root path that resolved to a directory reaches that function and is counted; a pruned directory and, under <code>/s false</code>, every subdirectory never reach it and are not.</p>
+<p><code>emitRunSummary</code> writes one line through <code>Output</code>, in the fixed form of Spec_TextFinder.md §3.6, with <code>std::to_string</code> on each count. It names no path, so §8's rendering rules do not reach it. <code>Cpp_TextFinder_Entry</code> calls it only on a run that traversed, per §3.6 and Spec_Cpp_TextFinder_Entry.md §4.</p>
+<h3>9. Build</h3>
+<p>Per <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>:</p>
+<ul>
+<li>CMake library target <code>Cpp_TextFinder_Dirnav</code>.</li>
+<li>Implemented as a C++ module; consumes the standard library via <code>import std;</code> and <code>ProgramCommands</code> via <code>import Cpp_TextFinder_Cmdline;</code>. It does not depend on <code>Cpp_TextFinder_Output</code>, which supplies the template argument at the point of use.</li>
+</ul>
+<h3>10. Non-Goals</h3>
+<ul>
+<li>The library does not parse the command line and does not read <code>argv</code>.</li>
+<li>The library does not own or extend the skip list, and does not implement <code>addSkipDirectory</code>.</li>
+<li>The library does not modify files, follow symbolic links, or report an exit code.</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Cpp_Dirnav.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven C++: Dirnav</h2>
+<p><code>Spec_Driven_Design_Cpp_Dirnav.html</code> cites 10 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Project_Tree.md
+├── Spec_TextFinder.md
+└── Cpp_Spec_driven_TextFinder/
+    ├── Cpp_TextFinder_Structure.md
+    ├── Cpp_Spec_driven_Cmdline/
+    │   └── Spec_Cpp_TextFinder_Cmdline.md
+    ├── Cpp_Spec_driven_Dirnav/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Dirnav.md
+    │   ├── Spec_Cpp_TextFinder_Dirnav.md
+    │   └── src/
+    │       └── Cpp_TextFinder_Dirnav.ixx
+    └── Cpp_Spec_driven_TextFinder_Entry/
+        ├── Spec_Cpp_TextFinder_Entry.md
+        └── src/
+            └── main.cpp
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="interface"></a>
+      <h3>1. &nbsp;Public Interface</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Dirnav</code> walks a directory tree, reads each selected file,
+        evaluates the expression against each line, and formats every matching file into the block
+        Spec_TextFinder.md &sect;3.4 fixes, emitting each of its lines as it is produced. It is the
+        only component that touches file contents, and it writes to no stream.
+      </t-b>
+      <t-b>
+        The module interface unit exports three things at global scope.
+      </t-b>
+<pre><code class="language-cpp">export class Output {
+public:
+    virtual ~Output() = default;
+    virtual void output(const std::string&amp; text) = 0;
+};
+
+export using SkipList = std::vector&lt;std::string&gt;;
+
+export template &lt;typename Out&gt;
+    requires std::derived_from&lt;Out, Output&gt;
+class Cpp_TextFinder_Dirnav {
+public:
+    Cpp_TextFinder_Dirnav(Out&amp; out, const SkipList&amp; skips, const ProgramCommands&amp; commands);
+    void search(const std::filesystem::path&amp; root);
+    void emitRunSummary();
+};</code></pre>
+      <t-b>
+        The class template declares the <code>Output</code> base class it does not implement, which
+        is what puts <code>Cpp_TextFinder_Output</code> downstream of it in the import chain. The
+        concept constraint makes the base class the requirement and the template parameter makes
+        the call direct, so the polymorphism is a compile-time check rather than a runtime
+        dispatch.
+      </t-b>
+      <t-b>
+        The constructor compiles <code>commands.regexText</code> with <code>std::regex</code>,
+        constructed with <code>std::regex::ECMAScript</code> - the engine Spec_TextFinder.md
+        &sect;6.1 assigns to C++ - and lets <code>std::regex_error</code> propagate when it will
+        not compile. <code>Cpp_TextFinder_Cmdline</code> guarantees the text is non-empty, so the
+        constructor never sees an empty expression. All three arguments are retained by reference
+        and owned by <code>Cpp_TextFinder_Entry</code>; the skip list and the commands are consulted
+        but never modified.
+      </t-b>
+      <t-b>
+        <code>search</code> returns nothing. Every failure it meets is announced through
+        <code>Output</code>, so the caller has nothing to report on its behalf. That return type is
+        a review outcome rather than a first draft: the original <code>bool</code> came back
+        <code>false</code> both for a root that could not be opened and for one that was neither
+        file nor directory, which would have had the binary print <code>cannot open</code> for
+        <code>/dev/null</code>. Once Dirnav announces root failures itself, the
+        <code>bool</code> has no consumer.
+      </t-b>
+      <t-b>
+        A single instance is reused across every root path, so the compiled expression is built once
+        per run. <code>search</code> carries no state from one call to the next but for the two run
+        counts of Section 5.1, which accumulate across calls by design. Member definitions live in
+        the interface unit, since the class is a template.
+      </t-b>
+      <t-b>
+        <code>emitRunSummary</code> writes the run summary Spec_TextFinder.md &sect;3.6 requires. It
+        takes no argument and returns nothing, the counts being this instance's own, and
+        <code>Cpp_TextFinder_Entry</code> calls it once after the last <code>search</code> returns.
+        The split is deliberate: the counts belong here because nothing else sees the entries, and
+        the call belongs to the caller because nothing here knows which root was the last. No
+        accessor is exported for either count - the line is the whole of what they are for, and the
+        unit suite reads them by reading that line through its own <code>Output</code>.
+      </t-b>
+
+      <a id="traversal"></a>
+      <h3>2. &nbsp;Traversal</h3>
+      <t-b>
+        <code>search</code> resolves a root before walking it. A symbolic link or a status query
+        that fails draws <code>cannot open</code>; a regular file is examined as a single file; a
+        directory is walked; anything else draws <code>cannot open</code>. The skip list is never
+        consulted for the root, which Spec_TextFinder.md &sect;3.2 exempts because the user named
+        it explicitly.
+      </t-b>
+      <t-b>
+        The recursion is written explicitly. <code>walk</code> iterates one directory and calls
+        itself on each subdirectory it decides to enter, so entries are handled as
+        <code>std::filesystem::directory_iterator</code> yields them, without being collected or
+        reordered.
+      </t-b>
+      <t-b>
+        Two standard-library choices are stated in the specification by name, and each rules out a
+        plausible alternative.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong><code>recursive_directory_iterator</code> is not used.</strong> The library
+            controls its own descent, because <code>/s</code> and the skip list both decide whether
+            to enter a directory and a recursive iterator would have to be told after the fact.</li>
+          <li><strong><code>directory_iterator</code> enumerates a single level only.</strong> Its
+            order is unspecified by the standard and is whatever <code>readdir</code> or
+            <code>FindFirstFileW</code> returns, which is exactly the platform facility
+            Spec_TextFinder.md &sect;3.2 requires an implementation to enumerate through. Entries
+            are neither sorted nor grouped, as &sect;3.2 forbids.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        The loop advances with <code>entry.increment(error)</code> rather than <code>++</code>,
+        because the throwing overload would turn a directory that becomes unreadable mid-iteration
+        into an exception the library has no way to report through <code>Output</code>. Each of the
+        three entry queries - <code>is_symlink</code>, <code>is_directory</code>,
+        <code>is_regular_file</code> - takes its own <code>std::error_code</code> for the same
+        reason.
+      </t-b>
+      <t-b>
+        The order of those three queries matters. A symbolic link is tested first and passed over
+        silently whatever its target, since no attempt is made to open it, so a link to a directory
+        never reaches the descent branch. A pruned directory draws no announcement either: pruning
+        is work the library chose not to do, and <code>cannot open</code> reports work it could not
+        do.
+      </t-b>
+      <t-b>
+        One gate sits between the link test and everything after it, and &sect;5 rule 6 fixes its
+        position: an entry whose own name will not render as text is announced with
+        <code>cannot open</code> and skipped. It runs before the skip-list test, before the
+        extension filter, and before any attempt to open, so such a name is announced whatever
+        <code>/p</code> holds - Spec_TextFinder.md &sect;3.4 writes that rule over every such file
+        rather than over the selected ones. A symbolic link is still tested first, so a link with
+        an unrenderable name stays silent: rule 5 turns on the entry's kind, which costs no
+        conversion, and &sect;3.2 asks for silence there.
+      </t-b>
+      <t-b>
+        The gate is what lets the rest of the library assume it holds a name. Everything after it
+        takes text as a <code>std::string</code>, and Section 5 covers the helper that produces
+        that text and decides whether an entry passes.
+      </t-b>
+
+      <a id="selection"></a>
+      <h3>3. &nbsp;File Selection</h3>
+      <t-b>
+        Selection follows the <code>/p</code> rules of Spec_TextFinder.md &sect;5, and the list
+        arrives from <code>Cpp_TextFinder_Cmdline</code> already normalized to bare extensions. An
+        empty list selects every file; a non-empty list selects a file whose extension matches an
+        entry.
+      </t-b>
+      <t-b>
+        <code>std::filesystem::path::extension()</code> does not implement those rules, and the
+        specification rejects it by name: it returns an empty string for
+        <code>.gitignore</code>, whereas &sect;5 gives that file the extension
+        <code>gitignore</code>. The extension is therefore taken as the text after the last
+        <code>.</code> in the file name, with no special case for a leading dot, and a name holding
+        no <code>.</code> at all has no extension.
+      </t-b>
+      <t-b>
+        The name itself comes from <code>baseName</code>, which routes through the
+        <code>renderPath</code> of Section 5 rather than calling
+        <code>path::filename().string()</code> - that call converts on Windows and can throw.
+        Nothing here has to handle the failure, because the Section 2 gate has already refused
+        every entry whose name will not render: selection sees a name and never a failure.
+      </t-b>
+      <t-b>
+        <code>u8string()</code> is rejected by name too, for a duller reason: it returns
+        <code>std::u8string</code>, which will not compare against the <code>std::string</code>
+        extensions the parser supplies. Both warnings survived every trimming pass, on the ground
+        that each stops an implementer writing something plausible and wrong.
+      </t-b>
+      <t-b>
+        Comparison goes through <code>sameName</code>, which is case-sensitive on POSIX and
+        case-insensitive on Windows per &sect;3.2 and &sect;5. The same function serves the skip
+        list, since the platform rule is the same for both, and it is the one place in the file
+        where <code>_WIN32</code> changes behavior rather than only including a header.
+      </t-b>
+      <t-b>
+        Selection applies uniformly: a root path that is a regular file is filtered by
+        <code>/p</code> like any other file. A root named on <code>/P</code> escapes the skip list
+        and does not escape the extension filter.
+      </t-b>
+
+      <a id="admission"></a>
+      <h3>4. &nbsp;Admission and the No-Content Case</h3>
+      <t-b>
+        <code>examine</code> applies the three admission tests of Spec_TextFinder.md &sect;3.3 in
+        the order the specification fixes. The size test reads filesystem metadata, so a file above
+        the limit is never read into memory; the NUL and UTF-8 tests read bytes.
+      </t-b>
+      <t-b>
+        The constructor records once, for the whole run, whether the no-content case applies -
+        <code>regexText</code> equal to <code>.</code> with <code>lineNumbers</code> and
+        <code>matchedLine</code> both <code>false</code>. Two flags carry it:
+      </t-b>
+<pre><code class="language-cpp">pathOnly_{!commands.lineNumbers &amp;&amp; !commands.matchedLine},
+contentNotNeeded_{pathOnly_ &amp;&amp; commands.regexText == "."}</code></pre>
+      <t-b>
+        When <code>contentNotNeeded_</code> holds, a selected file that passes the size test and is
+        not empty produces a block of its path line alone, and <code>std::ifstream</code> is never
+        opened for it. No file announcement accompanies that block: <code>searched</code> reports a
+        file that was read and matched nothing and <code>skipped</code> reports one a content test
+        rejected, and neither happened, so the library emits neither whatever <code>/h</code> says.
+        A selected file of zero size produces no block and draws no announcement either.
+      </t-b>
+      <t-b>
+        Both error announcements still work in this case, because both rest on metadata: a file
+        above the limit draws <code>too large</code>, and one whose metadata cannot be read draws
+        <code>cannot open</code>.
+      </t-b>
+      <t-b>
+        A file that needs reading is read in full, so one failing a later test is skipped entirely
+        rather than searched in part. The read allocates a string of the reported size, reads into
+        it, and resizes to <code>gcount()</code>, which is what makes a file that shrank between
+        the <code>file_size</code> call and the read produce a correct short string rather than a
+        buffer with garbage at the end.
+      </t-b>
+      <t-b>
+        <code>validUtf8</code> rejects truncated sequences, overlong encodings, encoded surrogates,
+        and scalar values above U+10FFFF. All four rejections are one line each in the source, with
+        the reason named in the comment, because "valid UTF-8" is a phrase two implementers read
+        differently and four named rejections are four test cases. A leading BOM is erased after
+        the tests, not before, so the three bytes count toward the size limit and toward the NUL
+        scan like any others.
+      </t-b>
+
+      <a id="matching"></a>
+      <h3>5. &nbsp;Matching and Emission</h3>
+      <t-b>
+        <code>splitLines</code> divides the bytes at LF, CRLF, or bare CR, and treats a final
+        unterminated run as a line. It returns <code>std::string_view</code> into the buffer rather
+        than copies, so a 10 MB file costs one allocation for its contents and one vector of views.
+        Line numbers count every line, matching or not.
+      </t-b>
+      <t-b>
+        Each line is evaluated with <code>std::regex_search</code>, which gives the
+        anywhere-in-the-line match &sect;3.3 requires. The line is passed as its bytes, so
+        <code>.</code>, a character class, and a class escape each match one byte rather than one
+        Unicode scalar value; &sect;6.1 records that as this implementation's divergence from the
+        other three on a non-ASCII line, and the divergence is a consequence of
+        <code>std::regex</code> over <code>char</code> rather than a choice made here.
+      </t-b>
+      <t-b>
+        <code>scan</code> writes the block and answers whether the file matched. Three rules
+        govern it, and all three are visible in a dozen lines:
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li><strong>The path line goes out at the first match</strong>, ahead of the detail line
+            for that same match, and an <code>opened</code> flag makes sure it goes out once. A
+            file that never matches produces no line at all; a file that matches many produces its
+            path line once.</li>
+          <li><strong>With neither <code>/n</code> nor <code>/L</code>, the loop returns as soon as
+            the path line is written.</strong> The block has no detail lines, so the first match
+            settles the file.</li>
+          <li><strong>Otherwise the loop runs to the end of the file</strong>, writing one detail
+            line - two spaces of indent, then the fields <code>/n</code> and <code>/L</code> select
+            - as each matching line is evaluated.</li>
+        </ol>
+      </t-b>
+      <t-b>
+        Nothing is accumulated for the file. <code>Output</code> receives each line as it is
+        produced, which is the pipeline behavior &sect;3.4's "as they occur" requires. Announcements
+        go through the same <code>Output</code>, at the point the failure or the finding is met, and
+        an error announcement is not gated on <code>/h</code>.
+      </t-b>
+      <t-b>
+        The <code>/h</code> gate is one line, <code>announceNoMatch</code>, and it reads as the rule
+        it implements: emit unless <code>suppressOnNoMatch</code>. A file announcement reports only
+        a file that produced no block, so it never repeats a path the output already carries -
+        <code>searched</code> at the moment the last line has been evaluated, which is the first
+        moment the library knows the file matched nothing, and <code>skipped</code> at the point of
+        rejection.
+      </t-b>
+      <t-b>
+        Path rendering strips a leading <code>./</code> contributed by a root of <code>.</code>,
+        per &sect;3.4. <code>generic_u8string()</code> is rejected by name for the same reason
+        <code>u8string()</code> is: <code>Output::output</code> takes a <code>std::string</code>.
+      </t-b>
+      <t-b>
+        <code>generic_string()</code> is rejected too, and its rejection is the most instructive
+        of the three, because the function looks correct and behaves differently on the two
+        platforms this implementation targets. On POSIX the native string is already
+        <code>char</code>, so it copies bytes and cannot fail - and a name holding bytes that are
+        not valid UTF-8 passes straight through, unexamined. On Windows the native string is
+        <code>wchar_t</code>, so it must convert UTF-16 to narrow, and an unpaired surrogate has no
+        encoding; the standard has that conversion throw <code>std::system_error</code>. One
+        platform never reports the condition &sect;3.4 defines, and the other reports it by
+        throwing out of the walk, where nothing catches it.
+      </t-b>
+      <t-b>
+        <code>renderPath</code> replaces it and behaves the same on both. It produces the generic
+        form, substitutes U+FFFD REPLACEMENT CHARACTER for each unit that will not render, and
+        reports through a reference parameter whether it substituted any. On POSIX it walks the
+        bytes with the same sequence test <code>validUtf8</code> applies to file contents, copying
+        each valid sequence and substituting for each byte that begins none. On Windows it walks
+        the UTF-16 units, mapping the separator, encoding each scalar value, and substituting for
+        each surrogate not part of a pair. It calls neither <code>generic_string()</code> nor
+        <code>filename().string()</code>, so there is no conversion left to throw and nothing to
+        catch - a stronger guarantee than wrapping the old calls in a <code>try</code> would give.
+      </t-b>
+      <t-b>
+        That second return is what the Section 2 gate consumes, through a one-line
+        <code>renderable</code>. Every name that survives the gate renders without substitution, so
+        <code>baseName</code> and a block's path line receive text that is the name, and the U+FFFD
+        form appears in exactly one place: the <code>cannot open</code> announcement naming the
+        entry that failed the gate.
+      </t-b>
+      <t-b>
+        Adding <code>renderPath</code> also split the old <code>validUtf8</code> in two.
+        <code>utf8Sequence</code> now returns the length of the valid sequence beginning at an
+        offset, or 0 where none does, and <code>validUtf8</code> is a loop over it. The
+        specification requires the POSIX branch to use "the same validity test <code>validUtf8</code>
+        applies to file contents", so the two share one definition rather than carrying two that
+        can drift.
+      </t-b>
+
+      <a id="summary"></a>
+      <h4>5.1 &nbsp;The Run Summary</h4>
+      <t-b>
+        Spec_TextFinder.md &sect;3.6 puts the two run counts in this library, for every
+        implementation alike, and fixes the line they produce. Two <code>std::size_t</code> members
+        hold them, both zero on construction, and neither is reset by <code>search</code>, so they
+        accumulate over every root the instance is given.
+      </t-b>
+      <t-b>
+        Each increment sits at the one point that decides the count, which is what keeps the rule to
+        two lines of code and no second test.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>Files</strong> are counted in <code>examine</code>, immediately after the
+            <code>/p</code> test of Section 3 admits the file and before
+            <code>std::filesystem::file_size</code> is called. A file admitted and then announced
+            <code>too large</code> or <code>cannot open</code> is therefore counted, the increment
+            standing ahead of both.</li>
+          <li><strong>Directories</strong> are counted at the head of <code>walk</code>, before
+            <code>directory_iterator</code> is constructed, so a directory that cannot be
+            enumerated is counted and announced alike.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Everything &sect;3.6 excludes is excluded by where those two lines sit rather than by a test
+        of its own. An entry refused by <code>/p</code>, a symbolic link, an entry beneath a pruned
+        directory, an entry whose name will not render, and an entry that is neither a regular file
+        nor a directory all fail or bypass the <code>/p</code> test and never reach the increment -
+        though the last two draw <code>cannot open</code> on the way past, which is why the file
+        count can be smaller than the number of announcements a run writes. A root that resolved to
+        a directory reaches <code>walk</code> and is counted; a pruned directory and, under
+        <code>/s false</code>, every subdirectory never reach it.
+      </t-b>
+      <t-b>
+        <code>emitRunSummary</code> composes the line with <code>std::to_string</code> on each count
+        and sends it through the same <code>Output</code> as every other line, in &sect;3.6's fixed
+        form and with neither noun inflected:
+      </t-b>
+<pre><code class="language-text">accessed &lt;files&gt; files, &lt;directories&gt; directories</code></pre>
+      <t-b>
+        It is not gated on <code>/h</code>, which governs file announcements alone, and it names no
+        path, so this section's rendering rules do not reach it. Eleven unit-suite assertions cover
+        it, and the one worth naming reads
+        <code>accessed 1 files, 0 directories</code> from a root that is a regular file - the
+        uninflected singular, asserted rather than left to be noticed.
+      </t-b>
+
+      <a id="linkage"></a>
+      <h3>6. &nbsp;Module Linkage and the inline Helpers</h3>
+      <t-b>
+        Every helper sits at module scope, not exported and marked <code>inline</code>:
+        <code>sameName</code>, <code>utf8Sequence</code>, <code>validUtf8</code>,
+        <code>renderPath</code>, <code>baseName</code>, <code>displayPath</code>,
+        <code>renderable</code>, <code>splitLines</code>, and <code>appendUtf8</code> on Windows.
+        The combination is deliberate and the source says why.
+      </t-b>
+      <t-b>
+        They were written first in an anonymous namespace, which is the reflex for "private to this
+        file". That gives them internal linkage, and the class template that calls them is
+        instantiated in <code>main.cpp</code>'s translation unit, which therefore could not resolve
+        them: the build compiled every translation unit and failed at link with five unresolved
+        externals.
+      </t-b>
+      <t-b>
+        Non-exported <code>inline</code> functions at module scope solve both halves. Module
+        linkage keeps them invisible to importers, so the module's interface is still the three
+        exported names. <code>inline</code> lets the instantiating translation unit emit its own
+        copy, so the template's calls resolve.
+      </t-b>
+      <t-b>
+        This is the one place in the project where the code carries a comment about the language
+        rather than about the specification, and it earns it: the reflex answer compiles and does
+        not link, and the failure names five symbols rather than the rule that was broken.
+      </t-b>
+
+      <a id="source"></a>
+      <h3>7. &nbsp;Source</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Dirnav.ixx</code> in full - 353 lines, the largest of the four
+        component sources and second in the project only to its own unit test. The comments cite the C++ specification's sections, which cite
+        Spec_TextFinder.md in turn.
+      </t-b>
+      <h5 class="indent">Cpp_TextFinder_Dirnav.ixx</h5>
+<pre><code class="language-cpp">// Cpp_TextFinder_Dirnav.ixx - traversal, file admission, matching, and emission per Spec_Cpp_TextFinder_Dirnav.md
+
+export module Cpp_TextFinder_Dirnav;
+
+import std;
+import Cpp_TextFinder_Cmdline;
+
+export class Output {
+public:
+    virtual ~Output() = default;
+    virtual void output(const std::string&amp; text) = 0;
+};
+
+export using SkipList = std::vector&lt;std::string&gt;;
+
+// These helpers are not exported, so they have module linkage and stay invisible to importers.
+// They are inline because the class template below is instantiated in the importing translation unit.
+
+inline constexpr std::uintmax_t sizeLimit = 10u * 1024u * 1024u;   // Spec_TextFinder.md §3.3
+
+// Case-sensitive on POSIX, case-insensitive on Windows, per Spec_TextFinder.md §3.2 and §5.
+inline bool sameName(std::string_view left, std::string_view right) {
+#ifdef _WIN32
+    if (left.size() != right.size()) return false;
+    for (std::size_t i = 0; i &lt; left.size(); ++i) {
+        const auto l = std::tolower(static_cast&lt;unsigned char&gt;(left[i]));
+        const auto r = std::tolower(static_cast&lt;unsigned char&gt;(right[i]));
+        if (l != r) return false;
+    }
+    return true;
+#else
+    return left == right;
+#endif
+}
+
+inline constexpr std::string_view replacement{"\xEF\xBF\xBD"};   // U+FFFD, per §8
+
+// §7: the length of the valid UTF-8 sequence beginning at i, or 0 if none does. Rejects
+// truncated sequences, overlong encodings, encoded surrogates, and values above U+10FFFF.
+inline std::size_t utf8Sequence(std::string_view bytes, std::size_t i) {
+    const auto lead = static_cast&lt;unsigned char&gt;(bytes[i]);
+    std::size_t trailing = 0;
+    char32_t point = 0;
+
+    if (lead &lt; 0x80) return 1;
+    else if ((lead &amp; 0xE0) == 0xC0) { trailing = 1; point = lead &amp; 0x1Fu; }
+    else if ((lead &amp; 0xF0) == 0xE0) { trailing = 2; point = lead &amp; 0x0Fu; }
+    else if ((lead &amp; 0xF8) == 0xF0) { trailing = 3; point = lead &amp; 0x07u; }
+    else return 0;
+
+    if (i + trailing &gt;= bytes.size()) return 0;
+    for (std::size_t k = 1; k &lt;= trailing; ++k) {
+        const auto next = static_cast&lt;unsigned char&gt;(bytes[i + k]);
+        if ((next &amp; 0xC0) != 0x80) return 0;
+        point = (point &lt;&lt; 6) | (next &amp; 0x3Fu);
+    }
+
+    if (trailing == 1 &amp;&amp; point &lt; 0x80) return 0;        // overlong
+    if (trailing == 2 &amp;&amp; point &lt; 0x800) return 0;       // overlong
+    if (trailing == 3 &amp;&amp; point &lt; 0x10000) return 0;     // overlong
+    if (point &gt; 0x10FFFF) return 0;                     // beyond Unicode
+    if (point &gt;= 0xD800 &amp;&amp; point &lt;= 0xDFFF) return 0;   // encoded surrogate
+
+    return trailing + 1;
+}
+
+// §7: the admission test of Spec_TextFinder.md §3.3, over the same sequence rule §8 renders with.
+inline bool validUtf8(std::string_view bytes) {
+    for (std::size_t i = 0; i &lt; bytes.size();) {
+        const std::size_t length = utf8Sequence(bytes, i);
+        if (length == 0) return false;
+        i += length;
+    }
+    return true;
+}
+
+#ifdef _WIN32
+inline void appendUtf8(std::string&amp; text, char32_t point) {
+    if (point &lt; 0x80) text += static_cast&lt;char&gt;(point);
+    else if (point &lt; 0x800) {
+        text += static_cast&lt;char&gt;(0xC0 | (point &gt;&gt; 6));
+        text += static_cast&lt;char&gt;(0x80 | (point &amp; 0x3F));
+    }
+    else if (point &lt; 0x10000) {
+        text += static_cast&lt;char&gt;(0xE0 | (point &gt;&gt; 12));
+        text += static_cast&lt;char&gt;(0x80 | ((point &gt;&gt; 6) &amp; 0x3F));
+        text += static_cast&lt;char&gt;(0x80 | (point &amp; 0x3F));
+    }
+    else {
+        text += static_cast&lt;char&gt;(0xF0 | (point &gt;&gt; 18));
+        text += static_cast&lt;char&gt;(0x80 | ((point &gt;&gt; 12) &amp; 0x3F));
+        text += static_cast&lt;char&gt;(0x80 | ((point &gt;&gt; 6) &amp; 0x3F));
+        text += static_cast&lt;char&gt;(0x80 | (point &amp; 0x3F));
+    }
+}
+#endif
+
+// §8: the generic form Spec_TextFinder.md §3.4 fixes, with U+FFFD for each unit that will not
+// render and a report of whether any was substituted. Calls neither generic_string() nor
+// filename().string(): on Windows both convert and can throw out of the walk, and on POSIX
+// both pass invalid bytes through unexamined, so neither reports the condition §3.4 defines.
+inline std::string renderPath(const std::filesystem::path&amp; path, bool&amp; lossy) {
+    lossy = false;
+    std::string text;
+
+#ifdef _WIN32
+    // The native string is UTF-16. Walk its units, mapping the separator and encoding each
+    // scalar value, and substitute for a surrogate that is not part of a pair.
+    const std::wstring&amp; native = path.native();
+    for (std::size_t i = 0; i &lt; native.size(); ++i) {
+        char32_t point = static_cast&lt;unsigned short&gt;(native[i]);
+        if (point == L'\\') point = U'/';
+
+        if (point &gt;= 0xD800 &amp;&amp; point &lt;= 0xDBFF) {
+            const bool paired = i + 1 &lt; native.size() &amp;&amp;
+                                static_cast&lt;unsigned short&gt;(native[i + 1]) &gt;= 0xDC00 &amp;&amp;
+                                static_cast&lt;unsigned short&gt;(native[i + 1]) &lt;= 0xDFFF;
+            if (!paired) { text += replacement; lossy = true; continue; }
+            const char32_t low = static_cast&lt;unsigned short&gt;(native[++i]);
+            point = 0x10000 + ((point - 0xD800) &lt;&lt; 10) + (low - 0xDC00);
+        }
+        else if (point &gt;= 0xDC00 &amp;&amp; point &lt;= 0xDFFF) { text += replacement; lossy = true; continue; }
+
+        appendUtf8(text, point);
+    }
+#else
+    // The native string is bytes and the separator is already /. Copy each valid sequence and
+    // substitute for each byte that begins none.
+    const std::string&amp; native = path.native();
+    for (std::size_t i = 0; i &lt; native.size();) {
+        const std::size_t length = utf8Sequence(native, i);
+        if (length == 0) { text += replacement; lossy = true; ++i; continue; }
+        text.append(native, i, length);
+        i += length;
+    }
+#endif
+
+    if (text.starts_with("./")) text.erase(0, 2);   // a root of . contributes no leading ./
+    return text;
+}
+
+inline std::string baseName(const std::filesystem::path&amp; path) {
+    const std::filesystem::path base = path.has_filename() ? path : path.parent_path();
+    bool lossy = false;
+    return renderPath(base.filename(), lossy);
+}
+
+inline std::string displayPath(const std::filesystem::path&amp; path) {
+    bool lossy = false;
+    return renderPath(path, lossy);
+}
+
+// §5 rule 6: whether this entry's own name renders without substitution.
+inline bool renderable(const std::filesystem::path&amp; path) {
+    bool lossy = false;
+    renderPath(path, lossy);
+    return !lossy;
+}
+
+// LF, CRLF, and bare CR terminate a line; a final unterminated run is still a line.
+inline std::vector&lt;std::string_view&gt; splitLines(std::string_view text) {
+    std::vector&lt;std::string_view&gt; lines;
+    std::size_t start = 0;
+    for (std::size_t i = 0; i &lt; text.size();) {
+        if (text[i] == '\n') {
+            lines.push_back(text.substr(start, i - start));
+            start = ++i;
+        }
+        else if (text[i] == '\r') {
+            lines.push_back(text.substr(start, i - start));
+            i += (i + 1 &lt; text.size() &amp;&amp; text[i + 1] == '\n') ? 2 : 1;
+            start = i;
+        }
+        else ++i;
+    }
+    if (start &lt; text.size()) lines.push_back(text.substr(start));
+    return lines;
+}
+
+export template &lt;typename Out&gt;
+    requires std::derived_from&lt;Out, Output&gt;
+class Cpp_TextFinder_Dirnav {
+public:
+    // §4: all three arguments are retained by reference and outlive this instance. The
+    // expression is compiled once here; std::regex_error propagates to Cpp_TextFinder_Entry.
+    Cpp_TextFinder_Dirnav(Out&amp; out, const SkipList&amp; skips, const ProgramCommands&amp; commands)
+        : out_{out}, skips_{skips}, commands_{commands},
+          expression_{commands.regexText, std::regex_constants::ECMAScript},
+          pathOnly_{!commands.lineNumbers &amp;&amp; !commands.matchedLine},
+          contentNotNeeded_{pathOnly_ &amp;&amp; commands.regexText == "."} {}
+
+    // §5 rule 1. Carries no state from one call to the next.
+    void search(const std::filesystem::path&amp; root) {
+        std::error_code error;
+
+        const bool link = std::filesystem::is_symlink(root, error);
+        if (error || link) { announceCannotOpen(root); return; }
+
+        // §5 rule 6: a root whose text will not render is announced and not traversed.
+        if (!renderable(root)) { announceCannotOpen(root); return; }
+
+        const std::filesystem::file_status status = std::filesystem::status(root, error);
+        if (error) { announceCannotOpen(root); return; }
+
+        if (std::filesystem::is_regular_file(status)) { examine(root); return; }
+        if (!std::filesystem::is_directory(status)) { announceCannotOpen(root); return; }
+
+        // §5 rule 4: the skip list is never consulted for a root path.
+        walk(root);
+    }
+
+    // §8.1: the run summary of Spec_TextFinder.md §3.6, written once after the last root.
+    void emitRunSummary() {
+        emit("accessed " + std::to_string(files_) + " files, " +
+             std::to_string(directories_) + " directories");
+    }
+
+private:
+    // §5 rule 2: one level per call, entries taken as directory_iterator yields them -
+    // neither collected nor reordered - with explicit recursion into each subdirectory entered.
+    void walk(const std::filesystem::path&amp; directory) {
+        ++directories_;   // §8.1: counted before enumeration, so one that fails is counted too
+
+        std::error_code error;
+        std::filesystem::directory_iterator entry{directory, error};
+        if (error) { announceCannotOpen(directory); return; }
+
+        const std::filesystem::directory_iterator end;
+        for (; entry != end; entry.increment(error)) {
+            if (error) { announceCannotOpen(directory); return; }
+            const std::filesystem::path&amp; path = entry-&gt;path();
+
+            std::error_code kind;
+            const bool link = entry-&gt;is_symlink(kind);
+            if (kind) { announceCannotOpen(path); continue; }
+            if (link) continue;   // §5 rule 5: passed over silently, never opened
+
+            // §5 rule 6: after the link test and before the skip list, the extension filter,
+            // and any open, so a name that will not render is announced whatever /p holds.
+            if (!renderable(path.filename())) { announceCannotOpen(path); continue; }
+
+            const bool folder = entry-&gt;is_directory(kind);
+            if (kind) { announceCannotOpen(path); continue; }
+            if (folder) {
+                if (commands_.recurse &amp;&amp; !pruned(path)) walk(path);
+                continue;
+            }
+
+            const bool file = entry-&gt;is_regular_file(kind);
+            if (kind) { announceCannotOpen(path); continue; }
+            if (file) examine(path);
+            else announceCannotOpen(path);
+        }
+    }
+
+    // §7: the three admission tests of Spec_TextFinder.md §3.3.
+    void examine(const std::filesystem::path&amp; file) {
+        if (!selected(file)) return;
+        ++files_;   // §8.1: after the /p test admits it, ahead of every later outcome
+
+        std::error_code error;
+        const std::uintmax_t size = std::filesystem::file_size(file, error);
+        if (error) { announceCannotOpen(file); return; }
+        if (size &gt; sizeLimit) { emit("too large " + displayPath(file)); return; }
+
+        // §7: with the default expression and neither /n nor /L, every non-empty file
+        // matches and its block is the path line, so no file is opened and - nothing
+        // having been read or rejected - no file announcement arises under either /h.
+        if (contentNotNeeded_) {
+            if (size == 0) return;
+            emit(displayPath(file));
+            return;
+        }
+
+        std::ifstream input{file, std::ios::binary};
+        if (!input) { announceCannotOpen(file); return; }
+
+        // Read in full, so a file failing a later test is skipped entirely, not searched in part.
+        std::string bytes(static_cast&lt;std::size_t&gt;(size), '\0');
+        input.read(bytes.data(), static_cast&lt;std::streamsize&gt;(size));
+        if (input.bad()) { announceCannotOpen(file); return; }
+        bytes.resize(static_cast&lt;std::size_t&gt;(input.gcount()));
+
+        if (bytes.find('\0') != std::string::npos || !validUtf8(bytes)) {
+            announceNoMatch("skipped " + displayPath(file));
+            return;
+        }
+        if (bytes.starts_with("\xEF\xBB\xBF")) bytes.erase(0, 3);
+
+        // §8: a file that matched names itself in its block, so only one that did not is announced.
+        if (!scan(file, bytes)) announceNoMatch("searched " + displayPath(file));
+    }
+
+    // §8: writes the block of Spec_TextFinder.md §3.4 and answers whether the file matched.
+    bool scan(const std::filesystem::path&amp; file, const std::string&amp; bytes) {
+        bool opened = false;
+        std::size_t number = 0;
+
+        for (std::string_view line : splitLines(bytes)) {
+            ++number;
+            if (!std::regex_search(line.begin(), line.end(), expression_)) continue;
+
+            if (!opened) {
+                emit(displayPath(file));   // the block's path line, written once
+                opened = true;
+
+                // With neither /n nor /L the block has no detail lines, so the first
+                // match settles the file.
+                if (pathOnly_) return true;
+            }
+
+            std::string detail = "  ";
+            if (commands_.lineNumbers) detail += std::to_string(number);
+            if (commands_.lineNumbers &amp;&amp; commands_.matchedLine) detail += " - ";
+            if (commands_.matchedLine) detail += std::string{line};
+            emit(detail);
+        }
+
+        return opened;
+    }
+
+    // §6: the extension is the text after the last dot in the file name, dot-files included.
+    bool selected(const std::filesystem::path&amp; file) const {
+        if (commands_.extensions.empty()) return true;
+
+        const std::string name = baseName(file);
+        const std::size_t dot = name.rfind('.');
+        if (dot == std::string::npos) return false;
+
+        const std::string_view extension{name.data() + dot + 1, name.size() - dot - 1};
+        return std::ranges::any_of(commands_.extensions,
+                                   [&amp;](const std::string&amp; item) { return sameName(item, extension); });
+    }
+
+    bool pruned(const std::filesystem::path&amp; directory) const {
+        const std::string name = baseName(directory);
+        return std::ranges::any_of(skips_,
+                                   [&amp;](const std::string&amp; item) { return sameName(item, name); });
+    }
+
+    void emit(const std::string&amp; text) { out_.output(text); }
+    void announceNoMatch(const std::string&amp; text) { if (!commands_.suppressOnNoMatch) emit(text); }
+    void announceCannotOpen(const std::filesystem::path&amp; path) { emit("cannot open " + displayPath(path)); }
+
+    Out&amp;                    out_;
+    const SkipList&amp;         skips_;
+    const ProgramCommands&amp;  commands_;
+    std::regex              expression_;
+    bool                    pathOnly_;
+    bool                    contentNotNeeded_;
+    std::size_t             files_{0};          // §8.1: never reset between roots
+    std::size_t             directories_{0};
+};</code></pre>
+
+      <a id="records"></a>
+      <h3>8. &nbsp;Prompt Records</h3>
+      <t-b>
+        The two conversations that produced <code>Spec_Cpp_TextFinder_Dirnav.md</code>. The first
+        covers the draft, the move of traversal order into the parent specification, and the
+        decision to write the recursion by hand over <code>directory_iterator</code>; the second
+        covers the 13-item review whose answers promoted ten rules upward, the discussion that
+        removed sibling sorting, and a text reduction.
+      </t-b>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Spec_Cpp_TextFinder_Dirnav.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Spec_Cpp_TextFinder_Dirnav Development</h2>
+<p>This file records the prompts and replies that produced <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Spec_Cpp_TextFinder_Dirnav.md</a>. Two of the turns below also changed <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> and <a href="../Project_Tree.md" target="_blank">Project_Tree.md</a>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Spec_Cpp_TextFinder_Dirnav in directory Cpp_Spec_driven_Dirnav.  You may use the project spec Spec_TextFinder.md for content and Spec_Cpp_TextFinder_Cmdline.md for structure and style example</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Read <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>, and <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>, then created <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Spec_Cpp_TextFinder_Dirnav.md</a> with ten sections mirroring the Cmdline spec's shape:</p>
+<ol>
+<li><strong>Purpose</strong> — the only component that touches file contents; writes to no stream.</li>
+<li><strong>Scope</strong> — parsing, skip-list ownership, and the destination of emitted strings belong to the other three specs.</li>
+<li><strong>Responsibilities</strong> — defines <code>Output</code>, compiles the expression once, traverses, selects files, formats records and announcements.</li>
+<li><strong>Public Interface</strong> — the <code>Output</code> abstract base class, <code>SkipList</code>, and the <code>Cpp_TextFinder_Dirnav&lt;Out&gt;</code> class template with its constructor and <code>search</code>.</li>
+<li><strong>Traversal Rules</strong> — root paths, order, recursion, skip list, symbolic links, unopenable subdirectories.</li>
+<li><strong>File Selection</strong> — the <code>/p</code> extension filter and its platform-dependent comparison.</li>
+<li><strong>Content Decoding and Line Splitting</strong> — whole-file UTF-8 validation, BOM handling, line terminators.</li>
+<li><strong>Matching and Emission</strong> — <code>regex_search</code> per line, the four record forms under <code>/n</code> and <code>/L</code>, and the <code>/h</code> announcement rules.</li>
+<li><strong>Build</strong> — C++23, CMake library target, C++ module, dependency on <code>Cpp_TextFinder_Cmdline</code> for <code>ProgramCommands</code>.</li>
+<li><strong>Non-Goals</strong> — no parsing, no skip-list ownership, no stream writing, no file modification.</li>
+</ol>
+<p>Interface decisions taken from the surrounding specs: the constructor compiles the expression and lets <code>std::regex_error</code> propagate, since Entry already owns reporting the malformed-regex diagnostic; <code>search</code> returns <code>false</code> for a root that cannot be opened, because Entry formats that notice itself; and all three constructor arguments are held by reference, matching the <code>ProgramCommands</code> lifetime rule already fixed in the Cmdline spec.</p>
+<p>Reported one finding: parent §6 requires every implementation to emit matches in the same order, but nothing fixed the order of entries within a directory, and every language's directory iterator returns them in filesystem order. Two implementations would diverge at the first directory with more than one entry.</p>
+<p>Flagged five decisions made where the parent was silent, three of them affecting emitted output and therefore candidates for the parent:</p>
+<ul>
+<li><strong>Traversal order</strong> — ascending basename, bytewise, files and directories interleaved.</li>
+<li><strong>Path rendering</strong> — generic form with <code>/</code> separators on every platform.</li>
+<li><strong>Announcement wording</strong> — <code>searched &lt;path&gt;</code>, <code>skipped &lt;path&gt;</code>, <code>cannot open &lt;path&gt;</code>, the last reusing the string Entry already fixed; distinct wording is needed because <code>/n false /L false</code> makes a match record a bare path.</li>
+<li><strong>Skip list versus root paths</strong> — a root named on <code>/P</code> traversed even when its basename is in the list.</li>
+<li><strong>Symbolic links and UTF-8</strong> — a symlink skipped whatever its target; a file validated in full before any line is evaluated, since parent §7 says such files are <em>skipped</em> and streaming would emit matches from the valid prefix of a file the spec says to skip.</li>
+</ul>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<blockquote>
+<p>Specify traversal order as DFS in the project level spec</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added the visit order to parent <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> §3.2, where it binds all four implementations: depth-first descent completing each subtree before returning to the parent, and within a directory, entries visited in ascending order of basename compared bytewise, files and directories interleaved rather than grouped.</p>
+<p>Included the sibling ordering alongside DFS because depth-first alone does not fix the order — it says how to descend, not which entry to take first, so §6 still could not be satisfied without it.</p>
+<p>Repaired two cross-references while there: §6 pointed at §3.4 for &quot;directory-traversal order,&quot; but §3.4 only used the phrase without defining it. Both now point at §3.2.</p>
+<p>Reduced §5 rule 2 of the Dirnav spec to a deferral, keeping only the C++-specific consequence — <code>directory_iterator</code> returns entries in an unspecified order, so a directory's entries must be collected and sorted before any is visited.</p>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>Don't use directory_iterator.  write code to traverse the directory recursively in DFS order.  Prevent using directory name in skiplist</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Applied the skip-list decision first, since it was unambiguous: §5 rule 4 lost its carve-out, so the list is consulted for every directory including root paths, and <code>/P build</code> is pruned before any entry is read. <code>search</code> returns <code>true</code> for a pruned root rather than <code>false</code>, which is reserved for a root that cannot be opened and drives Entry's <code>cannot open</code> notice. Noted that no parent change was needed — parent §3.2 already said any directory whose name appears in the list has its subtree pruned, so the carve-out had been the deviation.</p>
+<p>Asked which API should list a single directory level, since hand-written recursion still needs one and the standard library offers only the filesystem iterators. Presented two options with code previews: <code>directory_iterator</code> for one level with the recursion hand-written, or POSIX <code>opendir</code>/<code>readdir</code> and Windows <code>FindFirstFileW</code>/<code>FindNextFileW</code> behind a platform shim — noting the second costs a platform-abstraction section and conflicts with parent §6, which restricts implementations to the standard library.</p>
+<h4>User</h4>
+<p>Selected: <strong>directory_iterator, one level only</strong></p>
+<h4>Assistant</h4>
+<p>Rewrote §5 rule 2 as &quot;Order and descent&quot;: the recursion is written explicitly as one function that lists a directory, sorts its entries, then calls itself on each subdirectory it decides to enter; <code>std::filesystem::recursive_directory_iterator</code> is excluded by name so the library controls its own descent; <code>std::filesystem::directory_iterator</code> enumerates a single level only, with the sort still required because it yields entries in an unspecified order.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>create file Prompts_Spec_Cpp_TextFinder_Dirnav.md with content with prompts and replies used to create Spec_Cpp_TextFinder_Dirvnav.md</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Prompts_Spec_Cpp_TextFinder_Dirnav.md</a>, covering the initial draft, the move of traversal order into the parent, and the recursion and skip-list decisions. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Spec_Cpp_TextFinder_Dirnav Refinement</h2>
+<p>This file records the prompts and replies exchanged while refining <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Spec_Cpp_TextFinder_Dirnav.md</a> after its initial draft. The four turns that produced it are recorded in <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Prompts_Spec_Cpp_TextFinder_Dirnav.md</a>. Most turns below changed <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> as well, and the last two also changed <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>, and <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>thinking carfully, analyze this spec or ambiguities and parts that need improvement</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Reviewed the spec and listed thirteen items in six groups, without editing.</p>
+<p><strong>Internal inconsistencies:</strong></p>
+<ol>
+<li>§8 said a record is emitted &quot;before the next line is read,&quot; but §7 reads the whole file first — every line is already read. Introduced when whole-file validation was added.</li>
+<li><code>search</code> returned <code>false</code> both for a root that cannot be opened and for one that is neither file nor directory, so Entry would report <code>cannot open</code> for <code>/dev/null</code>.</li>
+</ol>
+<p><strong>Gaps:</strong></p>
+<ol start="3">
+<li>A file that cannot be opened or read was unspecified — §5 rule 6 covered directories only, §7 covered UTF-8 failure only.</li>
+<li>A root path that is itself a symbolic link fell through to rule 1, which would follow it.</li>
+<li>The sort key was unspecified in C++ terms: on Windows <code>path::filename().native()</code> is UTF-16, which orders differently from UTF-8 above the BMP, defeating the cross-platform order the rule existed to guarantee.</li>
+</ol>
+<p><strong>Behavior worth confirming:</strong></p>
+<ol start="6">
+<li>Under <code>/h true</code>, a matching file was announced and then emitted its records, printing the path twice — the literal reading of parent §5 and Entry §7, but not the common expectation.</li>
+<li>&quot;Last dot-suffix&quot; disagrees with <code>std::filesystem::path::extension()</code>, which returns <code>&quot;&quot;</code> for <code>.gitignore</code>.</li>
+<li>With the default root <code>.</code>, every record would read <code>./src/foo.cpp</code>.</li>
+</ol>
+<p><strong>Claims that may not hold:</strong></p>
+<ol start="9">
+<li>The assertion that an empty <code>/r</code> compiles and matches every line — <code>std::regex</code> handling of an empty pattern has varied across implementations.</li>
+<li>A UTF-16LE file of ASCII text is valid UTF-8, so it passed validation and was searched fruitlessly, though parent §7 says binary files are not searched.</li>
+</ol>
+<p><strong>Parent candidates:</strong> 11. extension case-sensitivity by platform; 12. generic path rendering and the announcement wording, both raised before and still only in this spec.</p>
+<p><strong>Practical:</strong> 13. no size bound on the whole-file read.</p>
+<p>Noted that items 1, 3, 5, and 10 were worth fixing whatever the preferences on the rest.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<p>Provided decisions on all thirteen items:</p>
+<blockquote>
+<ol>
+<li>fix</li>
+<li>wording change in Entry</li>
+<li>Intent is to react to any file or directory opening attempt that fails, with an identifying error message.</li>
+<li>A rootpath failure is treated like any other failure (child directories will not be opened)</li>
+<li>name u8string()</li>
+<li>skip announcement, just show the match</li>
+<li>show .[somefile] unless it is in the skiplist</li>
+<li>normalize it away</li>
+<li>The intent is to never have empty regex, e.g., use &quot;.&quot; default to match all files</li>
+<li>Use NUL-byte test</li>
+<li>move to parent spec</li>
+<li>fix</li>
+<li>set bound at 10 MBytes, provide error message if exceeded.</li>
+</ol>
+<p>It looks like all of these belong in the Project spec</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Agreed, and put ten of the thirteen in the parent, since each changes emitted output and so binds all four implementations.</p>
+<p><a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> gained: symlink and non-file/non-directory root handling in §3.2; the three admission tests in §3.3 — 10 MB, no NUL byte, valid UTF-8 — with whole-file reading justified by &quot;skipped entirely rather than searched in part&quot;; path rendering and a four-row announcement table in §3.4 (<code>searched</code>, <code>skipped</code>, <code>too large</code>, <code>cannot open</code>) with the <code>/h</code> gating; the dotfile rule, extension case-sensitivity, the non-empty-regex requirement, and the new <code>/h</code> meaning across the <code>/p</code>, <code>/r</code>, and <code>/h</code> rows of §5; an empty-<code>/r</code> row in §5.2; and the NUL test named in §7.</p>
+<p>This spec kept only the C++ bindings: <code>u8string()</code> as the extension source with the UTF-16 hazard stated, <code>path::extension()</code> rejected by name because it disagrees with §5 on dotfiles, <code>generic_u8string()</code> for records, and the size test applied to the filesystem-reported size so an oversized file is never read into memory. <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a> now rejects an empty <code>/r</code>; <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a> no longer formats root-path notices.</p>
+<p>Flagged three consequences that went beyond the literal decisions:</p>
+<ul>
+<li><strong><code>search</code> returns <code>void</code>.</strong> Once Dirnav announces root failures too, the <code>bool</code> had no consumer, which dissolves item 2 rather than rewording it — Entry has nothing left to mislabel.</li>
+<li><strong><code>too large</code> and <code>cannot open</code> ignore <code>/h</code>; <code>searched</code> and <code>skipped</code> obey it.</strong> Item 6 suppressed announcements but item 3 wanted failures visible; silencing a 10 MB skip under the default would hide requested work that did not happen.</li>
+<li><strong>Symlinks are asymmetric.</strong> One met during traversal is passed over silently, since no open is attempted and there is no failure to report; one named on <code>/P</code> is announced, per item 4.</li>
+</ul>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>I don't like the idea of sorting filenames while processing a directory.  I think DFS requires visiting the elements, e.g., both files and subdirectories, in the order presented by the std library. Do you have any comments? Don't implement without my authorization</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Gave comments without editing, including a correction.</p>
+<p>On the definition: sorting does not stop it being DFS. Depth-first constrains descent — finish a subtree before moving on — not which sibling is taken first, so sorted order and library order are both DFS. The choice is about determinism.</p>
+<p>On the risk, which the earlier review had overstated: the claim that two implementations would diverge at the first multi-entry directory is too strong. <code>directory_iterator</code>, Rust's <code>read_dir</code>, Python's <code>os.scandir</code>, and C#'s <code>EnumerateFileSystemEntries</code> all bottom out in <code>readdir</code> or <code>FindFirstFileW</code>, so on one machine against one tree the four implementations agree, and the cross-implementation purpose of parent §6 largely survives without sorting.</p>
+<p>What does not survive: cross-platform runs, since NTFS returns uppercased-name index order while ext4 with <code>dir_index</code> returns hash order; stability over time, since ext4 hash order shifts as entries are added and removed, making golden-file tests unreliable; and agreement across filesystems. Also noted that the C++ standard leaves <code>directory_iterator</code> order unspecified, so &quot;the order presented by the std library&quot; is not itself a fixed thing.</p>
+<p>Acknowledged the merit of the objection — library order streams instead of buffering a level, and reads more cleanly, which counts for a teaching codebase — and listed the three places that must change together so the spec would not claim what it no longer delivers: parent §3.2, parent §6 Consistency, and this spec's §5 rule 2.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>eliminate the file sorting</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Removed sorting from all three places. Parent §3.2 keeps depth-first descent but visits entries in the order the platform's directory-reading facility presents them, with no reordering. Parent §6 Consistency now claims only what it delivers: the match set always agrees, and the full emission order is reproducible over the same tree on the same platform and filesystem, where all four implementations agree by reading through the same facility. Parent §3.4's emission paragraph stopped claiming a fixed cross-implementation order and points at §6.</p>
+<p>In this spec, §5 rule 2 became one function that iterates a directory and recurses, entries handled as <code>directory_iterator</code> yields them, nothing collected; the <code>u8string()</code> sort key is gone, while <code>recursive_directory_iterator</code> remains excluded so the library keeps control of its own descent. Noted that <code>u8string()</code> survives in §6 for the unrelated purpose of extracting an extension.</p>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>is there any text that can be removed without significantly affecting quality of the specification? Don't implement without my authorization</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Read all four specs and reported removable text in three groups, without editing.</p>
+<p><strong>Cross-document duplication:</strong> toolchain minimums appeared verbatim in three component specs, and <code>Language: C++23</code> in those three plus the structure doc — a four-place edit whenever a floor moves.</p>
+<p><strong>Duplication inside this spec:</strong> six Responsibilities bullets all restated below; the same three root failures enumerated in §4 and §5 rule 1 four lines apart; the POSIX/Windows comparison rule restated in §5 rule 4 while also citing §3.2; §5 rule 5's second sentence pointing back to rule 1; §7's BOM and line-terminator sentences duplicating parent §3.3; §8's &quot;occurs anywhere&quot; and &quot;one record per line&quot; duplicating parent §3.3 and §3.4; and &quot;everything leaves through <code>Output</code>&quot; stated four times.</p>
+<p><strong>Rationale in the parent:</strong> nine tails a spec can leave implicit — the separator justification, the <code>/h</code> gating reason, the duplicate <code>/H</code> sentence, the UTF-16 explanation, the fixed-text reason, §7's announcement clause, §2's restatement of Constitution rule 1, §3.1's restatement of §4 and §5, and a five-sentence Consistency paragraph.</p>
+<p>Recommended keeping the §5.1 help block and §5.2 table, whose redundancy against §5 is deliberate, and this spec's two warnings — <code>path::extension()</code> and <code>directory_iterator</code> — because each stops an implementer writing something plausible and wrong.</p>
+<hr>
+<h3>Turn 6</h3>
+<h4>User</h4>
+<blockquote>
+<p>cut all the text you recommend</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Applied every cut. <code>Language: C++23</code>, the CMake declaration, and the toolchain floors moved to <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>, leaving each component spec's Build section with its own target name and module-versus-TU status. This spec went 105 to 99 lines and the parent 181 to 176; across the four specs, 460 to 446 lines and roughly 300 words, with no rule changed.</p>
+<p>Noted afterward that parent §3.3 is now a denser paragraph carrying the whole-file read, all three admission tests, the NUL rationale, BOM handling, and the failure route, and that splitting the tests back into a list would cost about three lines.</p>
+<hr>
+<h3>Turn 7</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Fix_Cpp_TextFinder_Dirnav.md using all the prompts and replies not already recorded in Prompts_Cpp_TextFinder_Dirnav.md</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md</a>, covering the thirteen-item review, the decisions applied, the sorting discussion and its removal, and the text reduction. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#interface">interface</a></menu-elem>
+        <menu-elem class="secElem"><a href="#traversal">traversal</a></menu-elem>
+        <menu-elem class="secElem"><a href="#selection">selection</a></menu-elem>
+        <menu-elem class="secElem"><a href="#admission">admission</a></menu-elem>
+        <menu-elem class="secElem"><a href="#matching">matching</a></menu-elem>
+        <menu-elem class="secElem"><a href="#summary">run summary</a></menu-elem>
+        <menu-elem class="secElem"><a href="#linkage">module linkage</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenCppPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 4, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

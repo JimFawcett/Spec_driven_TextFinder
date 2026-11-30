@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Process_Prose.html - Process thread, page 4
+-->
+<head>
+  <title>Spec-Driven Process: Governing the Prose</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Process_Prose.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/15/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../README.md">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Process: Governing the Prose</h2>
+        <h4 class="indent" id="subtitle">Text_Tone.md, Page_Structure.md, and why the output rules are project artifacts</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          The project generates its own documentation, so the rules for that output are project
+          artifacts with their own prompt records. Two documents divide the work.
+          <ul>
+            <li>
+              <code>Text_Tone.md</code> fixes the voice - what a sentence looks like, what words
+              are banned, how an identifier is spelled in prose.
+            </li>
+            <li>
+              <code>Page_Structure.md</code> fixes the set - which pages exist, what each covers,
+              and how a reader moves among them.
+            </li>
+            <li>
+              Neither is a <code>Spec*.md</code>, so neither binds code. They bind pages.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            Both documents defer to <code>PageExample.html</code>, the reference page.
+            <code>Text_Tone.md</code> takes its voice from that page and states four rules as
+            corrections to it rather than as preferences: active voice, no hyperbole, few
+            adjectives, and no em dashes outside Markdown. Further sections ask for declarative
+            present tense, code names spelled exactly as the source spells them, and a section
+            citation for any claim drawn from a specification.
+          </t-b>
+          <t-b>
+            The em-dash rule shows a rule scoped by contact with the tree. As first written it
+            covered every file, and the project documents then held 254 em dashes across 24 files.
+            The user narrowed the rule to files that are not Markdown, which settled all 254, since
+            every one sat in a Markdown file.
+          </t-b>
+          <t-b>
+            <code>Page_Structure.md</code> fixes the 42 pages of the six threads that serve the
+            project's two goals, and writes each language thread over placeholders rather than a
+            language name, so one description fits all four languages. Three decisions carry most of
+            the structure.
+            <ul class="tight">
+              <li>Every language thread has the same eight positions, so the header row can jump to
+                the same subject in another language.</li>
+              <li>Each thread has one page list, and all threads share one cookie key, so stepping
+                continues in whichever thread the reader lands in.</li>
+              <li>A page exists once it is written, not once its code runs; a page that needs a
+                result only a running implementation can supply states that the result is
+                pending.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            <code>Text_Tone.md</code> started at the site root and moved into the project, where the
+            constitution governs it like any other file. Both documents act as inputs to the pages
+            the way a specification is an input to code: the fix for a page that disagrees with
+            <code>Page_Structure.md</code> is to rewrite the page, and the fix for a wrong structure
+            is to amend the document first.
+          </t-b>
+          <t-b>
+            The page closes with the two conversations that created the documents. Neither covers
+            later amendments, such as the row <code>Page_Structure.md</code> gained for a review of
+            a finished implementation.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Process_Prose.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Process: Governing the Prose</h2>
+<p><code>Spec_Driven_Design_Process_Prose.html</code> cites 19 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Page_Structure.md
+├── Project_Tree.md
+├── Prompts_Page_Structure.md
+├── Prompts_Text_Tone.md
+├── README.md
+├── Spec_TextFinder.md
+├── Text_Tone.md
+├── Cpp_Spec_driven_TextFinder/
+│   ├── CMakeLists.txt
+│   ├── Prompts_Final_Tweaks_TextFinder.md
+│   ├── run_demo.bat
+│   ├── Cpp_Spec_driven_Cmdline/
+│   │   └── CMakeLists.txt
+│   ├── Cpp_Spec_driven_Dirnav/
+│   │   └── CMakeLists.txt
+│   ├── Cpp_Spec_driven_Output/
+│   │   └── CMakeLists.txt
+│   └── Cpp_Spec_driven_TextFinder_Entry/
+│       ├── CMakeLists.txt
+│       └── src/
+│           └── main.cpp
+├── CSharp_Spec_driven_TextFinder/
+│   └── run_demo.bat
+├── Python_Spec_driven_TextFinder/
+│   └── run_demo.bat
+└── Rust_Spec_driven_TextFinder/
+    └── run_demo.bat
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="two"></a>
+      <h3>1. &nbsp;Two Documents That Govern Output</h3>
+      <t-b>
+        The project generates its own documentation. These pages were written from the same tree
+        the code was, so the rules for that output are themselves project artifacts with their own
+        prompt records, sitting beside <code>Spec_TextFinder.md</code> rather than above it.
+      </t-b>
+      <t-b>
+        Two documents divide the work. <code>Text_Tone.md</code> fixes the voice: what a sentence
+        looks like, what words are banned, how an identifier is spelled in prose.
+        <code>Page_Structure.md</code> fixes the set: which pages exist, what each covers, and how
+        a reader moves among them. Neither binds code, so neither is a <code>Spec*.md</code> under
+        Constitution rule 1. They bind pages.
+      </t-b>
+      <t-b>
+        <code>Code/PageExample.html</code> is the reference implementation for the page shell and
+        the navigation mechanism, and both documents defer to it: <code>Text_Tone.md</code> takes
+        its voice from that page's three prose regions, and <code>Page_Structure.md</code> takes
+        the three navigation mechanisms it supplies.
+      </t-b>
+
+      <a id="tone"></a>
+      <h3>2. &nbsp;Text_Tone.md</h3>
+      <t-b>
+        Four rules override the reference page, and the document states each as a correction rather
+        than a preference.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>Prefer active voice.</strong> Name the actor. The document quotes one of the
+            reference page's own sentences and converts it: "all seven options are printed" becomes
+            "the verbose block prints all seven options."</li>
+          <li><strong>Drop hyperbole.</strong> No "powerful", "seamless", "elegant",
+            "dramatically", "vastly". The reference page calls one idiom "nice", which the rule
+            marks as the ceiling rather than the target.</li>
+          <li><strong>Minimize adjectives.</strong> Cut any adjective that survives deletion
+            without loss.</li>
+          <li><strong>No em dashes outside Markdown.</strong> In HTML pages, source files, code
+            comments, and scripts, an aside takes a spaced hyphen.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Three further sections do the day-to-day work. Sentence shape asks for declarative present
+        tense, one idea per sentence, and a concrete subject: <code>CmdLine</code> parses argv
+        rather than argv parsing being performed. Naming code in prose requires identifiers,
+        filenames, switches, and literal output inside <code>&lt;code&gt;</code> or backticks,
+        spelled exactly as the source spells them, and requires a claim taken from a specification
+        to cite its section - because a reader who disagrees needs to know where to argue.
+        Structure requires numbered sections, each with an anchor, and puts the source last: prose
+        explains what to look for, then the reader looks.
+      </t-b>
+      <t-b>
+        The document ends with a before-and-after table of five rewrites and a seven-item checklist.
+        It is written under its own rules, so it demonstrates them.
+      </t-b>
+      <t-b>
+        The em-dash rule shows how a rule gets scoped by contact with the tree. As first written it
+        covered everything, and the reply that created the file reported what that implied: the
+        project documents held 254 em dashes across 24 files. The user narrowed the rule to
+        non-Markdown files in the next turn, which settled all 254 at once, since every one of them
+        sits in a <code>.md</code> file. The other side of the boundary held exactly one violation,
+        a comment in <code>main.cpp</code>, which was replaced with a spaced hyphen.
+      </t-b>
+
+      <a id="structure"></a>
+      <h3>3. &nbsp;Page_Structure.md</h3>
+      <t-b>
+        <code>Page_Structure.md</code> fixes 47 pages across seven threads, 42 of them across the six
+        threads that serve the two goals, and is written over eight placeholders rather than over
+        any language name. <code>[lang]</code> is the file-name token, <code>[part]</code> a page
+        position, <code>[index]</code> a page's place in its own thread, and <code>[ext]</code> the
+        source extensions one implementation's demonstration searches; the other four serve only
+        the demonstration's invocations. Their values are fixed in its &sect;0 and nowhere else.
+      </t-b>
+      <t-b>
+        Three decisions in it carry most of the structure.
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li><strong>Every language thread links the same eight pages.</strong> That is what
+            makes the header row a cross-thread mechanism: from the Cmdline page of one language,
+            another language's entry points at its own Cmdline page. Crossing goes by part name
+            rather than by index, so a language that divides differently links its non-matching
+            parts to its thread's first page.</li>
+          <li><strong>One page-list file per thread, and one cookie key shared by all of them.</strong>
+            Each page loads its own thread's <code>buildPages()</code> and then writes its own
+            0-based index to the <code>#pages</code> cookie. The shared key is what makes thread
+            switching work: the page a reader arrives on rewrites the index to its own position in
+            its own list, and stepping from there walks the new thread.</li>
+          <li><strong>A page exists once it is written, not once its code runs.</strong> A language
+            thread is created whole, eight pages at once, and a page needing a result only a
+            running implementation can supply states that the result is pending. Pending content is
+            a condition of a page, never a missing page, so the eight indices never change meaning
+            as an implementation fills in.</li>
+        </ol>
+      </t-b>
+      <t-b>
+        &sect;8 assigns the prompt records, and it decides by directory level before it decides by
+        subject. A record produced at the project level goes to the Process thread; one produced
+        inside a language's directory goes to that language's thread. Within the thread, the
+        document a record produced picks the page. The level rule deciding first is what keeps a
+        record off the Behavior thread even where a Behavior page discusses the same document:
+        <code>Spec_TextFinder.md</code> is discussed by one Process page and all five Behavior
+        pages, and its records sit on the Process page. Under that rule no page carries more than
+        two records, against the five and six the earlier structure gave two pages.
+      </t-b>
+      <t-b>
+        One row was added later, and the occasion is worth recording because it is what &sect;8 says
+        should happen. A record of reviewing a finished implementation - its idiom, its smells, and
+        the defects the review fixes - matched no row, and the catch-all written for demonstration
+        records would have sent it to a Demonstration page it did not belong on. &sect;8 settles that
+        case against itself: its tables are the authority, and a reading of the rule that disagrees
+        with them obliges the rule to change. So the table gained a row routing such a record to
+        that language's Process page, no component page owning a review that ranges over every
+        component at once. A language now contributes 15 records at most rather than 14, and the
+        two-per-page ceiling above excepts a Process page, which carries three once its language has
+        been reviewed.
+      </t-b>
+      <t-b>
+        The document reached its placeholder form by being told it had not. An intermediate draft
+        named C++ files throughout, and the user's correction is worth quoting for what it fixes:
+        "There is no reason for a language specific name to be used in the Structure file as long
+        as it is clear where a language specific name goes in a generated page." The draft had been
+        an instance of the structure rather than the structure. The definitions collected into
+        &sect;0, a language name then appeared in exactly three lines, all inside that table, and
+        &sect;9 stopped being a migration plan for six existing files and became four checks that
+        apply to any page in any thread.
+      </t-b>
+
+      <a id="artifacts"></a>
+      <h3>4. &nbsp;Why the Rules Are Project Artifacts</h3>
+      <t-b>
+        <code>Text_Tone.md</code> started outside the project and was moved in. It was
+        created at the site root, beside <code>CLAUDE.md</code>, on the reasoning that it governs
+        prose across the whole site; the user moved it to the project root two turns later. The
+        move broke its link to <code>PageExample.html</code>, a repair was offered and rejected,
+        and the stale link then failed for real and was fixed in the following turn. That sequence
+        is in the record because it is the kind of thing a reader of a generated page needs to
+        distinguish from a defect in the generator.
+      </t-b>
+      <t-b>
+        Keeping the rules inside the project has two consequences worth stating. They sit inside
+        the boundary Constitution rule 2 draws, so project work reads and amends them as it does
+        every other file in the tree, without a request naming the file.
+        And they are inputs to the pages the way a specification is an input to code: a page that
+        disagrees with <code>Page_Structure.md</code> is corrected by rewriting the page, and a
+        structure that is wrong is corrected by amending the document first.
+      </t-b>
+      <t-b>
+        One asymmetry remains and is deliberate. These documents are not <code>Spec*.md</code>
+        files, so Constitution rule 1 does not make them authoritative for code, and nothing in
+        them can change the program. They govern what these pages say about it.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>5. &nbsp;Prompt Records</h3>
+      <t-b>
+        The conversations that created both documents, in full. The first covers
+        <code>Text_Tone.md</code> from its draft through the em-dash narrowing and the move; the
+        second covers <code>Page_Structure.md</code> across eight turns, including the two turns
+        that removed C++ specifics from the mandate and the turn that collected the placeholders
+        into &sect;0. Neither covers later amendments to <code>Page_Structure.md</code>, such as the
+        References thread and the maintainability row in its &sect;8.
+      </t-b>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Text_Tone.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Text_Tone Development</h2>
+<p>This file records the prompts and replies that produced <a href="../Text_Tone.md" target="_blank">Text_Tone.md</a>, the voice and style rules for generated prose.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>Create Text_Tone.md. It uses NewSite/Code/PageExample.html as an example. When generating text simulate my tone from the example, but favor active voice.  Do not use hyperbole.  Minimize use of adjectives, favoring clear simple descriptive text. Do not use emdashes. target audience is capable undergraduate engineering students.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Read <a href="PageExample.html" target="_blank">PageExample.html</a>, a page documenting the EntryPoint of a C++ TextFinder, and drew the pattern from its three prose regions: the opening paragraph, the Design Points list, and the Startup Flow list.</p>
+<p>Seven traits came out of that reading and became Section 1: state the fact then its consequence; name the mechanism rather than its category, so <code>std::views::join_with(',')</code> rather than &quot;a range adaptor&quot;; give counts as numbers; say what does not happen, as in &quot;no forward declarations, no include-order concerns&quot;; explain intent the code cannot show, as in &quot;<code>main.cpp</code> is small on purpose&quot;; lead a list item with a bold claim and then support it; compare across languages when that clarifies.</p>
+<p>The four instructions became Section 2, overriding the example where they conflict with it. The example writes passively in places, so the rule quotes one of its own sentences and converts it: &quot;all seven options are printed&quot; becomes &quot;the verbose block prints all seven options&quot;. The example calls one idiom &quot;nice&quot;, which the hyperbole rule marks as the ceiling rather than the target.</p>
+<p>Created the file at the site root, beside <code>CLAUDE.md</code>, on the reasoning that it governs prose across the whole site rather than one project. Wrote it under its own rules, so it demonstrates them: seven sections, a before-and-after table, and a seven-item checklist.</p>
+<p>Reported one thing the work turned up: the TextFinder documents generated earlier hold 254 em dashes across 24 files, and the global <code>CLAUDE.md</code> already carried a dash rule that had not been applied. Offered a sweep rather than running one.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<blockquote>
+<p>change the restriction to files that are not markdown</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Narrowed the rule so Markdown is exempt. Section 2 now reads &quot;No em dashes outside Markdown&quot;, naming HTML pages, source files, code comments, and scripts as the places the restriction applies; checklist item 2 matches.</p>
+<p>That settled the 254: all of them sit in <code>.md</code> files, so no sweep was needed. Checked the other side and found one violation, a comment in <code>Cpp_Spec_driven_TextFinder_Entry/src/main.cpp</code>, and replaced its em dash with a spaced hyphen. Every <code>.ixx</code>, <code>.cpp</code>, <code>.bat</code>, and <code>CMakeLists.txt</code> in the project is now clean.</p>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>move Text_Tone.md from Site Root to Project Root</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Moved the file to <code>Spec_driven_TextFinder/</code>. <code>git mv</code> refused it, the file being untracked, so an ordinary move carried it across.</p>
+<p>Then proposed three edits: correcting the relative link to <code>PageExample.html</code>, which the move had broken, and adding the file to <a href="../Project_Tree.md" target="_blank">Project_Tree.md</a> with a legend line. The user rejected all three, so the stale link stayed in place.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>the Code/PageExample.html link in Text_Tone fails</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Confirmed the cause. Line 3 still read <code>[Code/PageExample.html](Code/PageExample.html)</code>, correct from the site root but resolving to <code>Spec_driven_TextFinder/Code/PageExample.html</code> after the move, which does not exist. The correction rejected in Turn 3 was the fix.</p>
+<p>Verified that <code>../../PageExample.html</code> resolves to the real file, applied it, and checked the result. Line 9 names the file without linking it and needed no change.</p>
+<p><code>Text_Tone.md</code> remains absent from <code>Project_Tree.md</code>, that edit having been rejected along with the link fix.</p>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Text_Tone.md using all of the prompts and replies used to create Text_Tone.md</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Prompts_Text_Tone.md" target="_blank">Prompts_Text_Tone.md</a>, beside the document it records. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Page_Structure.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Page_Structure Development</h2>
+<p>This file records the prompts and replies that produced <a href="../Page_Structure.md" target="_blank">Page_Structure.md</a>, the page-set mandate for this project. They are turns 14 through 21 of the session of 2026-09-11, and the numbering is that session's. Its first 13 turns built the first HTML pages, wrote <a href="../README.md" target="_blank">README.md</a>, and amended <a href="../Constitution.md" target="_blank">Constitution.md</a> and <a href="../Text_Tone.md" target="_blank">Text_Tone.md</a>, and are not recorded here.</p>
+<p>User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+<hr>
+<h3>Turn 14</h3>
+<h4>User</h4>
+<blockquote>
+<p>This Spec_driven_TextFinder project has two main goals: 1) Explain the Spec-driven process as implemented here and 2) Explain the code structure and functionality.</p>
+<p>Each of these goals has two subgoals: a) Explain the project level code-agnostic part and b) explain the code specific parts for C++, Rust, C#, and Python.  Each language has its own set of code specific pages, one page for each code part, e.g., Entry, Cmdline, Dirnav, and Output.</p>
+<p>Create a Page_Structure_Revised.md file that implements the goals described above.  Ignore the original page structure and construct a structure that is clear and supports navigation effectively, using the navigation process implemented in Code/PageExample.html. Enumerate each page and identify its thread, e.g. all the pages that present the Project's C++ code.  All the pages that present the Project's code agnostic design in another thread.  These are not mandates, jus examples of what could work.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created <code>Page_Structure_Revised.md</code> fixing six threads and 42 pages. Two language-agnostic threads carry the &quot;a&quot; subgoals, Process with 5 pages for goal 1a and Behavior with 5 pages for goal 2a. Four language threads carry the &quot;b&quot; subgoals, 8 pages each in identical positions: a Process page for goal 1b, then Structure, Entry, Cmdline, Dirnav, Output, Testing, and Demonstration for goal 2b.</p>
+<p>The navigation decision that drove the rest is that every language thread takes the same eight positions. That makes <code>PageExample.html</code>'s <code>repoLinks</code> header row the cross-thread mechanism: from the Cmdline page of one language, another language's entry points at its own Cmdline page, and the Behavior entry points at the page that fixes what every Cmdline implements. Crossing goes by part name rather than index, so a language dividing differently falls back to its thread's first page.</p>
+<p>The three mechanisms of the reference map onto the three directions a reader moves: <code>#sections</code> within a page, <code>#pages</code> with one <code>buildPages()</code> file per thread within a thread, and <code>repoLinks</code> across threads. §2.3 spelled out the <code>setCookie('#pages', N, 10)</code> rule, since that value had been wrong on all seven pages in Turn 3.</p>
+<p>Reported two departures for review. Goals 1a and 2a both draw on <code>Spec_TextFinder.md</code>, split by angle, Process treating it as an artifact and Behavior as a design, which is the seam most likely to produce duplicate prose. And the prompt records were redistributed: the original rule put every <code>Prompts_*.md</code> from a directory level on one page, giving the Introduction 5 blocks and the Entry page 6, while the new rule puts each file on the page discussing the document it produced, so no page carries more than 2 and all 19 still appear once.</p>
+<hr>
+<h3>Turn 15</h3>
+<h4>User</h4>
+<blockquote>
+<p>insert a new section before 7. that presents the demonstration, e.g., command line invocation and verbatim list of the results for each language implementation</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Re-ran <code>run_demo.bat</code> first, because <code>README.md</code> and <code>Page_Structure_Revised.md</code> had joined the tree that day and moved the counts, from 43 to 45, 29 to 31, 6 to 8, and 80 to 82.</p>
+<p>Inserted the new material as §7 and renumbered Prompt Records and Migration to §8 and §9, updating their three cross-references. The section had five parts: §7.1 fixing the six invocations as a table, all sharing <code>-P . -p &quot;md, ixx, cpp&quot;</code>, on the reasoning that <code>Spec_TextFinder.md</code> §6 permits a line-for-line comparison over one tree on one platform and a demonstration varying its arguments per language would forfeit it; §7.2 fixing the five-part block format; §7.4 carrying the C++ output verbatim from that morning's capture; and §7.5 reserving the same six blocks for the other three languages, separating what must match from what may differ.</p>
+<p>Reported a consequence found while writing §7.3: three of the six invocations count files in this project, so the counts on the built C++ Demonstration page had gone stale, and several of them appear in that page's prose rather than only in its <code>&lt;pre&gt;</code> blocks. Offered to recapture the page and left it alone, the user having asked only for the new section.</p>
+<hr>
+<h3>Turn 16</h3>
+<h4>User</h4>
+<blockquote>
+<p>I didn't want you to put C++ specific code in 7.  Just mandate that those details are provided when the language's demonstration page is built.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Removed the C++ capture and rewrote §7.3 through §7.5 as requirements, taking the section from about 190 lines to 57 with no C++ identifiers, no captured output, and no run-specific numbers. §7.3 states what each page must provide from an actual run, the command line, verbatim stdout and stderr, the count and the exit code, and has an unbuilt language reserve the six blocks and say they are pending. §7.4 states what must agree and what may differ. §7.5 requires the capture date and requires a full recapture rather than an edit when the tree changes.</p>
+<p>Raised one item now that the section was a mandate: the filter <code>-p &quot;md, ixx, cpp&quot;</code> names only C++ suffixes, so a Rust demonstration under it would report no <code>.rs</code> files. Gave two acceptable ways out, keeping the filter fixed or extending it to cover all four languages, and left the choice to the user.</p>
+<hr>
+<h3>Turn 17</h3>
+<h4>User</h4>
+<blockquote>
+<p>replace section 7's <em>Cpp</em> with <em>[lang]</em></p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Found that the earlier check had been case-sensitive and missed the extension filter. Replaced <code>-p &quot;md, ixx, cpp&quot;</code> with <code>-p &quot;md, [lang]&quot;</code> in both places and defined the substitution: <code>ixx, cpp</code> for C++, <code>rs</code> for Rust, <code>cs</code> for C#, <code>py</code> for Python. The three remaining C++ tokens in the section all sit inside that definition sentence, which has to name the languages.</p>
+<p>§7.4 followed, because the parameterized filter changed what it could claim. It had asserted that the whole path set and order must agree; with the filter resolving per language, two runs share the project's documents and differ in their sources. It now states comparability against the shared part, document paths in the same relative order, the same exit code, and invocation 6's stderr in full, and says plainly that source paths and line counts are each run's own.</p>
+<p>Left two items in §7.1 for the user: invocation 2's <code>-r &quot;^export module&quot;</code> names a C++ declaration form, and invocation 5's <code>-r &quot;usageLine&quot;</code> is a C++ function name that Rust would spell <code>usage_line</code>. Neither holds the token the user named, so neither was touched.</p>
+<hr>
+<h3>Turn 18</h3>
+<h4>User</h4>
+<blockquote>
+<p>You've moved the language specific naming to section 8.  I want to make the names language agnostic, e.g., using <em>[lang]</em> instead of <em>Cpp</em></p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Made §8's names templates, splitting the prompt-record table into three project-level rows that name real files and eight language-level rows written over the placeholder.</p>
+<p>Reported three consequences. The claim that all 19 files appear once was a C++ count, 5 project files plus 14, so it now reads that a language contributes at most 14 records and that a record a language's conversations never produced leaves its page without a block. The Demonstration row is stated by role rather than by name, because <code>Prompts_Final_Tweaks_TextFinder.md</code> carries no language token.</p>
+<p>Settled a placeholder collision introduced in Turn 17: §5 used <code>&lt;Lang&gt;</code> for the file-name token while §7 used <code>[lang]</code> for extensions. Since the user's example fixes <code>[lang]</code> as the name token, §5's <code>&lt;Lang&gt;</code> became <code>[lang]</code> in 10 places and §7's extension placeholder became <code>[ext]</code> in 5.</p>
+<p>Listed the four places <code>Cpp</code> remained and called each deliberate, and offered to parameterize §2.4's worked cross-link example. Also repaired a missing blank line before the §8 heading left by the earlier splice, and corrected a per-section count taken with a flawed heading boundary.</p>
+<hr>
+<h3>Turn 19</h3>
+<h4>User</h4>
+<blockquote>
+<p>you seem to be mixing up what the Page_Structure_Revised.md mandates and the mandate itself.  There is no reason for a language specific name to used in the Structure file as long as it is clear were a language specific name goes in a generated page.  If you disagree then let's do another turn.  Otherwise change the Structure file</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Agreed. The document had been an instance of the structure rather than the structure, and a mandate should name where a language token goes without carrying one.</p>
+<p>Collected the definitions into a new §0, the one place placeholder values are fixed, holding <code>[lang]</code>, <code>[part]</code>, <code>[index]</code>, and <code>[ext]</code>. A language name then appeared in exactly three lines, all inside that table, with 49 uses of <code>[lang]</code> downstream plus the other three.</p>
+<p>Beyond the names: §2.3 collapsed four per-language rows to one and its code block now reads <code>SpecDriven[lang]Pages.js</code> and <code>setCookie('#pages', [index], 10)</code>; §2.4 replaced the worked C++-to-Rust example with the rule stated over <code>[lang]</code> and <code>[part]</code>; §6 collapsed two tables into one eight-row table for every language thread and dropped the Status column from all three, build state being instance data rather than mandate, and gained the rule that indices do not close up as a thread fills in, so an index never changes meaning; §8's Demonstration row stopped naming C++'s record and states the role instead; and §9 stopped being a migration plan for six existing files and became four checks that apply to any page in any thread.</p>
+<p>Noted that the concrete migration steps removed are derivable from §6's indices and §2.3's rule, and offered to record them somewhere other than the mandate.</p>
+<hr>
+<h3>Turn 20</h3>
+<h4>User</h4>
+<blockquote>
+<p>move Page_Structure.md into archive directory</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Moved it to <code>archive/Page_Structure.md</code>, creating the directory.</p>
+<p>Retargeted the three live references to <code>Page_Structure_Revised.md</code>: two in <code>README.md</code> and one in <code>Text_Tone.md</code> line 11, which instructs the reader to consult it before writing a page. The mention on line 3 of the revised document stayed, naming what the document replaces, but became plain text saying where the file went. The one remaining hit, in the C++ Demonstration page, is captured demo output rather than a link and was left, since §7.5 already dates a capture and requires recapture rather than editing.</p>
+<p>Reported two consequences. <code>archive</code> is one of the 11 default skip-list names in <code>Spec_TextFinder.md</code> §3.2, so TextFinder now prunes the new directory and a fresh run reports two fewer files than that morning's capture. And the prohibition the user added to Constitution rule 2 in Turn 11 now binds this file, so <code>archive/Page_Structure.md</code> will not be read again without an explicit request naming it.</p>
+<hr>
+<h3>Turn 21</h3>
+<h4>User</h4>
+<blockquote>
+<p>change name of Page_Structure_Revised.md to Page_Structure.md</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Renamed it. The revised structure is now <code>Page_Structure.md</code> at the project root and the superseded version is <code>archive/Page_Structure.md</code>.</p>
+<p>Changed the heading from <code># Page_Structure_Revised</code> to <code># Page_Structure</code> and reworded line 3, which had become self-referential once the names matched; it now says the document replaces an earlier structure of the same name and points at the archived copy. The two <code>README.md</code> references and the one in <code>Text_Tone.md</code> line 11 resolve to the current file, and no occurrence of &quot;Revised&quot; remains in the tree.</p>
+</div>
+        </details>
+      </indent-blocks>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#two">two documents</a></menu-elem>
+        <menu-elem class="secElem"><a href="#tone">Text_Tone</a></menu-elem>
+        <menu-elem class="secElem"><a href="#structure">Page_Structure</a></menu-elem>
+        <menu-elem class="secElem"><a href="#artifacts">artifacts</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenProcessPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 4, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

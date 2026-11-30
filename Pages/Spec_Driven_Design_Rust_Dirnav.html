@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Rust_Dirnav.html - Rust thread, page 4
+-->
+<head>
+  <title>Spec-Driven Rust: Dirnav</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Rust_Dirnav.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Rust_Spec_driven_TextFinder/Rust_Spec_driven_Dirnav">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Rust: Dirnav</h2>
+        <h4 class="indent" id="subtitle">traversal, admission, matching, and emission in one generic struct</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Traversal.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>rust_textfinder_dirnav</code>, which walks, selects, reads,
+          matches, and formats. It is the only component that touches file contents, and it writes
+          to no stream.
+          <ul>
+            <li>
+              A struct generic over the <code>Output</code> trait it declares and does not
+              implement, so the polymorphism is a compile-time bound rather than a runtime
+              dispatch.
+            </li>
+            <li>
+              Two shared borrows and one unique borrow are the whole of the access control this
+              component needs, and it is checked rather than documented.
+            </li>
+            <li>
+              Nothing in traversal panics - every fallible call yields an <code>io::Result</code>
+              and every one is matched. No <code>unwrap</code>, no <code>expect</code>.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            Each line reaches the sink as it is produced, and nothing is accumulated for a file. The
+            library announces every failure it meets through the sink rather than returning it, so
+            the caller has nothing to report on its behalf.
+          </t-b>
+          <t-b>
+            The specification rejects several plausible calls by name, each because it is subtly
+            wrong.
+            <ul class="tight">
+              <li><code>fs::metadata</code> follows a symbolic link and would hide the case the
+                specification requires be announced.</li>
+              <li><code>Path::extension</code> returns nothing for <code>.gitignore</code>, which the
+                parent specification gives the extension <code>gitignore</code>.</li>
+              <li><code>str::lines</code> implements two of the three line terminators, so a classic
+                Mac OS file would arrive as one line.</li>
+              <li><code>Path::display</code> renders the platform's separator, so the same tree would
+                produce different output on Windows.</li>
+              <li>A directory-walking crate would own the descent this library must own.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            Several details follow from Rust rather than from the specification.
+            <ul class="tight">
+              <li><code>str::from_utf8</code> supplies all four UTF-8 rejections the specification
+                requires, where C++ writes them out by hand for want of such a call.</li>
+              <li><code>to_string_lossy</code> renders a file name that is not valid UTF-8, where C++
+                writes a helper that walks bytes on POSIX and UTF-16 units on Windows.</li>
+              <li>The hand-written <code>Lines</code> iterator is what lets a search stop reading at
+                the first match.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            The library counts the files and directories it accesses and writes the run summary when
+            the binary asks for it. It increments the file count at two call sites rather than inside
+            <code>examine</code>, the one place this implementation's shape forced a choice its
+            siblings did not face. An increment inside <code>examine</code> would miss a file whose
+            metadata cannot be read, and this implementation would count fewer files than the others
+            over the same tree.
+          </t-b>
+          <t-b>
+            The page closes with the source and manifest. It carries no prompt records of its own;
+            the three audit items that reach this component sit on the Process page.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Spec_Rust_TextFinder_Dirnav.md</summary>
+<div class="mdview">
+<h2>Spec_Rust_TextFinder_Dirnav — Directory Navigation Library Specification</h2>
+<p>Specification for the <code>rust_textfinder_dirnav</code> library of the Rust TextFinder implementation. This document is the Rust binding of <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> §3.2–§3.4, which remain the authority for traversal, matching, and output behavior; it inherits structural decisions from <a href="../Rust_Spec_driven_TextFinder/Rust_TextFinder_Structure.md" target="_blank">Rust_TextFinder_Structure.md</a>. Its consumer is <a href="../Rust_Spec_driven_TextFinder/Rust_Spec_driven_TextFinder_Entry/Spec_Rust_TextFinder_Entry.md" target="_blank">Spec_Rust_TextFinder_Entry.md</a>; it takes its commands from <a href="../Rust_Spec_driven_TextFinder/Rust_Spec_driven_Cmdline/Spec_Rust_TextFinder_Cmdline.md" target="_blank">Spec_Rust_TextFinder_Cmdline.md</a>.</p>
+<h3>1. Purpose</h3>
+<p><code>rust_textfinder_dirnav</code> walks a directory tree, reads each selected file, evaluates the regular expression against each line, and formats every matching file into the block Spec_TextFinder.md §3.4 fixes, emitting each of its lines as it is produced. It is the only component that touches file contents, and it writes to no stream.</p>
+<h3>2. Scope</h3>
+<p>This spec covers only the library. Command-line parsing is specified in Spec_Rust_TextFinder_Cmdline.md, skip-list ownership and process-level concerns in Spec_Rust_TextFinder_Entry.md, and the destination of emitted strings in Spec_Rust_TextFinder_Output.md.</p>
+<h3>3. Responsibilities</h3>
+<p>The library:</p>
+<ul>
+<li>Is implemented as a Rust library crate targeting edition 2021, using idiomatic Rust constructs.</li>
+<li>Defines the <code>Output</code> trait and binds to a concrete implementation of it through a generic type parameter.</li>
+<li>Compiles the <code>/r</code> expression once at construction and reuses it for every line of every file across every root path.</li>
+<li>Implements the traversal, file-admission, matching, and announcement behavior of Spec_TextFinder.md §3.2–§3.4, emitting every block line and announcement through <code>Output</code>.</li>
+</ul>
+<h3>4. Public Interface</h3>
+<p>The crate root <code>lib.rs</code> declares package <code>rust_textfinder_dirnav</code> and exports the following:</p>
+<pre><code class="language-rust">use std::path::Path;                           // standard library
+use regex::Error;                              // the regex crate, per §9
+use rust_textfinder_cmdline::ProgramCommands;  // the sibling library, per §9
+
+pub trait Output {
+    fn output(&amp;mut self, text: &amp;str);
+}
+
+pub type SkipList = Vec&lt;String&gt;;
+
+pub struct Dirnav&lt;'a, O: Output&gt; { /* private */ }
+
+impl&lt;'a, O: Output&gt; Dirnav&lt;'a, O&gt; {
+    pub fn new(out: &amp;'a mut O, skips: &amp;'a SkipList, commands: &amp;'a ProgramCommands)
+        -&gt; Result&lt;Self, regex::Error&gt;;
+
+    pub fn search(&amp;mut self, root: &amp;Path);
+
+    pub fn emit_run_summary(&amp;mut self);
+}
+</code></pre>
+<p><code>new</code> compiles <code>commands.regex_text</code> with <code>regex::Regex::new</code> — the engine Spec_TextFinder.md §6.1 assigns to Rust — and returns <code>Err</code> with the crate's own error when it will not compile. <code>rust_textfinder_entry</code> maps that <code>Err</code> to the malformed-regex usage diagnostic of Spec_TextFinder.md §5.2. <code>rust_textfinder_cmdline</code> guarantees the text is non-empty. The failure is a returned value rather than a panic: a malformed pattern is something the user typed, so it is an ordinary outcome of construction.</p>
+<p>All three arguments are borrowed for the lifetime <code>'a</code> and are owned by <code>rust_textfinder_entry</code>, which the borrow checker obliges to keep them alive for the lifetime of the <code>Dirnav</code> value. The skip list and the commands are shared borrows and cannot be modified through them; <code>out</code> is a unique borrow, since emitting a line mutates the sink.</p>
+<p><code>search</code> returns nothing: every failure it meets is announced through <code>Output</code> per §5. A single value is reused across every root path, so the compiled expression is built once per run, and <code>search</code> carries no state from one call to the next but for the two run counts of §8.1, which accumulate across calls by design.</p>
+<p><code>emit_run_summary</code> writes the run summary Spec_TextFinder.md §3.6 requires and is called once, by <code>rust_textfinder_entry</code>, after the last <code>search</code> returns. It takes <code>&amp;mut self</code> because emitting mutates the sink, takes no other argument, and returns nothing: the counts are this value's own, and the sole reason the call sits with the caller is that only the caller knows which root was the last. No accessor is exposed for either count — the summary line is the whole of what they are for.</p>
+<h3>5. Traversal Rules</h3>
+<ol>
+<li><strong>Root paths.</strong> Per Spec_TextFinder.md §3.2 and §3.4. The root's kind is taken from <code>std::fs::symlink_metadata</code>, not <code>std::fs::metadata</code>: the latter follows a symbolic link and would report the target's kind, hiding the very case §3.2 requires be announced.</li>
+<li><strong>Order and descent.</strong> The depth-first order of Spec_TextFinder.md §3.2, with the recursion written explicitly: one function iterates a directory and calls itself on each subdirectory it decides to enter, so that entries are handled as <code>std::fs::read_dir</code> yields them, without being collected or reordered. <code>read_dir</code> enumerates a single level only; its order is unspecified by the standard library and is whatever the platform facility §3.2 names returns. No directory-walking crate is used — <code>walkdir</code> among them — because such a crate owns the descent this library must own and may impose an order of its own.</li>
+<li><strong>Recursion.</strong> Subdirectories are descended only when <code>/s</code> is <code>true</code>.</li>
+<li><strong>Skip list.</strong> Per Spec_TextFinder.md §3.2, compared against the directory's basename by the rule §6 states for an extension — the same rule, applied by the same function, since §3.2 and §5 fix one comparison for both.</li>
+<li><strong>Symbolic links.</strong> A directory entry that is a symbolic link is passed over silently, whatever its target. The kind of an entry comes from <code>std::fs::DirEntry::file_type</code>, which does not follow a link; <code>std::fs::metadata</code> is not called on a traversal entry, because it does follow one and would admit a link's target as though the link were a file.</li>
+<li><strong>Unrenderable names.</strong> Spec_TextFinder.md §3.4 leaves to this document which names this implementation cannot render as text, and they are these: on POSIX, a name holding a byte sequence that is not valid UTF-8; on Windows, a name holding an unpaired surrogate code unit. Both follow from <code>OsStr</code>, which carries arbitrary bytes on POSIX and WTF-8 on Windows, and which in each case holds a name no <code>&amp;str</code> can represent. Such an entry is not entered and not searched, and draws <code>cannot open &lt;path&gt;</code> per §3.4, with the text §8 produces. The test runs on every entry immediately after the symbolic-link test of rule 5, and therefore before the skip-list test, before the extension filter of §6, and before any attempt to open — which is what §3.4 requires, that rule being written over every such file rather than over the selected ones. <code>OsStr::to_str</code> reports the condition by returning <code>None</code> on both platforms, so nothing propagates and nothing is caught; traversal continues with the next entry.</li>
+<li><strong>Failed opens.</strong> Per Spec_TextFinder.md §3.4. An error yielded while iterating a directory is treated the same way, so a directory that becomes unreadable part way through is announced rather than silently truncated.</li>
+</ol>
+<p>A symbolic link is tested before rule 6, so one whose name cannot be rendered is passed over silently like any other link rather than announced: rule 5 turns on the entry's kind, which costs no decoding, and §3.2 asks for silence there.</p>
+<p>Nothing in traversal panics. Every operation that can fail returns <code>io::Result</code>, and each failure resolves to an announcement or to pruning, never to <code>unwrap</code>.</p>
+<h3>6. File Selection</h3>
+<p>Selection follows the <code>/p</code> rules of Spec_TextFinder.md §5. The list arrives from <code>rust_textfinder_cmdline</code> already normalized to bare extensions.</p>
+<p><code>std::path::Path::extension</code> does not implement those rules: it returns <code>None</code> for <code>.gitignore</code>, whereas §5 gives that file the extension <code>gitignore</code>. The extension is therefore taken as the text after the last <code>.</code> in the file name, with no special case for a leading dot, and a name holding no <code>.</code> at all has no extension.</p>
+<p>The file name is read through <code>Path::file_name</code> and decoded with <code>OsStr::to_str</code>. That decoding cannot fail here: §5 rule 6 has already refused every entry whose name will not render, so selection sees a name and never a <code>None</code>, and neither an empty nor a non-empty <code>/p</code> list changes what happens to such a file.</p>
+<p>Comparison is case-sensitive on POSIX and case-insensitive on Windows, per Spec_TextFinder.md §3.2 and §5. The Windows comparison uses <code>eq_ignore_ascii_case</code>, so it folds ASCII only; an extension holding a non-ASCII character compares case-sensitively on both platforms. §5 rule 4 applies the same comparison to skip-list entries.</p>
+<p>Selection applies uniformly: a root path that is a regular file is filtered by <code>/p</code> like any other file.</p>
+<h3>7. Content Decoding and Line Splitting</h3>
+<p>A selected file is put to the three admission tests of Spec_TextFinder.md §3.3. The size test is applied to the length <code>std::fs::Metadata::len</code> reports, so a file above the limit is never read into memory; the NUL and UTF-8 tests are applied to the bytes read.</p>
+<p><code>Dirnav::new</code> records whether the run satisfies §3.3's no-content case — <code>regex_text</code> equal to <code>.</code> with <code>line_numbers</code> and <code>matched_line</code> both <code>false</code>. When it does, a selected file that passes the size test and is not empty produces a block of its path line alone, the file is never opened, and §3.3's rule that no file announcement accompanies that block applies unchanged.</p>
+<p>A file that needs reading is read in full with <code>std::fs::read</code>, so one failing a later test is skipped entirely rather than searched in part. The NUL test asks whether the bytes hold a zero. The UTF-8 test is <code>std::str::from_utf8</code>, which rejects truncated sequences, overlong encodings, encoded surrogates, and scalar values above U+10FFFF — the four rejections §3.3 requires — so this implementation performs no validation of its own and the standard library is the authority for what valid UTF-8 means.</p>
+<p>A leading UTF-8 BOM is stripped after the admission tests, so its three bytes count toward the size limit and toward the NUL scan like any others.</p>
+<p>Lines are then split per Spec_TextFinder.md §3.3. <code>str::lines</code> is not used: it splits on LF and strips a trailing CR, but it does not treat a bare CR as a terminator, so a classic Mac OS file would arrive as one line. Line numbers count every line, including those that do not match.</p>
+<h3>8. Matching and Emission</h3>
+<p>The compiled expression is evaluated against each line with <code>Regex::is_match</code>, which gives the anywhere-in-the-line match Spec_TextFinder.md §3.3 requires and asks the engine for nothing more.</p>
+<p>The line is passed as <code>&amp;str</code>, so <code>.</code>, a character class, and a class escape each match one Unicode scalar value — the behavior of three of the four engines, with the C++ implementation the outlier Spec_TextFinder.md §6.1 records.</p>
+<p>Blocks are emitted as Spec_TextFinder.md §3.4 fixes — form, indent, field separator, emission timing, and the single path line per matching file. The library tracks per file whether it has written that line, returns from the loop at the first match when <code>line_numbers</code> and <code>matched_line</code> are both <code>false</code>, and otherwise runs to the end of the file writing one detail line as each matching line is evaluated. Nothing is accumulated: <code>Output</code> receives each line as it is produced.</p>
+<p><code>&lt;path&gt;</code> begins with the root path <code>search</code> was given and is built by joining that root's text with the entry names descended through, rather than by formatting a <code>PathBuf</code>. <code>Path::display</code> is not used for a block line: it renders the platform's own separator, which on Windows would emit <code>\</code> and make the same tree produce different output on two platforms.</p>
+<p>§3.4 requires <code>/</code> on every platform for the whole of <code>&lt;path&gt;</code>, the root's own text included, so a separator the user typed is normalized too: <code>-P src\sub</code> on Windows yields <code>src/sub/file.rs</code>. Every <code>\</code> in a root path's text becomes <code>/</code> before the first entry name is appended.</p>
+<p>§5 rule 6 names which entry names this implementation cannot render, and §3.4 settles the case: the file is not searched and draws <code>cannot open</code>, naming it with U+FFFD substituted for each unit that will not render. This library performs that substitution with <code>OsStr::to_string_lossy</code>. That announcement is the one place a path reaching <code>Output</code> is not the path on disk; every name that survives rule 6 renders without substitution, so a block's path line is always the name itself.</p>
+<p>Announcements go through the same <code>Output</code>, in the forms and under the gating of Spec_TextFinder.md §3.4, each emitted as the library reaches the entry it names. <code>commands.suppress_on_no_match</code> is the <code>/h</code> field §3.4 gates file announcements on; under <code>/h false</code> a file searched without matching draws <code>searched &lt;path&gt;</code> once its last line has been evaluated, which is the first moment the library knows it matched nothing, and a file rejected by a content test draws <code>skipped &lt;path&gt;</code> at the point of rejection.</p>
+<h4>8.1 Run Summary</h4>
+<p>Spec_TextFinder.md §3.6 puts the two run counts in this library, for every implementation alike, and fixes the line they produce. Two <code>usize</code> fields hold them, both zero from <code>new</code>, and neither is reset by <code>search</code>.</p>
+<p>The file count is incremented where the <code>/p</code> test of §6 admits a file, at both of the two places that test is applied — the root-path arm of <code>search</code> and the file arm of <code>walk</code> — and ahead of the metadata call in each. Everything §3.6 excludes is therefore excluded by construction rather than by a second test: an entry refused by <code>/p</code>, a symbolic link, an entry beneath a pruned directory, an entry whose name will not render, and an entry that is neither a file nor a directory all fail or bypass that test, though the last two draw <code>cannot open</code> on the way past. A file admitted and then announced <code>too large</code> or <code>cannot open</code> is counted, the increment standing ahead of both.</p>
+<p>Putting the increment at the two call sites rather than inside <code>examine</code> is deliberate. <code>walk</code> announces <code>cannot open</code> and never calls <code>examine</code> when <code>entry.metadata()</code> fails, and that file passed <code>/p</code>, so an increment inside <code>examine</code> would miss it and this implementation would report one file fewer than the others over the same tree.</p>
+<p>The directory count is incremented at the head of <code>walk</code>, before <code>read_dir</code>, so a directory that cannot be enumerated is counted and announced alike. A root path that resolved to a directory reaches <code>walk</code> and is counted; a pruned directory and, under <code>/s false</code>, every subdirectory never reach it and are not.</p>
+<p><code>emit_run_summary</code> writes one line through <code>Output</code>, in the fixed form of Spec_TextFinder.md §3.6. It names no path, so the rendering rules of §8 do not reach it. <code>rust_textfinder_entry</code> calls it only on a run that traversed, per §3.6 and Spec_Rust_TextFinder_Entry.md §4.</p>
+<h3>9. Build</h3>
+<p>Per <a href="../Rust_Spec_driven_TextFinder/Rust_TextFinder_Structure.md" target="_blank">Rust_TextFinder_Structure.md</a>:</p>
+<ul>
+<li>Cargo library package <code>rust_textfinder_dirnav</code>.</li>
+<li>Depends on the standard library, on <code>rust_textfinder_cmdline</code> for <code>ProgramCommands</code>, and on the <code>regex</code> crate. It is the only package that declares <code>regex</code>. It does not depend on <code>rust_textfinder_output</code>, which supplies the generic argument at the point of use.</li>
+</ul>
+<h3>10. Non-Goals</h3>
+<ul>
+<li>The library does not parse the command line and does not read the program's arguments.</li>
+<li>The library does not own or extend the skip list, and does not implement the skip-list extension point.</li>
+<li>The library does not modify files, follow symbolic links, or report an exit code.</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Rust_Dirnav.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Rust: Dirnav</h2>
+<p><code>Spec_Driven_Design_Rust_Dirnav.html</code> cites 8 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Page_Structure.md
+├── Spec_TextFinder.md
+└── Rust_Spec_driven_TextFinder/
+    ├── Rust_TextFinder_Structure.md
+    ├── Rust_Spec_driven_Cmdline/
+    │   └── Spec_Rust_TextFinder_Cmdline.md
+    ├── Rust_Spec_driven_Dirnav/
+    │   ├── Cargo.toml
+    │   ├── Spec_Rust_TextFinder_Dirnav.md
+    │   └── src/
+    │       └── lib.rs
+    └── Rust_Spec_driven_TextFinder_Entry/
+        └── Spec_Rust_TextFinder_Entry.md
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="interface"></a>
+      <h3>1. &nbsp;Public Interface</h3>
+      <t-b>
+        <code>rust_textfinder_dirnav</code> walks a directory tree, reads each selected file,
+        evaluates the expression against each line, and formats every matching file into the block
+        Spec_TextFinder.md &sect;3.4 fixes, emitting each of its lines as it is produced. It is the
+        only component that touches file contents, and it writes to no stream.
+      </t-b>
+      <t-b>
+        The crate root exports three things.
+      </t-b>
+<pre><code class="language-rust">pub trait Output {
+    fn output(&amp;mut self, text: &amp;str);
+}
+
+pub type SkipList = Vec&lt;String&gt;;
+
+pub struct Dirnav&lt;'a, O: Output&gt; { /* private */ }
+
+impl&lt;'a, O: Output&gt; Dirnav&lt;'a, O&gt; {
+    pub fn new(out: &amp;'a mut O, skips: &amp;'a SkipList, commands: &amp;'a ProgramCommands)
+        -&gt; Result&lt;Self, regex::Error&gt;;
+
+    pub fn search(&amp;mut self, root: &amp;Path);
+
+    pub fn emit_run_summary(&amp;mut self);
+}</code></pre>
+      <t-b>
+        The struct declares the <code>Output</code> trait it does not implement, which is what puts
+        <code>rust_textfinder_output</code> downstream of it in the dependency chain. The generic
+        parameter makes the call direct, so the polymorphism is a compile-time bound rather than a
+        runtime dispatch.
+      </t-b>
+      <t-b>
+        <code>new</code> compiles <code>commands.regex_text</code> with
+        <code>regex::Regex::new</code> - the engine Spec_TextFinder.md &sect;6.1 assigns to Rust -
+        and returns <code>Err</code> carrying the crate's own error when the expression will not
+        compile. The failure is a returned value rather than a panic, and the specification says why
+        in one sentence: a malformed pattern is something the user typed, so it is an ordinary
+        outcome of construction. <code>rust_textfinder_cmdline</code> guarantees the text is
+        non-empty, so <code>new</code> never sees an empty expression.
+      </t-b>
+      <t-b>
+        All three arguments are borrowed for the lifetime <code>'a</code> and are owned by
+        <code>rust_textfinder_entry</code>, which the borrow checker obliges to keep them alive for
+        the lifetime of the <code>Dirnav</code>. The skip list and the commands are shared borrows
+        and cannot be modified through them; <code>out</code> is a unique borrow, since emitting a
+        line mutates the sink. That one distinction is the whole of the access control this
+        component needs, and it is checked rather than documented.
+      </t-b>
+      <t-b>
+        <code>search</code> returns nothing. Every failure it meets is announced through
+        <code>Output</code>, so the caller has nothing to report on its behalf. A single value is
+        reused across every root path, so the compiled expression is built once per run, and
+        <code>search</code> carries no state from one call to the next but for the two run counts of
+        Section 5.1, which accumulate across calls by design.
+      </t-b>
+      <t-b>
+        <code>emit_run_summary</code> writes the run summary Spec_TextFinder.md &sect;3.6 requires.
+        It takes <code>&amp;mut self</code> because emitting mutates the sink, takes no other
+        argument, and returns nothing; <code>rust_textfinder_entry</code> calls it once after the
+        last <code>search</code> returns. The split is deliberate: the counts belong here because
+        nothing else sees the entries, and the call belongs to the caller because nothing here knows
+        which root was the last. No accessor is exposed for either count - the line is the whole of
+        what they are for, and the unit suite reads them by reading that line through its own
+        <code>Output</code>.
+      </t-b>
+
+      <a id="traversal"></a>
+      <h3>2. &nbsp;Traversal</h3>
+      <t-b>
+        <code>search</code> resolves a root before walking it. A symbolic link, a kind that is
+        neither regular file nor directory, and a failed metadata query each draw
+        <code>cannot open</code>; a regular file is examined as a single file; a directory is
+        walked. The skip list is never consulted for the root, which Spec_TextFinder.md &sect;3.2
+        exempts because the user named it explicitly.
+      </t-b>
+      <t-b>
+        The root's kind comes from <code>std::fs::symlink_metadata</code> and not
+        <code>std::fs::metadata</code>. The specification rejects the second by name: it follows a
+        symbolic link and would report the target's kind, hiding the very case &sect;3.2 requires be
+        announced.
+      </t-b>
+      <t-b>
+        The recursion is written explicitly. <code>walk</code> iterates one directory and calls
+        itself on each subdirectory it decides to enter, so entries are handled as
+        <code>std::fs::read_dir</code> yields them, without being collected or reordered.
+      </t-b>
+      <t-b>
+        Two choices are stated in the specification rather than left to the implementer.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>No directory-walking crate.</strong> <code>walkdir</code> and its kind own the
+            descent this library must own, since <code>/s</code> and the skip list both decide
+            whether to enter a directory, and such a crate may impose an order of its own.</li>
+          <li><strong><code>read_dir</code> enumerates a single level only.</strong> Its order is
+            unspecified by the standard library and is whatever <code>readdir</code> or
+            <code>FindFirstFileW</code> returns, which is the platform facility &sect;3.2 requires
+            an implementation to enumerate through. Entries are neither sorted nor grouped, as
+            &sect;3.2 forbids.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Every fallible call in the walk yields an <code>io::Result</code> and every one of them is
+        matched. <code>read_dir</code> failing announces the directory and returns; an entry yielded
+        as <code>Err</code> announces the directory and returns, so a directory that becomes
+        unreadable part way through is announced rather than silently truncated; a failed
+        <code>file_type</code> announces that entry and continues with the next. No
+        <code>unwrap</code> and no <code>expect</code> appear, which is what the specification means
+        when it says nothing in traversal panics.
+      </t-b>
+      <t-b>
+        The order of the entry tests matters, and &sect;5 fixes it.
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li><strong>Symbolic link, tested first.</strong> An entry that is a link is passed over
+            silently whatever its target, since no attempt is made to open it. The kind comes from
+            <code>DirEntry::file_type</code>, which does not follow a link;
+            <code>std::fs::metadata</code> is rejected by name here for the same reason it is
+            rejected for the root.</li>
+          <li><strong>Unrenderable name, tested second.</strong> An entry whose name is not valid
+            UTF-8 draws <code>cannot open</code> and is neither entered nor searched.
+            <code>OsStr::to_str</code> reports the condition by returning <code>None</code>, so
+            nothing propagates and nothing is caught.</li>
+          <li><strong>Skip list, extension filter, and the open, after both.</strong></li>
+        </ol>
+      </t-b>
+      <t-b>
+        Putting the name test before the skip-list test is what makes such a name announced whatever
+        <code>/p</code> holds, and Spec_TextFinder.md &sect;3.4 writes that rule over every such
+        file rather than over the selected ones. This position is a correction: the Rust text
+        originally let the extension filter reach the entry first, which would have made the same
+        tree and the same command line produce different stdout from the two implementations. The
+        <a target="_blank" href="Spec_Driven_Design_Rust_Process.html">Process page</a> covers how
+        that was found.
+      </t-b>
+      <t-b>
+        The link test staying ahead of the name test is a deliberate asymmetry all four implementations
+        carry: a link whose name cannot be rendered stays silent, because rule 1 turns on the
+        entry's kind, which costs no decoding, and &sect;3.2 asks for silence there.
+      </t-b>
+      <t-b>
+        A pruned directory draws no announcement. Pruning is work the library chose not to do, and
+        <code>cannot open</code> reports work it could not do.
+      </t-b>
+
+      <a id="selection"></a>
+      <h3>3. &nbsp;File Selection</h3>
+      <t-b>
+        Selection follows the <code>/p</code> rules of Spec_TextFinder.md &sect;5, and the list
+        arrives from <code>rust_textfinder_cmdline</code> already normalized to bare extensions. An
+        empty list selects every file; a non-empty list selects a file whose extension matches an
+        entry.
+      </t-b>
+      <t-b>
+        <code>std::path::Path::extension</code> does not implement those rules, and the
+        specification rejects it by name: it returns <code>None</code> for <code>.gitignore</code>,
+        whereas &sect;5 gives that file the extension <code>gitignore</code>. The extension is
+        therefore taken as the text after the last <code>.</code> in the file name, with
+        <code>rfind('.')</code> and a slice, no special case for a leading dot, and a name holding
+        no <code>.</code> at all has no extension.
+      </t-b>
+      <t-b>
+        Selection never meets a name it cannot read. The Section 2 gate has already refused every
+        entry whose name is not valid UTF-8, so <code>selected</code> takes a <code>&amp;str</code>
+        rather than an <code>OsStr</code> and has no failure case of its own. Neither an empty nor a
+        non-empty <code>/p</code> list changes what happens to such a file.
+      </t-b>
+      <t-b>
+        Comparison goes through <code>same_name</code>, which is case-sensitive on POSIX and
+        case-insensitive on Windows per &sect;3.2 and &sect;5. It is written twice, once under
+        <code>#[cfg(windows)]</code> and once under <code>#[cfg(not(windows))]</code>, and it is the
+        only place in the file where the target platform changes behavior. The same function serves
+        the skip list, since &sect;3.2 and &sect;5 fix one comparison for both, and the
+        specification names the function rather than restating the rule so that the two cannot
+        drift.
+      </t-b>
+      <t-b>
+        The Windows comparison uses <code>eq_ignore_ascii_case</code>, so it folds ASCII only. An
+        extension holding a non-ASCII character therefore compares case-sensitively on both
+        platforms, which the specification states as a consequence rather than leaving a reader to
+        discover it.
+      </t-b>
+      <t-b>
+        Selection applies uniformly: a root path that is a regular file is filtered by
+        <code>/p</code> like any other file. A root named on <code>/P</code> escapes the skip list
+        and does not escape the extension filter.
+      </t-b>
+
+      <a id="admission"></a>
+      <h3>4. &nbsp;Admission and the No-Content Case</h3>
+      <t-b>
+        <code>examine</code> applies the three admission tests of Spec_TextFinder.md &sect;3.3 in
+        the order the specification fixes. The size test reads the length
+        <code>std::fs::Metadata::len</code> reports, so a file above the limit is never read into
+        memory; the NUL and UTF-8 tests read bytes. The limit is 10,485,760 bytes, the number
+        &sect;3.3 fixes, written <code>10_485_760</code> so that a reader can count the digits.
+      </t-b>
+      <t-b>
+        <code>new</code> records once, for the whole run, whether the no-content case applies:
+      </t-b>
+<pre><code class="language-rust">let path_line_only =
+    commands.regex_text == "." &amp;&amp; !commands.line_numbers &amp;&amp; !commands.matched_line;</code></pre>
+      <t-b>
+        When it holds, a selected file that passes the size test and is not empty produces a block of
+        its path line alone, and the file is never opened. No file announcement accompanies that
+        block: <code>searched</code> reports a file that was read and matched nothing and
+        <code>skipped</code> reports one a content test rejected, and in this case neither happened,
+        so the library emits neither whatever <code>/h</code> says. A selected file of zero size
+        produces no block and draws no announcement either.
+      </t-b>
+      <t-b>
+        Both error announcements still work in this case, because both rest on metadata: a file
+        above the limit draws <code>too large</code>, and one whose metadata cannot be read draws
+        <code>cannot open</code>.
+      </t-b>
+      <t-b>
+        A file that needs reading is read in full with <code>std::fs::read</code>, so one failing a
+        later test is skipped entirely rather than searched in part. The NUL test is
+        <code>bytes.contains(&amp;0)</code>. The UTF-8 test is <code>std::str::from_utf8</code>,
+        which rejects truncated sequences, overlong encodings, encoded surrogates, and scalar values
+        above U+10FFFF - the four rejections &sect;3.3 requires - so this implementation performs no
+        validation of its own and the standard library is the authority for what valid UTF-8 means.
+        The C++ implementation writes those four rejections out by hand, one line each, because it
+        has no such call to lean on.
+      </t-b>
+      <t-b>
+        A leading UTF-8 BOM is stripped with <code>strip_prefix('\u{FEFF}')</code> after the
+        admission tests, not before, so its three bytes count toward the size limit and toward the
+        NUL scan like any others.
+      </t-b>
+
+      <a id="matching"></a>
+      <h3>5. &nbsp;Matching and Emission</h3>
+      <t-b>
+        Each line is evaluated with <code>Regex::is_match</code>, which gives the
+        anywhere-in-the-line match &sect;3.3 requires and asks the engine for nothing more - no
+        match position, no matched substring, no capture group.
+      </t-b>
+      <t-b>
+        The line is passed as <code>&amp;str</code>, so <code>.</code>, a character class, and a
+        class escape each match one Unicode scalar value. &sect;6.1 records <code>std::regex</code>
+        over <code>char</code> as the one engine of the four that matches a byte instead, so on a
+        line holding a non-ASCII character this implementation agrees with the C# and Python
+        implementations and the C++ one is the outlier.
+      </t-b>
+      <t-b>
+        Three rules govern the emission, and all three are visible in a dozen lines of
+        <code>examine</code>:
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li><strong>The path line goes out at the first match</strong>, ahead of the detail line
+            for that same match, and a <code>path_written</code> flag makes sure it goes out once. A
+            file that never matches produces no line at all; a file that matches many produces its
+            path line once.</li>
+          <li><strong>With neither <code>/n</code> nor <code>/L</code>, the loop returns as soon as
+            the path line is written.</strong> The block has no detail lines, so the first match
+            settles the file.</li>
+          <li><strong>Otherwise the loop runs to the end of the file</strong>, writing one detail
+            line - two spaces of indent, then the fields <code>/n</code> and <code>/L</code> select
+            - as each matching line is evaluated.</li>
+        </ol>
+      </t-b>
+      <t-b>
+        Nothing is accumulated for the file. <code>Output</code> receives each line as it is
+        produced, which is the pipeline behavior &sect;3.4's "as they occur" requires. Announcements
+        go through the same <code>Output</code>, at the point the failure or the finding is met, and
+        an error announcement is not gated on <code>/h</code>.
+      </t-b>
+      <t-b>
+        The <code>/h</code> gate is one function, <code>file_announcement</code>, and it reads as
+        the rule it implements: emit unless <code>suppress_on_no_match</code>. A file announcement
+        reports only a file that produced no block, so it never repeats a path the output already
+        carries - <code>searched</code> once the last line has been evaluated, which is the first
+        moment the library knows the file matched nothing, and <code>skipped</code> at the point of
+        rejection.
+      </t-b>
+      <t-b>
+        Path rendering is where this library does its own string work rather than the standard
+        library's. &sect;3.4 requires <code>/</code> on every platform for the whole of
+        <code>&lt;path&gt;</code>, so a path is built by joining the root's own text with the entry
+        names descended through, and <code>Path::display</code> is rejected by name: it renders the
+        platform's separator, which on Windows would emit <code>\</code> and make the same tree
+        produce different output on two platforms.
+      </t-b>
+      <t-b>
+        The root's own text is normalized too, since &sect;3.4's rule covers all of
+        <code>&lt;path&gt;</code>. <code>normalize</code> replaces every <code>\</code> with
+        <code>/</code> before the first entry name is appended, so <code>-P src\sub</code> on
+        Windows yields <code>src/sub/file.rs</code> and not <code>src\sub/file.rs</code>. That was a
+        gap the audit found, and the integration suite now asserts it. A root path of <code>.</code>
+        contributes no leading <code>./</code>, which <code>walk</code> arranges by taking an empty
+        prefix for that root and <code>join</code> by returning the name alone when the prefix is
+        empty.
+      </t-b>
+      <t-b>
+        One announcement carries a path that is not the path on disk. An entry name that is not
+        valid UTF-8 cannot be rendered as text, and &sect;3.4 fixes the outcome: the file is not
+        searched and draws <code>cannot open</code>, naming it with U+FFFD substituted for each unit
+        that will not render. <code>OsStr::to_string_lossy</code> does exactly that, so this library
+        needs no substitution code. Every name that survives the Section 2 gate renders without
+        substitution, so a block's path line is always the name itself.
+      </t-b>
+      <t-b>
+        That is the one place the two implementations solve the same requirement with different
+        amounts of code. <code>to_string_lossy</code> is the whole of it here;
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Dirnav.html">C++ writes a
+        <code>renderPath</code> helper</a> that walks bytes on POSIX and UTF-16 units on Windows,
+        because the two calls it would otherwise use behave differently by platform and one of them
+        throws.
+      </t-b>
+
+      <a id="summary"></a>
+      <h4>5.1 &nbsp;The Run Summary</h4>
+      <t-b>
+        Spec_TextFinder.md &sect;3.6 puts the two run counts in this library, for every
+        implementation alike, and fixes the line they produce. Two <code>usize</code> fields hold
+        them, both zero from <code>new</code>, and neither is reset by <code>search</code>, so they
+        accumulate over every root the value is given.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>Directories</strong> are counted at the head of <code>walk</code>, before
+            <code>fs::read_dir</code>, so a directory that cannot be enumerated is counted and
+            announced alike.</li>
+          <li><strong>Files</strong> are counted where the <code>/p</code> test of Section 3 admits
+            one, at both of the two places that test is applied - the root-path arm of
+            <code>search</code> and the file arm of <code>walk</code> - and ahead of the metadata
+            call in each.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Putting the file increment at the two call sites rather than inside <code>examine</code> is
+        the one place this implementation's shape forced a choice its siblings did not face.
+        <code>walk</code> announces <code>cannot open</code> and never calls <code>examine</code>
+        when <code>entry.metadata()</code> fails, and that file passed <code>/p</code>, so an
+        increment inside <code>examine</code> would miss it and this implementation would report one
+        file fewer than the others over the same tree. The specification says so in its own
+        &sect;8.1, because the next reader's instinct will be to fold the two increments into one.
+      </t-b>
+      <t-b>
+        Everything &sect;3.6 excludes is excluded by where those increments sit rather than by a
+        test of its own: an entry refused by <code>/p</code>, a symbolic link, an entry beneath a
+        pruned directory, an entry whose name is not valid UTF-8, and an entry that is neither a
+        file nor a directory all fail or bypass the <code>/p</code> test - though the last two draw
+        <code>cannot open</code> on the way past, which is why the file count can be smaller than
+        the number of announcements a run writes.
+      </t-b>
+      <t-b>
+        <code>emit_run_summary</code> composes the line with <code>format!</code> and sends it
+        through the same <code>Output</code> as every other line, in &sect;3.6's fixed form and with
+        neither noun inflected:
+      </t-b>
+<pre><code class="language-text">accessed &lt;files&gt; files, &lt;directories&gt; directories</code></pre>
+      <t-b>
+        It is not gated on <code>/h</code>, which governs file announcements alone, and it names no
+        path, so this section's rendering rules do not reach it. Eight unit tests cover it, and the
+        one worth naming asserts <code>accessed 1 files, 0 directories</code> from a root that is a
+        regular file - the uninflected singular, asserted rather than left to be noticed.
+      </t-b>
+
+      <a id="lines"></a>
+      <h3>6. &nbsp;Line Splitting Without str::lines</h3>
+      <t-b>
+        Spec_TextFinder.md &sect;3.3 makes LF, CRLF, and a bare CR each terminate a line, and treats
+        a final unterminated run as a line. <code>str::lines</code> is rejected by name because it
+        implements two of those three: it splits on LF and strips a trailing CR, and it does not
+        treat a bare CR as a terminator, so a classic Mac OS file would arrive as one line.
+      </t-b>
+      <t-b>
+        The library carries a <code>Lines</code> iterator of its own, 30 lines including the
+        <code>Iterator</code> impl. It holds <code>Option&lt;&amp;str&gt;</code> for the remainder,
+        finds the next <code>\r</code> or <code>\n</code>, consumes two bytes when the tail starts
+        with <code>\r\n</code> and one otherwise, and yields <code>None</code> when the remainder is
+        empty. Starting from <code>None</code> for empty input is what makes an empty file produce
+        no line rather than one empty line.
+      </t-b>
+      <t-b>
+        Writing it as an <code>Iterator</code> rather than as a function returning
+        <code>Vec&lt;&amp;str&gt;</code> is what lets rule 2 of Section 5 stop reading at the first
+        match: the caller's <code>for</code> loop returns and the remaining bytes are never scanned.
+        Each item borrows the buffer rather than copying it, so a 10 MB file costs one allocation
+        for its contents and nothing per line.
+      </t-b>
+      <t-b>
+        <code>enumerate</code> supplies the line number, offset by one at the point of use. Line
+        numbers count every line, matching or not, which follows from numbering the iterator rather
+        than the matches.
+      </t-b>
+
+      <a id="source"></a>
+      <h3>7. &nbsp;Source</h3>
+      <t-b>
+        <code>lib.rs</code> in full - 261 lines, the largest library source in the project. The comments cite
+        the Rust specification's sections, which cite Spec_TextFinder.md in turn.
+      </t-b>
+      <h5 class="indent">Rust_Spec_driven_Dirnav/src/lib.rs</h5>
+<pre><code class="language-rust">//! rust_textfinder_dirnav - directory navigation, matching, and block formatting.
+//! Implements Spec_Rust_TextFinder_Dirnav.md, the Rust binding of Spec_TextFinder.md sections 3.2-3.4.
+
+use regex::Regex;
+use rust_textfinder_cmdline::ProgramCommands;
+use std::fs::{self, Metadata};
+use std::path::Path;
+
+#[cfg(test)]
+mod unit_tests;
+
+pub trait Output {
+    fn output(&amp;mut self, text: &amp;str);
+}
+
+pub type SkipList = Vec&lt;String&gt;;
+
+pub struct Dirnav&lt;'a, O: Output&gt; {
+    out: &amp;'a mut O,
+    skips: &amp;'a SkipList,
+    commands: &amp;'a ProgramCommands,
+    expression: Regex,
+    path_line_only: bool,
+    files: usize,
+    directories: usize,
+}
+
+const SIZE_LIMIT: u64 = 10_485_760;
+
+impl&lt;'a, O: Output&gt; Dirnav&lt;'a, O&gt; {
+    pub fn new(
+        out: &amp;'a mut O,
+        skips: &amp;'a SkipList,
+        commands: &amp;'a ProgramCommands,
+    ) -&gt; Result&lt;Self, regex::Error&gt; {
+        let expression = Regex::new(&amp;commands.regex_text)?;
+        let path_line_only =
+            commands.regex_text == "." &amp;&amp; !commands.line_numbers &amp;&amp; !commands.matched_line;
+        Ok(Dirnav { out, skips, commands, expression, path_line_only, files: 0, directories: 0 })
+    }
+
+    /// Section 8.1: the run summary of Spec_TextFinder.md section 3.6, written once
+    /// after the last root.
+    pub fn emit_run_summary(&amp;mut self) {
+        let text = format!("accessed {} files, {} directories", self.files, self.directories);
+        self.out.output(&amp;text);
+    }
+
+    pub fn search(&amp;mut self, root: &amp;Path) {
+        let display = normalize(&amp;root.to_string_lossy());
+        let info = match fs::symlink_metadata(root) {
+            Ok(info) =&gt; info,
+            Err(_) =&gt; return self.announce("cannot open", &amp;display),
+        };
+        let kind = info.file_type();
+        if kind.is_symlink() || !(kind.is_file() || kind.is_dir()) {
+            self.announce("cannot open", &amp;display);
+        } else if kind.is_file() {
+            if self.selected(basename(&amp;display)) {
+                self.files += 1;   // section 8.1: after the /p test, ahead of every later outcome
+                self.examine(root, &amp;display, &amp;info);
+            }
+        } else {
+            self.walk(root, &amp;display);
+        }
+    }
+
+    fn walk(&amp;mut self, dir: &amp;Path, display: &amp;str) {
+        self.directories += 1;   // section 8.1: counted before read_dir, so one that fails counts too
+        let prefix = if display == "." { "" } else { display };
+        let entries = match fs::read_dir(dir) {
+            Ok(entries) =&gt; entries,
+            Err(_) =&gt; return self.announce("cannot open", display),
+        };
+        for entry in entries {
+            let entry = match entry {
+                Ok(entry) =&gt; entry,
+                Err(_) =&gt; return self.announce("cannot open", display),
+            };
+            let raw = entry.file_name();
+            let kind = match entry.file_type() {
+                Ok(kind) =&gt; kind,
+                Err(_) =&gt; {
+                    let child = join(prefix, &amp;raw.to_string_lossy());
+                    self.announce("cannot open", &amp;child);
+                    continue;
+                }
+            };
+            if kind.is_symlink() {
+                continue;
+            }
+            let name = match raw.to_str() {
+                Some(name) =&gt; name,
+                None =&gt; {
+                    let child = join(prefix, &amp;raw.to_string_lossy());
+                    self.announce("cannot open", &amp;child);
+                    continue;
+                }
+            };
+            let child = join(prefix, name);
+            if kind.is_dir() {
+                if self.commands.recurse &amp;&amp; !self.skips.iter().any(|skip| same_name(skip, name)) {
+                    self.walk(&amp;entry.path(), &amp;child);
+                }
+            } else if kind.is_file() {
+                if self.selected(name) {
+                    self.files += 1;   // section 8.1
+                    match entry.metadata() {
+                        Ok(info) =&gt; self.examine(&amp;entry.path(), &amp;child, &amp;info),
+                        Err(_) =&gt; self.announce("cannot open", &amp;child),
+                    }
+                }
+            } else {
+                self.announce("cannot open", &amp;child);
+            }
+        }
+    }
+
+    fn examine(&amp;mut self, path: &amp;Path, display: &amp;str, info: &amp;Metadata) {
+        if info.len() &gt; SIZE_LIMIT {
+            return self.announce("too large", display);
+        }
+        if self.path_line_only {
+            if info.len() &gt; 0 {
+                self.out.output(display);
+            }
+            return;
+        }
+        let bytes = match fs::read(path) {
+            Ok(bytes) =&gt; bytes,
+            Err(_) =&gt; return self.announce("cannot open", display),
+        };
+        if bytes.contains(&amp;0) {
+            return self.file_announcement("skipped", display);
+        }
+        let text = match std::str::from_utf8(&amp;bytes) {
+            Ok(text) =&gt; text,
+            Err(_) =&gt; return self.file_announcement("skipped", display),
+        };
+        let text = text.strip_prefix('\u{FEFF}').unwrap_or(text);
+
+        let details = self.commands.line_numbers || self.commands.matched_line;
+        let mut path_written = false;
+        for (number, line) in Lines::over(text).enumerate() {
+            if !self.expression.is_match(line) {
+                continue;
+            }
+            if !path_written {
+                self.out.output(display);
+                path_written = true;
+            }
+            if !details {
+                return;
+            }
+            let detail = self.detail(number + 1, line);
+            self.out.output(&amp;detail);
+        }
+        if !path_written {
+            self.file_announcement("searched", display);
+        }
+    }
+
+    fn detail(&amp;self, number: usize, line: &amp;str) -&gt; String {
+        let mut text = String::from("  ");
+        if self.commands.line_numbers {
+            text.push_str(&amp;number.to_string());
+            if self.commands.matched_line {
+                text.push_str(" - ");
+            }
+        }
+        if self.commands.matched_line {
+            text.push_str(line);
+        }
+        text
+    }
+
+    fn selected(&amp;self, name: &amp;str) -&gt; bool {
+        if self.commands.extensions.is_empty() {
+            return true;
+        }
+        match name.rfind('.') {
+            None =&gt; false,
+            Some(dot) =&gt; {
+                let extension = &amp;name[dot + 1..];
+                self.commands.extensions.iter().any(|candidate| same_name(candidate, extension))
+            }
+        }
+    }
+
+    fn announce(&amp;mut self, kind: &amp;str, path: &amp;str) {
+        self.out.output(&amp;format!("{kind} {path}"));
+    }
+
+    fn file_announcement(&amp;mut self, kind: &amp;str, path: &amp;str) {
+        if !self.commands.suppress_on_no_match {
+            self.announce(kind, path);
+        }
+    }
+}
+
+/// Spec_TextFinder.md section 3.4: every path is rendered with `/` on every platform.
+fn normalize(text: &amp;str) -&gt; String {
+    text.replace('\\', "/")
+}
+
+fn join(prefix: &amp;str, name: &amp;str) -&gt; String {
+    if prefix.is_empty() {
+        String::from(name)
+    } else if prefix.ends_with('/') {
+        format!("{prefix}{name}")
+    } else {
+        format!("{prefix}/{name}")
+    }
+}
+
+fn basename(display: &amp;str) -&gt; &amp;str {
+    display.rsplit('/').next().unwrap_or(display)
+}
+
+#[cfg(windows)]
+fn same_name(left: &amp;str, right: &amp;str) -&gt; bool {
+    left.eq_ignore_ascii_case(right)
+}
+
+#[cfg(not(windows))]
+fn same_name(left: &amp;str, right: &amp;str) -&gt; bool {
+    left == right
+}
+
+/// Line splitting per Spec_TextFinder.md section 3.3: LF, CRLF, and bare CR terminate
+/// a line, and a final unterminated run is a line. `str::lines` does neither.
+struct Lines&lt;'t&gt; {
+    rest: Option&lt;&amp;'t str&gt;,
+}
+
+impl&lt;'t&gt; Lines&lt;'t&gt; {
+    fn over(text: &amp;'t str) -&gt; Self {
+        Lines { rest: if text.is_empty() { None } else { Some(text) } }
+    }
+}
+
+impl&lt;'t&gt; Iterator for Lines&lt;'t&gt; {
+    type Item = &amp;'t str;
+
+    fn next(&amp;mut self) -&gt; Option&lt;&amp;'t str&gt; {
+        let rest = self.rest?;
+        match rest.find(|c| c == '\r' || c == '\n') {
+            None =&gt; {
+                self.rest = None;
+                Some(rest)
+            }
+            Some(at) =&gt; {
+                let (line, tail) = rest.split_at(at);
+                let consumed = if tail.starts_with("\r\n") { 2 } else { 1 };
+                let remainder = &amp;tail[consumed..];
+                self.rest = if remainder.is_empty() { None } else { Some(remainder) };
+                Some(line)
+            }
+        }
+    }
+}</code></pre>
+      <h5 class="indent">Rust_Spec_driven_Dirnav/Cargo.toml</h5>
+<pre><code class="language-toml">[package]
+name = "rust_textfinder_dirnav"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+regex = "1"
+rust_textfinder_cmdline = { path = "../Rust_Spec_driven_Cmdline" }</code></pre>
+      <t-b>
+        This manifest is the only one in the project that names a third-party crate. It does not
+        name <code>rust_textfinder_output</code>, which supplies the generic argument at the point
+        of use rather than at the point of definition, and that absence is the dependency direction
+        of Section 2 of the
+        <a target="_blank" href="Spec_Driven_Design_Rust_Structure.html">Structure page</a> stated
+        in a build file.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>8. &nbsp;Prompt Records</h3>
+      <t-b>
+        This page carries none. Page_Structure.md &sect;8 assigns it
+        <code>Prompts_Spec_Rust_TextFinder_Dirnav.md</code> and its <code>Fix</code> companion, and
+        neither was written: the Dirnav specification was produced in the same turn as the other
+        four documents, recorded at the project level. Three audit items reach this component - the
+        unnormalized root separators, the unnamed skip-list folding rule, and the gate's position -
+        and all three sit on the
+        <a target="_blank" href="Spec_Driven_Design_Rust_Process.html">Process page</a>.
+      </t-b>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#interface">interface</a></menu-elem>
+        <menu-elem class="secElem"><a href="#traversal">traversal</a></menu-elem>
+        <menu-elem class="secElem"><a href="#selection">selection</a></menu-elem>
+        <menu-elem class="secElem"><a href="#admission">admission</a></menu-elem>
+        <menu-elem class="secElem"><a href="#matching">matching</a></menu-elem>
+        <menu-elem class="secElem"><a href="#summary">run summary</a></menu-elem>
+        <menu-elem class="secElem"><a href="#lines">line splitting</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenRustPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 4, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

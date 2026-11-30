@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Behavior_Overview.html - Behavior thread, page 0
+-->
+<head>
+  <title>Spec-Driven Behavior: What TextFinder Does</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    /* negative left margin cancels this rule's own border and padding, so the dark panel
+       inside lines up with the surrounding text rather than the details box doing so */
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem;
+      margin: 0.5rem 0 0.5rem calc(-0.75rem - 1px); }
+    /* summary reads as the code panel's own header: prism-tomorrow sets these literally
+       in prism.css, so there is no theme variable to borrow them from */
+    #github details > summary.labelStyle { background-color: #2d2d2d; color: #ccc;
+      border: 1px solid #2d2d2d; padding: 0.5rem 1rem; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Behavior_Overview.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../README.md">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Behavior: What TextFinder Does</h2>
+        <h4 class="indent" id="subtitle">a root path, an expression, a walk, and blocks on stdout</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This thread covers what TextFinder does, in no particular language. This page is the
+          whole utility at a glance.
+          <ul>
+            <li>
+              Take a root path and a regular expression, walk the tree below the root, evaluate
+              the expression against each line of each selected file, write every matching file
+              to stdout.
+            </li>
+            <li>
+              Nine switches control the search and every one has a default, so any partial
+              command line resolves to a full option set.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The project specification fixes this behavior for every language, and the C++, Rust, C#,
+            and Python implementations each refine it without redefining it. A search writes its
+            results to stdout in three forms: blocks, announcements, and one closing run summary. A
+            command line with no switches at all names no work, so TextFinder writes the resolved
+            option listing, exits 0, and searches nothing.
+          </t-b>
+          <t-b>
+            A block reports one matching file: a path line, then a detail line for each matching line
+            when <code>/n</code> or <code>/L</code> asks for one. Within a single root, TextFinder
+            writes no path twice. It writes each line the moment it finds it, so blocks follow
+            depth-first traversal order and a long search starts producing output at once.
+          </t-b>
+          <t-b>
+            Four announcements cover the files and directories that produced no block, and they
+            come in two kinds. File announcements, <code>searched</code> and <code>skipped</code>,
+            report a file TextFinder examined that yielded no match; <code>/h</code> hides them, and
+            does so by default. Error announcements, <code>too large</code> and
+            <code>cannot open</code>, report work TextFinder could not do and always appear. A file
+            name TextFinder cannot render as text costs that one file, never the rest of the search.
+          </t-b>
+          <t-b>
+            Every run that traverses ends with one fixed line counting the files and directories it
+            reached, and no switch suppresses it. TextFinder returns one of three fixed exit codes: 0
+            for success, 1 for an invalid command line, and 2 for a program that could not start.
+            Neither an error announcement nor an empty result changes the code - finding nothing is a
+            successful search. Fixing these forms lets a tester compare two implementations line for
+            line and by exit code, and a captured C++ demonstration run shows each form against the
+            project's own tree.
+          </t-b>
+          <t-b>
+            The page closes with the four-component pipeline every implementation so far uses, which
+            also organizes the remaining Behavior pages:
+            <ul class="tight">
+              <li><code>Cmdline</code> turns the arguments into a complete option set.</li>
+              <li><code>Dirnav</code> walks the tree, reads and matches files, and formats the results.</li>
+              <li><code>Output</code> writes each finished line to stdout.</li>
+              <li><code>Entry</code>, the program itself, connects the three and owns the exit code.</li>
+            </ul>
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Behavior_Overview.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Behavior: What TextFinder Does</h2>
+<p><code>Spec_Driven_Design_Behavior_Overview.html</code> cites 33 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Important_Notes.md
+├── Page_Structure.md
+├── Project_Tree.md
+├── Prompts_Fix_Constitution.md
+├── Prompts_Fix_Spec_TextFinder.md
+├── Prompts_Fix_Specifications_2.md
+├── Prompts_Page_Structure.md
+├── Prompts_Spec_TextFinder.md
+├── README.md
+├── render_markdown_skill.md
+├── Spec_TextFinder.md
+├── Text_Tone.md
+└── Cpp_Spec_driven_TextFinder/
+    ├── Cpp_TextFinder_Demonstration.md
+    ├── Cpp_TextFinder_Structure.md
+    ├── Demo_9-24-2026.md
+    ├── Cpp_Spec_driven_Cmdline/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Cmdline.md
+    │   ├── Spec_Cpp_TextFinder_Cmdline.md
+    │   └── src/
+    │       ├── Cpp_TextFinder_Cmdline_TestDriver.cpp
+    │       ├── Cpp_TextFinder_Cmdline_UnitTest.ixx
+    │       └── Cpp_TextFinder_Cmdline.ixx
+    ├── Cpp_Spec_driven_Dirnav/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Dirnav.md
+    │   ├── Spec_Cpp_TextFinder_Dirnav.md
+    │   └── src/
+    │       ├── Cpp_TextFinder_Dirnav_TestDriver.cpp
+    │       ├── Cpp_TextFinder_Dirnav_UnitTest.ixx
+    │       └── Cpp_TextFinder_Dirnav.ixx
+    └── Cpp_Spec_driven_Output/
+        ├── Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+        ├── Prompts_Spec_Cpp_TextFinder_Output.md
+        ├── Spec_Cpp_TextFinder_Output.md
+        └── src/
+            ├── Cpp_TextFinder_Output_UnitTest.ixx
+            └── Cpp_TextFinder_Output.ixx
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="whole"></a>
+      <h3>1. &nbsp;The Utility in One Page</h3>
+      <t-b>
+        TextFinder takes a root path and a regular expression, walks the tree below the root,
+        evaluates the expression against each line of each file it selects, and writes every
+        matching file to stdout. That is the whole of it, per Spec_TextFinder.md &sect;1.
+      </t-b>
+      <t-b>
+        Nine switches control the search, every one of them with a default, so any partial command
+        line resolves to a full option set (&sect;3.1). The
+        <a target="_blank" href="Spec_Driven_Design_Behavior_CommandLine.html">Command Line page</a>
+        covers them.
+      </t-b>
+      <t-b>
+        One command line names no work at all. Given the bare executable name, TextFinder writes
+        the resolved option listing, exits 0, and traverses nothing, so a user who types the
+        program's name learns the settings a real invocation would start from instead of waiting
+        on a search of the current tree (&sect;3.1).
+      </t-b>
+      <t-b>
+        <code>Spec_TextFinder.md</code> &sect;2 scopes all of this: the document specifies behavior
+        common to every implementation, in no particular language, and each language's own
+        documents refine it without redefining it. Four implementations are planned - C++, Rust,
+        C#, and Python - and all four are complete.
+      </t-b>
+
+      <a id="block"></a>
+      <h3>2. &nbsp;The Shape of a Block</h3>
+      <t-b>
+        Matches reach stdout as blocks, one block per matching file. A block opens with a line
+        naming the file and continues with a detail line for each matching line, when
+        <code>/n</code> or <code>/L</code> asks for one (&sect;3.4).
+      </t-b>
+<pre><code class="language-text">&lt;path&gt;
+  &lt;lineNumber&gt; - &lt;matchedLine&gt;
+  &lt;lineNumber&gt; - &lt;matchedLine&gt;</code></pre>
+      <t-b>
+        The first line is <code>&lt;path&gt;</code> alone, with nothing before or after it. Each
+        detail line is indented exactly two spaces and carries the fields <code>/n</code> and
+        <code>/L</code> select, joined by the three-character separator <code>&nbsp;-&nbsp;</code>
+        when both are present.
+      </t-b>
+      <t-b>
+        The two-level form exists to write a path once and once only. A file's path appears on its
+        block's first line whatever the number of its matches, and nothing below repeats it. No
+        announcement names a file that produced a block, so within a single root no path is ever
+        written twice.
+      </t-b>
+      <t-b>
+        With <code>/n</code> and <code>/L</code> both at their defaults a block has no detail
+        lines. Its path line then says everything the block can say, so one block is emitted per
+        matching file and evaluation of that file stops at its first match. The
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Matching.html">Matching page</a>
+        covers the four field combinations and the case that needs no file content at all.
+      </t-b>
+      <t-b>
+        Blocks are emitted as they occur. A block's path line is written the moment that file's
+        first match is found, and each detail line as its own line is evaluated. Nothing is
+        buffered to the end of a file, a directory, or the run, so blocks appear in the
+        depth-first traversal order of &sect;3.2.
+      </t-b>
+
+      <a id="announce"></a>
+      <h3>3. &nbsp;The Four Announcements</h3>
+      <t-b>
+        Besides blocks, TextFinder announces the files and directories that produced no block,
+        through the same destination. An announcement is a fixed form followed by a path, emitted
+        as TextFinder deals with the entry it names. There are four, in two kinds, and the kind
+        decides whether <code>/h</code> can hide it.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:15rem;" />
+          <col style="width:8rem;" />
+          <col style="width:35rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Announcement</th>
+          <th class="darkItem">Kind</th>
+          <th class="darkItem">Emitted when</th>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>searched &lt;path&gt;</code></td>
+          <td class="lightItem">file</td>
+          <td class="lightItem">a file was admitted, read, searched, and matched nothing</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>skipped &lt;path&gt;</code></td>
+          <td class="lightItem">file</td>
+          <td class="lightItem">a file was rejected by the NUL or UTF-8 test of &sect;3.3</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>too large &lt;path&gt;</code></td>
+          <td class="lightItem">error</td>
+          <td class="lightItem">a file exceeded the size limit of &sect;3.3</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>cannot open &lt;path&gt;</code></td>
+          <td class="lightItem">error</td>
+          <td class="lightItem">a file, directory, or root path could not be opened, is a symbolic link named as a root, is neither a regular file nor a directory, or carries a name the implementation cannot render as text</td>
+        </tr>
+      </table>
+      <t-b>
+        File announcements report a file that was examined and yielded no match. They appear only
+        when <code>/h</code> is <code>false</code>; under the default <code>true</code> such a file
+        contributes nothing. Error announcements report work TextFinder was asked to do and could
+        not, and appear whatever <code>/h</code> says.
+      </t-b>
+      <t-b>
+        The division was not there at first. An earlier &sect;3.4 contradicted itself in
+        consecutive sentences, saying that under the default no file announcement appears and then
+        that <code>too large</code> and <code>cannot open</code> are emitted whatever
+        <code>/h</code> says - and both are file announcements under the old naming. Splitting the
+        two kinds into separate tables retired the contradiction, and the reason the split falls
+        where it does is that silencing a 10 MB skip under the default would hide requested work
+        that did not happen.
+      </t-b>
+      <t-b>
+        Every file TextFinder examines therefore contributes at most one of two things, never both:
+        a block if it matched, a file announcement if it did not. Under <code>/h false</code> every
+        examined file appears exactly once.
+      </t-b>
+      <t-b>
+        The last clause of the <code>cannot open</code> row covers a case only a filesystem
+        produces: a name the implementation's string type cannot carry, which means bytes that are
+        not valid UTF-8 on POSIX and unpaired surrogate code units on Windows. Such a file is not
+        searched, and its announcement names it with U+FFFD REPLACEMENT CHARACTER substituted for
+        each unit that will not render, since an announcement naming nothing would leave the reader
+        no way to find the file. &sect;3.4 states the two costs it accepts for that: the path
+        reported is not the path on disk, and which names reach the case depends on the
+        implementation's string type, so &sect;6's match set agrees only over trees whose names
+        every implementation can carry.
+      </t-b>
+      <t-b>
+        Rendering a name may not end the run. Where an implementation's conversion reports failure
+        by throwing, or by anything else that would propagate out of the walk, it is contained
+        where it arises: the entry draws its announcement and traversal continues with the next one.
+        One unrenderable name costs one file, never the remainder of the search, and the run still
+        exits 0.
+      </t-b>
+      <t-b>
+        Announcements route through the implementation's output component, not to stderr, and
+        nothing announced affects the exit code. Usage diagnostics are the only text that goes to
+        stderr, and &sect;5.2 binds their shape while leaving their wording to each implementation.
+      </t-b>
+
+      <a id="summary"></a>
+      <h3>4. &nbsp;The Run Summary</h3>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Cpp_TextFinder_Demonstration.md &mdash; captured 2026-10-09</summary>
+<pre><code class="language-markdown"># Cpp_TextFinder — Demonstration Output, 2026-10-09
+
+```
+
+Cpp_TextFinder demonstration
+  date:       2026-10-09
+  executable: C:/github/JimFawcett/NewSite/Code/Projects/Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder/build/Cpp_Spec_driven_TextFinder_Entry/Cpp_TextFinder.exe
+  root:       C:/github/JimFawcett/NewSite/Code/Projects/Spec_driven_TextFinder
+  extensions: "md, ixx, cpp"
+
+1. No switch at all. The command line names no work, so Cpp_TextFinder lists the
+   options a real invocation would start from and exits 0 (Spec_TextFinder.md §3.1).
+  $ Cpp_TextFinder
+
+      /P .
+      /p
+      /r .
+      /s true
+      /h true
+      /v false
+      /H false
+      /n false
+      /L false
+
+  9 line(s), exit 0
+
+2. Default expression. The default /r of . with no /n or /L needs no file content,
+   so each selected file is reported by its path line alone (Spec_TextFinder.md §3.3).
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp"
+
+      Constitution.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_TestDriver.cpp
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_TestDriver.cpp
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+      ... 62 more
+      accessed 75 files, 58 directories
+
+  76 line(s), exit 0
+
+3. The two-level block of §3.4: a path written once, then an indented detail line
+   per match carrying the line number and the line's text.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "too large" -n true -L true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+        73 - [Spec_TextFinder.md](../../Spec_TextFinder.md) gained: symlink and non-file/non-directory root handling in §3.2; the three admission tests in §3.3 — 10 MB, no NUL byte, valid UTF-8 — with whole-file reading justified by "skipped entirely rather than searched in part"; path rendering and a four-row announcement table in §3.4 (`searched`, `skipped`, `too large`, `cannot open`) with the `/h` gating; the dotfile rule, extension case-sensitivity, the non-empty-regex requirement, and the new `/h` meaning across the `/p`, `/r`, and `/h` rows of §5; an empty-`/r` row in §5.2; and the NUL test named in §7.
+        80 - - **`too large` and `cannot open` ignore `/h`; `searched` and `skipped` obey it.** Item 6 suppressed announcements but item 3 wanted failures visible; silencing a 10 MB skip under the default would hide requested work that did not happen.
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+        108 - The file count is incremented in the one place a file is examined: immediately after the `/p` test of §6 admits it and before its size is taken. Everything §3.6 excludes is therefore excluded by construction rather than by a second test — an entry refused by `/p`, a symbolic link, an entry beneath a pruned directory, an entry whose name will not render, and an entry that is neither a regular file nor a directory all fail or bypass that test and never reach the increment, though the last two draw `cannot open` on the way past. A file admitted and then announced `too large` or `cannot open` is counted, the increment standing ahead of both.
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+        264 -         if (size &gt; sizeLimit) { emit("too large " + displayPath(file)); return; }
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+        315 -     check.equal(relative(search(root / "big.txt", commands), root), "too large big.txt",
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+        33 - 1. Parent §3.4 contradicted itself in consecutive sentences — "under the default /h `true` no file announcement appears and the output holds match records alone," then "`too large` and `cannot open` are emitted whatever /h says." Both are file announcements.
+        58 - &gt; 1. treat "too large" and "cannot open" as error announcements not file announcements.  Make any name changes appropriate to this new definition
+        78 - Parent §3.4 now distinguishes **file announcements** — `searched` and `skipped`, gated on `/h` — from **error announcements** — `too large` and `cannot open`, emitted whatever `/h` says — in separate tables, which retires the self-contradiction: under the default the output holds match records and error announcements. The new names propagated to the `/h` row, the §5.1 help text, Dirnav §5 rule 6 and §8, and Entry's diagnostics section. Parent §3.4 also gained the terminator rule moved out of the Output spec: a single LF for every record and announcement on every platform, with implementations obliged to stop their runtime translating it.
+      Cpp_Spec_driven_TextFinder/Demo_9-24-2026.md
+      ... 73 more
+      accessed 75 files, 58 directories
+
+  87 line(s), exit 0
+
+4. The same search with /L false, leaving the line number alone on each detail line.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "too large" -n true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+        73
+        80
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+        108
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+        264
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+        315
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+        33
+        58
+        78
+      Cpp_Spec_driven_TextFinder/Demo_9-24-2026.md
+      ... 73 more
+      accessed 75 files, 58 directories
+
+  87 line(s), exit 0
+
+5. Which documents cite the parent specification. Neither /n nor /L, so every block
+   is its path line and no path is written twice.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "Spec_TextFinder\.md"
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Fix_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Prompts_Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/src/Cpp_TextFinder_Dirnav_UnitTest.ixx
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Fix_Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Prompts_Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Spec_Cpp_TextFinder_Output.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output.ixx
+      ... 46 more
+      accessed 75 files, 58 directories
+
+  60 line(s), exit 0
+
+6. The same search one level deep, /s false entering no subdirectory.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "Spec_TextFinder\.md" -s false
+
+      Important_Notes.md
+      Page_Structure.md
+      Project_Tree.md
+      Prompts_Fix_Constitution.md
+      Prompts_Fix_Specifications_2.md
+      Prompts_Fix_Spec_TextFinder.md
+      Prompts_Page_Structure.md
+      Prompts_Spec_TextFinder.md
+      README.md
+      render_markdown_skill.md
+      Text_Tone.md
+      accessed 17 files, 1 directories
+
+  12 line(s), exit 0
+
+7. /h false adds a line for each file that matched nothing - the files case 5 left
+   silent - alongside the resolved option set from /v true.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "Spec_TextFinder\.md" -h false -v true
+
+      /P .
+      /p md, ixx, cpp
+      /r Spec_TextFinder\.md
+      /s true
+      /h false
+      /v true
+      /H false
+      /n false
+      /L false
+      searched Constitution.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+      ... 71 more
+      accessed 75 files, 58 directories
+
+  85 line(s), exit 0
+
+8. Two roots, traversed in the order /P gave them. Each path begins with the root
+   whose subtree holds it, and the skip list prunes build/ beneath both.
+  $ Cpp_TextFinder -P Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline -P Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output -p "ixx, cpp" -r "^export " -n true -L true
+
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline.ixx
+        3 - export module Cpp_TextFinder_Cmdline;
+        9 - export struct ProgramCommands {
+        21 - export std::expected&lt;ProgramCommands, std::string&gt; parse(int argc, char* argv[]);
+        22 - export std::string usageLine();
+        23 - export std::string helpText();
+        24 - export std::string optionsText(const ProgramCommands&amp; commands);
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+        3 - export module Cpp_TextFinder_Cmdline_UnitTest;
+        8 - export int runCmdlineUnitTests(std::ostream&amp; log);
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output.ixx
+        10 - export module Cpp_TextFinder_Output;
+        15 - export class Cpp_TextFinder_Output : public Output {
+      Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/src/Cpp_TextFinder_Output_UnitTest.ixx
+      ... 3 more
+      accessed 6 files, 4 directories
+
+  17 line(s), exit 0
+
+9. A root path that cannot be opened is announced and the run still exits 0, while
+   an error announcement ignores /h true.
+  $ Cpp_TextFinder -P no_such_directory -P Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md -r import
+
+      cannot open no_such_directory
+      Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md
+      accessed 1 files, 0 directories
+
+  3 line(s), exit 0
+
+10. A malformed expression. §5.2 puts the option listing on stdout first, so the /r
+    line shows what failed, then the diagnostic on stderr, and the exit code is 1.
+  $ Cpp_TextFinder -P . -p "md, ixx, cpp" -r "export("
+
+      /P .
+      /p md, ixx, cpp
+      /r export(
+      /s true
+      /h true
+      /v false
+      /H false
+      /n false
+      /L false
+      [stderr] invalid regex for switch: /r
+      [stderr] usage: Cpp_TextFinder [/P path] [/p "ext, ext"] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool]
+
+  9 line(s), exit 1
+
+11. The help text of §5.1, written to stdout under /H, traversing nothing.
+  $ Cpp_TextFinder /H true
+
+      usage: Cpp_TextFinder [/P path] [/p "ext, ext"] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool]
+      
+        /P  path (.)             root path for traversal; repeat to add more root paths
+        /p  "ext, ext" ()        comma-separated bare extensions to search; empty searches every file
+        /r  regex (.)            regular expression evaluated against each line
+        /s  true|false (true)    recurse into subdirectories
+        /h  true|false (true)    hide files that matched nothing; errors always appear
+        /v  true|false (false)   list the resolved option set before traversal
+        /H  true|false (false)   print this help and exit
+        /n  true|false (false)   add a detail line per match, carrying the line number
+        /L  true|false (false)   add a detail line per match, carrying the line text
+      
+      A matching file prints its path on one line; /n and /L add indented detail
+      lines beneath it. A path is never printed twice. A search ends with a line
+      ... 8 more
+
+  22 line(s), exit 0
+
+demonstration complete
+```</code></pre>
+        </details>
+      </indent-blocks>
+      <t-b>
+        Blocks and announcements are not the whole of what a traversing run writes. After the last
+        root path is finished, TextFinder closes its output with one line counting what the run
+        reached (&sect;3.6):
+      </t-b>
+<pre><code class="language-text">accessed &lt;fileCount&gt; files, &lt;dirCount&gt; directories</code></pre>
+      <t-b>
+        That line is the last thing stdout carries. Its form is fixed here rather than left to the
+        implementation, for the reason the block form and the exit codes are: two implementations
+        free to word it differently could not be compared line-for-line. Both numbers are written in
+        decimal with no grouping separator, and neither noun is inflected - a run that reached one
+        file writes <code>1 files</code>. Inflecting would put a plural rule in four implementations
+        to disagree over, and &sect;3.6 accepts the cost of not inflecting instead: one line that
+        reads badly in a case a real search rarely reaches.
+      </t-b>
+      <t-b>
+        A file counts when TextFinder examines it - when it passed the <code>/p</code> filter and
+        TextFinder went on to take its size from the filesystem. A directory counts when TextFinder
+        reads its entries or tries to. The counts are therefore of work attempted rather than of
+        announcements written: a file admitted and then reported <code>too large</code> is counted,
+        while an entry refused before selection is not - one the <code>/p</code> list excluded, a
+        symbolic link, anything beneath a pruned directory, a name that will not render, and an
+        entry that is neither a regular file nor a directory. The
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Traversal.html">Traversal page</a>
+        covers those gates; each of them sits ahead of the count.
+      </t-b>
+      <t-b>
+        <code>/h</code> does not suppress the line, and no switch does. It is neither a block nor an
+        announcement - it names no path and reports no entry - so nothing in &sect;3.4 governs it,
+        and <code>/h</code>, which hides only files that matched nothing, leaves it in place.
+      </t-b>
+      <t-b>
+        Only a run that begins traversal writes it. The bare command line of &sect;3.1 traverses
+        nothing and writes the option listing alone, <code>/H</code> prints help and traverses
+        nothing, and a usage diagnostic and a startup failure both precede traversal. A run that
+        does traverse writes the summary whatever it found, so a search that matched nothing still
+        reports what it reached, and a run whose one root is a symbolic link writes
+        <code>accessed 0 files, 0 directories</code> beneath that root's <code>cannot open</code>.
+      </t-b>
+      <t-b>
+        &sect;3.6 also fixes one thing the rest of the document leaves to each language: which
+        component holds the two counts. It is the traversal component in every implementation, and
+        the entry binary asks it for the line once the last root is finished, since only the entry
+        binary knows which root was the last. The
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Contracts.html">Contracts page</a>
+        covers why that one division is fixed where the others are not.
+      </t-b>
+
+      <a id="exit"></a>
+      <h3>5. &nbsp;The Three Exit Codes</h3>
+      <t-b>
+        &sect;3.4 fixes the three values rather than leaving them to the implementation, so that
+        two implementations can be compared by exit code as well as by output. No other value is
+        returned.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:6rem;" />
+          <col style="width:52rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Code</th>
+          <th class="darkItem">Returned when</th>
+        </tr>
+        <tr>
+          <td class="lightItem">0</td>
+          <td class="lightItem">The invocation succeeded. Whether matches were found, and whether any file or root path drew an error announcement, does not change this. <code>/H</code> returns 0, as does the bare command line of &sect;3.1</td>
+        </tr>
+        <tr>
+          <td class="lightItem">1</td>
+          <td class="lightItem">The command line was invalid. TextFinder wrote the usage diagnostic &sect;5.2 calls for, to stderr, and traversed nothing. An invalid <code>/r</code> writes the &sect;5.3 listing to stdout ahead of that diagnostic; every other violation leaves stdout empty</td>
+        </tr>
+        <tr>
+          <td class="lightItem">2</td>
+          <td class="lightItem">TextFinder could not start, for a reason that is not about what the user typed - a failure to initialize its output component, for instance. No usage diagnostic is written, and traversal does not begin</td>
+        </tr>
+      </table>
+      <t-b>
+        Code 2 separates a failure of the program from a failure of the command line, so a test can
+        tell the two apart. &sect;5.2 binds the shape of a code-1 failure and requires it carry a
+        usage line, where a code-2 failure carries none. The wording of both belongs to the
+        implementation, which is why <code>cannot initialize output</code>
+        appears in the C++ Entry specification rather than in the project specification.
+      </t-b>
+      <t-b>
+        Two things deliberately do not reach the exit code. An error announcement does not: a root
+        path that cannot be opened is reported and the run still exits 0. Neither does an empty
+        result: finding nothing is a successful search.
+      </t-b>
+
+      <a id="pipeline"></a>
+      <h3>6. &nbsp;The Pipeline the Components Form</h3>
+      <t-b>
+        The project specification names no components; that is each language's own structure
+        document. Every implementation so far divides the work the same way, and the division is
+        worth stating here because the remaining Behavior pages are organized by it.
+      </t-b>
+<pre><code class="language-text">Cmdline ---> Dirnav ---> Output
+   ^           ^            ^
+   |           |            |
+   +----- Entry (binary) ---+</code></pre>
+      <t-b>
+        <ul class="tight">
+          <li><strong>Cmdline</strong> - converts the argument vector into a resolved option set,
+            every switch carrying its supplied value or its default. Opens no stream and touches no
+            filesystem.</li>
+          <li><strong>Dirnav</strong> - walks, selects, reads, matches, and formats. The only
+            component that touches file contents, and it writes to no stream. It also holds the two
+            run counts of &sect;3.6, being the only component that sees the entries.</li>
+          <li><strong>Output</strong> - the sink. Receives fully formed strings and writes each as
+            one line to stdout, absorbing any write failure.</li>
+          <li><strong>Entry</strong> - the binary. Owns the skip list, wires the three together,
+            drives traversal across the root paths, asks Dirnav for the run summary once the last
+            one is finished, and owns the exit code.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Emission is a pipeline rather than a report: a line leaves Dirnav for Output the moment it
+        is produced, which is what &sect;3.4's "as they occur" requires and what makes the output
+        of a long search start immediately.
+      </t-b>
+      <t-b>
+        The remaining four pages of this thread follow the boundaries above. The
+        <a target="_blank" href="Spec_Driven_Design_Behavior_CommandLine.html">Command Line page</a>
+        covers &sect;4 and &sect;5; the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Traversal.html">Traversal page</a>
+        covers &sect;3.2 and &sect;3.3; the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Matching.html">Matching page</a>
+        covers &sect;3.3, &sect;3.4, and &sect;3.6; and the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Contracts.html">Contracts page</a>
+        covers &sect;3.5, &sect;3.6, &sect;6, &sect;6.1, and &sect;7. For one language's realization of the
+        same boundaries, cross with the header row above.
+      </t-b>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#whole">the whole</a></menu-elem>
+        <menu-elem class="secElem"><a href="#block">block form</a></menu-elem>
+        <menu-elem class="secElem"><a href="#announce">announcements</a></menu-elem>
+        <menu-elem class="secElem"><a href="#summary">run summary</a></menu-elem>
+        <menu-elem class="secElem"><a href="#exit">exit codes</a></menu-elem>
+        <menu-elem class="secElem"><a href="#pipeline">pipeline</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenBehaviorPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 0, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

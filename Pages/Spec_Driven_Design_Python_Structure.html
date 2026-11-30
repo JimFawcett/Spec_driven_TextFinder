@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Python_Structure.html - Python thread, page 1
+-->
+<head>
+  <title>Spec-Driven Python: Structure</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Python_Structure.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/24/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Python_Spec_driven_TextFinder">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Python: Structure</h2>
+        <h4 class="indent" id="subtitle">four packages, one dependency chain, and no build step</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>Python_TextFinder_Structure.md</code>: four importable packages
+          under one folder, three libraries and one binary, with the same dependency chain the three
+          siblings have.
+          <ul>
+            <li>
+              Each library is a separate package rather than a module of one package, so the
+              dependency chain is visible as an import graph.
+            </li>
+            <li>
+              Imports resolve through <code>PYTHONPATH</code>, which carries the four
+              <code>src/</code> folders. An editable <code>pip</code> install is the alternative and
+              is rejected.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The three libraries handle command-line parsing, directory navigation, and output, and the
+            binary wires them together. The shape matches the other three implementations, and
+            <code>Python_TextFinder_Structure.md</code> takes it from the project specification rather
+            than from a sibling.
+          </t-b>
+          <t-b>
+            Python enforces no dependency chain, and the structure document says so rather than
+            claiming a guarantee. Any package on <code>sys.path</code> may import any other, so the
+            chain is a rule the specifications state and nothing holds. The C++, Rust, and C# builds
+            refuse a dependency the structure does not declare, a structural claim those siblings can
+            make and this implementation cannot.
+          </t-b>
+          <t-b>
+            There is no build step. Python compiles on import, and the program needs nothing beyond
+            the standard library. Where the project specification asks a test runner to build what it
+            is about to run, each runner sets the path and runs <code>python -m compileall</code> over
+            the sources, so a syntax error surfaces before any suite starts.
+          </t-b>
+          <t-b>
+            Identifiers follow Python's snake_case convention, so one name takes three spellings
+            across the four implementations: <code>usage_line</code> here, <code>usageLine</code> in
+            C++, <code>UsageLine</code> in C#. Naming changes nothing a user sees. The project
+            specification fixes the switch letters, the emitted text, and the exit codes, and all four
+            implementations share them.
+          </t-b>
+          <t-b>
+            The page also covers the places where Python forced a different design, among them free
+            functions in place of a static class, a ban on <code>print</code> because of Windows line
+            endings, and a context manager in place of a destructor. It ends with the standard-library
+            test suites, the runners and launchers, and the folder layout.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Python_TextFinder_Structure.md</summary>
+<div class="mdview">
+<h2>Python_TextFinder — Project Structure</h2>
+<p>The Python_TextFinder project comprises three libraries and one binary, arranged as four importable packages under one folder. The binary imports all three. The libraries themselves form a chain: <code>python_textfinder_dirnav</code> imports <code>python_textfinder_cmdline</code> for the program-command type, and <code>python_textfinder_output</code> imports <code>python_textfinder_dirnav</code> for the <code>Output</code> protocol. Nothing imports <code>python_textfinder_output</code> but the binary.</p>
+<p>These specifications were written with the C# implementation in view, at the user's request, per <a href="../Constitution.md" target="_blank">Constitution.md</a> rule 1. <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> remains the authority: where a sibling and the project specification disagree, the specification wins, and every decision recorded below is taken from the specification rather than from what the sibling did.</p>
+<h3>Libraries</h3>
+<ul>
+<li><strong>python_textfinder_cmdline</strong> — parses the command line into a <code>ProgramCommands</code> object whose attributes control the behavior of <code>python_textfinder_dirnav</code>. Python has free functions, so the parse entry, the usage line, the help text, and the option listing are module-level functions rather than static methods of a class: a class holding only static methods is a namespace, and a module already is one. Specified in <a href="../Python_Spec_driven_TextFinder/Python_Spec_driven_Cmdline/Spec_Python_TextFinder_Cmdline.md" target="_blank">Spec_Python_TextFinder_Cmdline.md</a>.</li>
+<li><strong>python_textfinder_dirnav</strong> — directory navigation. Reads file contents, runs regex matching, and formats each matching file into the block Spec_TextFinder.md §3.4 fixes before emitting its lines. Compiles the regular expression once per run, not once per file. Defines the protocol:<pre><code class="language-python">class Output(Protocol):
+    def output(self, text: str) -&gt; None: ...
+</code></pre>
+<code>Dirnav</code> binds to a concrete implementation through an annotated constructor parameter. Specified in <a href="../Python_Spec_driven_TextFinder/Python_Spec_driven_Dirnav/Spec_Python_TextFinder_Dirnav.md" target="_blank">Spec_Python_TextFinder_Dirnav.md</a>.</li>
+<li><strong>python_textfinder_output</strong> — implements <code>Output.output</code> according to its specification, <a href="../Python_Spec_driven_TextFinder/Python_Spec_driven_Output/Spec_Python_TextFinder_Output.md" target="_blank">Spec_Python_TextFinder_Output.md</a>. Handles output errors internally.</li>
+</ul>
+<p>Each library's package name matches its component name above, lower-cased with underscores, as Python names a package. The types inside carry their own names rather than the package's: the sink is <code>StdoutSink</code> in <code>python_textfinder_output</code>, so that <code>from python_textfinder_output import StdoutSink</code> reads as a type being imported from a place rather than a name being imported from itself.</p>
+<h3>Binary</h3>
+<ul>
+<li><strong>python_textfinder_entry</strong> — binary package name; produces the executable <code>Python_TextFinder</code> through the launcher scripts described under Build. Imports the three libraries above. Specified in <a href="../Python_Spec_driven_TextFinder/Python_Spec_driven_TextFinder_Entry/Spec_Python_TextFinder_Entry.md" target="_blank">Spec_Python_TextFinder_Entry.md</a>.</li>
+<li>Owns the skip list and passes it to <code>python_textfinder_dirnav</code> for use during traversal.</li>
+<li>On execution, <code>main(argv)</code> parses the command line into a <code>ProgramCommands</code> object using <code>python_textfinder_cmdline</code>.</li>
+<li>A <code>StdoutSink</code> is created and passed to a <code>Dirnav</code> as its output.</li>
+<li>The <code>Dirnav</code> object is started at each of the specified (possibly default) root paths in turn and performs a DFS for regex matches on files in each directory tree.</li>
+<li>Owns the process's one output object, which in turn owns the only writer over standard output. Every write to standard output, the binary's own help text and option listing included, passes through that object, so nothing else can interleave with the search output or reorder it, and it is held in a <code>with</code> statement so it is flushed on every path out of <code>main</code>.</li>
+</ul>
+<h3>Build</h3>
+<ul>
+<li>Language: Python. Interpreter minimum: CPython 3.10. Build system: none — Python compiles on import, so this implementation has no build step and no build definition. These apply to every package below, and each component's <code>Spec_*.md</code> names only its own package.</li>
+<li>Four packages under one folder, one per component, each in its own component folder under <code>src/</code>. Each library is a separate package rather than a module of one package, so the dependency chain above is visible as an import graph. Python enforces no such chain: any package on <code>sys.path</code> may import any other, and the chain is a rule these specifications state rather than one a tool holds — a stated difference from the three siblings, where the build refuses a dependency the structure does not declare.</li>
+<li>Each component has its own folder holding its <code>Spec_*.md</code>, its package under <code>src/</code>, and — for the three libraries — its unit suite under <code>test/</code>, which Spec_TextFinder.md §6.2 asks to live beside the code it tests. The integration suite and the demonstration drive the assembled program, so both sit at the root of this folder rather than in a component folder, as do the three runners and the two launchers.</li>
+<li>Imports resolve through <code>PYTHONPATH</code>, which carries the four <code>src/</code> folders. The launchers and the runners set it; a reader invoking the interpreter directly sets it too. An editable install through <code>pip</code> is the alternative and is not adopted: it needs a virtual environment and a packaging file this project otherwise has no use for, and it puts the four packages on <code>sys.path</code> for every interpreter run, so a second checkout would shadow the first in a way nothing in the second checkout records.</li>
+<li>Dependencies: none beyond the standard library. <code>re</code>, which Spec_TextFinder.md §6.1 assigns to Python, ships with the interpreter, so this implementation declares no package requirement at all and needs no virtual environment to run.</li>
+<li>The launchers <code>Python_TextFinder.bat</code> and <code>Python_TextFinder</code> set <code>PYTHONPATH</code>, invoke <code>python -m python_textfinder_entry</code>, forward their arguments, and return the interpreter's exit code unchanged. <code>Python_TextFinder</code> is the name Spec_TextFinder.md §5.1 substitutes for <code>&lt;executable&gt;</code> in the help text, and that text is fixed rather than derived from <code>sys.argv[0]</code>, which carries the path of <code>__main__.py</code> under <code>python -m</code>.</li>
+<li>No third-party test framework, per Spec_TextFinder.md §6.2 and the dependency rule of §6. <code>unittest</code> is in the standard library, so the suites use it and <code>pytest</code> is rejected by name as third-party. Each suite is a script that runs its cases through <code>unittest</code> and exits with the number that failed, and the runners invoke those scripts.</li>
+<li>Spec_TextFinder.md §6.2 has a runner build what it is about to run. There is no build here, so each runner does the two things a build would have done for it: it puts the four <code>src/</code> folders on <code>PYTHONPATH</code>, and it runs <code>python -m compileall -q</code> over them, which surfaces a syntax error in any source file before the first suite starts. A <code>compileall</code> failure counts every suite the runner would have run as failed and the runner stops there. §6.2's never-built rule still applies: a suite whose script is absent is a failure rather than a pass by absence.</li>
+<li>Annotations are written throughout and are not checked at run time. Running a type checker is not part of running this program, and no checker is required to run it; the annotations are documentation that a checker can also read.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>This forms a data pipeline architecture that emits an output immediately following evaluation of a regex match.</li>
+<li>Identifiers follow Python convention, so this implementation spells in snake_case what the C++ implementation spells in camelCase and the C# implementation in PascalCase. The switch letters, the emitted text, and the exit codes are fixed by Spec_TextFinder.md and are identical in all four.</li>
+<li><code>ProgramCommands</code> is a dataclass whose field defaults carry the defaults of Spec_TextFinder.md §5, so a newly constructed instance equals the result of parsing an empty command line.</li>
+<li>The <code>Output</code> protocol is the current design choice, and it buys less here than its counterparts do in the siblings: a Python annotation bounds nothing at run time and changes no dispatch, where a C++ template instantiation and a Rust monomorphization devirtualize the call. What it buys is a bound a type checker can hold and a name this document can point at. An <code>abc.ABC</code> base class is the alternative and is not adopted: it would make the bound nominal, so a test recorder would have to import <code>python_textfinder_dirnav</code> to subclass it, where a protocol lets a test pass any object carrying the one method. <code>StdoutSink</code> nonetheless names <code>Output</code> as a base, which makes the dependency edge above a real import and lets a checker verify the sink where it is defined; structural typing still holds for everything that does not subclass it.</li>
+<li>Spec_TextFinder.md §3.4 obliges an implementation to prevent its runtime translating the LF terminator to CRLF. <code>sys.stdout</code> is a text stream opened with <code>newline=None</code>, which translates <code>\n</code> to <code>\r\n</code> on Windows, and <code>print</code> writes through it, so the interpreter's most obvious way to write a line is the one this specification forbids. <code>python_textfinder_output</code> owns a <code>TextIOWrapper</code> over <code>sys.stdout.buffer</code> with <code>newline=&quot;\n&quot;</code>, and its specification records what follows. <strong><code>print</code> is not used anywhere in this implementation.</strong></li>
+<li>Python has no destructor that runs deterministically at scope exit. CPython's reference counting usually collects an object at the last reference, and that is an implementation detail rather than a language rule, so the sink implements the context-manager protocol and the binary holds it in a <code>with</code> statement. A flush from <code>__del__</code> is not relied on.</li>
+<li><code>sys.argv</code> holds the program name in element 0, as C++'s <code>argv[0]</code> and Rust's first <code>args_os()</code> element do, where C#'s <code>string[] args</code> holds the arguments alone. The bare command line of Spec_TextFinder.md §3.1 is therefore a one-element list here, and the parser scans from index 1.</li>
+<li>A <code>str</code> is a sequence of Unicode scalar values, and the interpreter decodes the command line and every filename with the filesystem encoding and the <code>surrogateescape</code> error handler. Two consequences follow, each settled in a component spec. An argument that is not valid UTF-8 arrives carrying lone surrogates rather than failing to arrive, so the undecodable-argument exit code the Rust implementation defines has no counterpart here and <a href="../Python_Spec_driven_TextFinder/Python_Spec_driven_Output/Spec_Python_TextFinder_Output.md" target="_blank">Spec_Python_TextFinder_Output.md</a> §5 fixes what the sink does with such text. And a filename that is not valid UTF-8 arrives as text and can be opened, where the C# runtime substitutes U+FFFD and loses that ability — §3.4 nonetheless requires such a file be announced rather than searched, so <a href="../Python_Spec_driven_TextFinder/Python_Spec_driven_Dirnav/Spec_Python_TextFinder_Dirnav.md" target="_blank">Spec_Python_TextFinder_Dirnav.md</a> §5 runs an explicit name test where C# needs none. The specification wins over what the language makes easy.</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Python_Structure.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Python: Structure</h2>
+<p><code>Spec_Driven_Design_Python_Structure.html</code> cites 32 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Page_Structure.md
+├── Project_Tree.md
+├── Spec_TextFinder.md
+└── Python_Spec_driven_TextFinder/
+    ├── Demo_9-24-2026.md
+    ├── Prompts_Build_Python_TextFinder.md
+    ├── Python_TextFinder
+    ├── Python_TextFinder_Structure.md
+    ├── Python_TextFinder.bat
+    ├── run_demo.bat
+    ├── run_integration_tests.bat
+    ├── run_unit_tests.bat
+    ├── demo/
+    │   └── demo.py
+    ├── Python_Spec_driven_Cmdline/
+    │   ├── Spec_Python_TextFinder_Cmdline.md
+    │   ├── src/
+    │   │   └── python_textfinder_cmdline/
+    │   │       ├── __init__.py
+    │   │       ├── command_line.py
+    │   │       └── program_commands.py
+    │   └── test/
+    │       └── unit_tests.py
+    ├── Python_Spec_driven_Dirnav/
+    │   ├── Spec_Python_TextFinder_Dirnav.md
+    │   ├── src/
+    │   │   └── python_textfinder_dirnav/
+    │   │       ├── __init__.py
+    │   │       ├── dirnav.py
+    │   │       └── output.py
+    │   └── test/
+    │       └── unit_tests.py
+    ├── Python_Spec_driven_Output/
+    │   ├── Spec_Python_TextFinder_Output.md
+    │   ├── src/
+    │   │   └── python_textfinder_output/
+    │   │       ├── __init__.py
+    │   │       └── stdout_sink.py
+    │   └── test/
+    │       └── unit_tests.py
+    ├── Python_Spec_driven_TextFinder_Entry/
+    │   ├── Spec_Python_TextFinder_Entry.md
+    │   └── src/
+    │       └── python_textfinder_entry/
+    │           ├── __init__.py
+    │           ├── __main__.py
+    │           └── entry.py
+    └── test/
+        └── integration_tests.py
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="shape"></a>
+      <h3>1. &nbsp;Four Packages, One Folder</h3>
+      <t-b>
+        The Python_TextFinder project comprises three libraries and one binary, arranged as four
+        importable packages under one folder. The shape is the one all four implementations share, and
+        Python_TextFinder_Structure.md takes it from Spec_TextFinder.md rather than from a sibling.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:20rem;" />
+          <col style="width:36rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Package</th>
+          <th class="darkItem">What it does</th>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>python_textfinder_cmdline</code></td>
+          <td class="lightItem">Parses the command line into a <code>ProgramCommands</code> object. The single place switch letters, argument syntax, and defaults are known.</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>python_textfinder_dirnav</code></td>
+          <td class="lightItem">Directory navigation. Reads file contents, runs regex matching, formats each matching file into the block &sect;3.4 fixes. Defines the <code>Output</code> protocol.</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>python_textfinder_output</code></td>
+          <td class="lightItem">The sink. Implements <code>Output.output</code> and handles output errors internally.</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>python_textfinder_entry</code></td>
+          <td class="lightItem">The binary. Imports the three libraries, owns the skip list, drives traversal, and returns the exit code.</td>
+        </tr>
+      </table>
+      <t-b>
+        Each library's package name matches its component name lower-cased with underscores, as Python
+        names a package. The types inside carry their own names rather than the package's: the sink is
+        <code>StdoutSink</code> in <code>python_textfinder_output</code>, so that
+        <code>from python_textfinder_output import StdoutSink</code> reads as a type being imported
+        from a place rather than a name being imported from itself.
+      </t-b>
+      <t-b>
+        Each component has its own folder holding its <code>Spec_*.md</code>, its package under
+        <code>src/</code>, and - for the three libraries - its unit suite under <code>test/</code>,
+        which Spec_TextFinder.md &sect;6.2 asks to live beside the code it tests. The integration suite
+        and the demonstration drive the assembled program, so both sit at the root of the folder rather
+        than in a component folder, as do the three runners and the two launchers.
+      </t-b>
+
+      <a id="chain"></a>
+      <h3>2. &nbsp;The Dependency Chain, and What Holds It</h3>
+      <t-b>
+        The binary imports all three libraries. The libraries themselves form a chain:
+      </t-b>
+<pre><code class="language-text">python_textfinder_entry
+    imports python_textfinder_cmdline, python_textfinder_dirnav, python_textfinder_output
+
+python_textfinder_output
+    imports python_textfinder_dirnav          (for the Output protocol)
+
+python_textfinder_dirnav
+    imports python_textfinder_cmdline         (for ProgramCommands)
+
+python_textfinder_cmdline
+    imports nothing in this project</code></pre>
+      <t-b>
+        Nothing imports <code>python_textfinder_output</code> but the binary. The sink is passed to
+        <code>Dirnav</code> at the point of construction, so the traversal knows the protocol and not
+        the type that satisfies it.
+      </t-b>
+      <t-b>
+        Each library is a separate package rather than a module of one package, so the chain above is
+        visible as an import graph rather than as a convention inside one namespace. That is the whole
+        of what the arrangement buys, and the document is explicit about what it does not buy.
+      </t-b>
+      <t-b>
+        <strong>Python enforces no such chain.</strong> Any package on <code>sys.path</code> may import
+        any other, and the chain is a rule these specifications state rather than one a tool holds.
+        That is a stated difference from the C++, Rust, and C# implementations, where the build refuses
+        a dependency the structure does not declare - a C++ module that imports an undeclared module
+        does not compile, a Rust crate that names an undeclared dependency does not resolve, and a C#
+        project that references an undeclared assembly does not build.
+      </t-b>
+      <t-b>
+        The document says so rather than claiming a guarantee. A reader comparing the four
+        implementations should know that this one's architecture is documented and the other three's
+        is also checked.
+      </t-b>
+      <t-b>
+        <code>StdoutSink</code> names <code>Output</code> as a base class, which a
+        <code>typing.Protocol</code> permits. That makes the dependency edge above a real import rather
+        than a convention, and lets a checker verify the sink against the protocol at the point the
+        sink is defined. Structural typing still holds for everything that does not subclass it, which
+        is what lets a test recorder satisfy the protocol without importing the traversal package at
+        all.
+      </t-b>
+
+      <a id="build"></a>
+      <h3>3. &nbsp;No Build Step</h3>
+      <t-b>
+        Language: Python. Interpreter minimum: CPython 3.10. Build system: none - Python compiles on
+        import, so this implementation has no build step and no build definition. Dependencies: none
+        beyond the standard library. <code>re</code>, which &sect;6.1 assigns to Python, ships with the
+        interpreter, so this implementation declares no package requirement at all and needs no virtual
+        environment to run.
+      </t-b>
+      <t-b>
+        The floor is 3.10 and two features fix it. <code>str.removeprefix</code>, which
+        <a target="_blank" href="Spec_Driven_Design_Python_Cmdline.html">Cmdline</a> needs for the
+        one-dot strip of &sect;5, arrived in 3.9. PEP 604 made <code>X | Y</code> a type expression
+        evaluated at run time, which is what <code>ProgramCommands | ParseFailure</code> is, and that
+        arrived in 3.10. The integration suite holds the claim for syntax rather than asserting it: one
+        check parses every source file with
+        <code>ast.parse(..., feature_version=(3, 10))</code>.
+      </t-b>
+      <t-b>
+        <strong>Imports resolve through <code>PYTHONPATH</code>, which carries the four
+        <code>src/</code> folders.</strong> The launchers and the runners set it; a reader invoking the
+        interpreter directly sets it too.
+      </t-b>
+      <t-b>
+        An editable install through <code>pip</code> is the alternative and is not adopted. It needs a
+        virtual environment and a packaging file this project otherwise has no use for, and it puts the
+        four packages on <code>sys.path</code> for every interpreter run, so a second checkout would
+        shadow the first in a way nothing in the second checkout records.
+      </t-b>
+      <t-b>
+        <strong>&sect;6.2 has a runner build what it is about to run, and there is no build here.</strong>
+        Each runner therefore does the two things a build would have done for it: it puts the four
+        <code>src/</code> folders on <code>PYTHONPATH</code>, and it runs
+        <code>python -m compileall -q</code> over them, which surfaces a syntax error in any source
+        file before the first suite starts. A <code>compileall</code> failure counts every suite the
+        runner would have run as failed and the runner stops there.
+      </t-b>
+      <t-b>
+        &sect;6.2's never-built rule still applies: a suite whose script is absent is a failure rather
+        than a pass by absence. The
+        <a target="_blank" href="Spec_Driven_Design_Python_Testing.html">Testing page</a> covers how
+        that was verified by test rather than by reading.
+      </t-b>
+      <t-b>
+        Annotations are written throughout and are not checked at run time. Running a type checker is
+        not part of running this program, and no checker is required to run it; the annotations are
+        documentation a checker can also read.
+      </t-b>
+
+      <a id="naming"></a>
+      <h3>4. &nbsp;Naming, and What It Does Not Change</h3>
+      <t-b>
+        Identifiers follow Python convention, so this implementation spells in snake_case what the C++
+        implementation spells in camelCase and the C# implementation in PascalCase:
+        <code>usage_line</code> for <code>usageLine</code> and <code>UsageLine</code>,
+        <code>line_numbers</code> for <code>lineNumbers</code> and <code>LineNumbers</code>.
+      </t-b>
+      <t-b>
+        The switch letters, the emitted text, and the exit codes are fixed by Spec_TextFinder.md and
+        are identical in all four. A reader who mistook the naming difference for a behavioral one
+        would be reading the wrong document: nothing a language convention touches reaches stdout.
+      </t-b>
+      <t-b>
+        Three decisions the structure document records that follow from the language rather than from
+        the design:
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong><code>ProgramCommands</code> is a dataclass</strong> whose field defaults carry
+            the defaults of &sect;5, so a newly constructed instance equals the result of parsing an
+            empty command line.</li>
+          <li><strong><code>sys.argv</code> holds the program name in element 0</strong>, as C++'s
+            <code>argv[0]</code> and Rust's first <code>args_os()</code> element do, where C#'s
+            <code>string[] args</code> holds the arguments alone. The bare command line of &sect;3.1 is
+            therefore a one-element list here, and the parser scans from index 1.</li>
+          <li><strong>A <code>str</code> is a sequence of Unicode scalar values</strong>, and the
+            interpreter decodes the command line before <code>main</code> sees it, so the
+            undecodable-argument exit code the Rust implementation defines has no counterpart here.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Each component spec states its own offset rather than inheriting a sibling's, which is the rule
+        that kept the second item above from being assumed in three places and stated in none.
+      </t-b>
+
+      <a id="language"></a>
+      <h3>5. &nbsp;Where the Language Forced a Different Answer</h3>
+      <t-b>
+        In six places Python does not merely rename what a sibling does. Each is settled in the component that owns it, and each is linked from here.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>Free functions.</strong> Cmdline's four entry points are module-level functions,
+            not static methods of a class. The C# structure exists to work around the absence of free
+            functions, so it does not carry over. See
+            <a target="_blank" href="Spec_Driven_Design_Python_Cmdline.html">Cmdline</a> Section 2.</li>
+          <li><strong>The seam buys less here.</strong> A C++ template instantiation and a Rust
+            monomorphization devirtualize the call; a C# generic still bounds the type at compile time;
+            a Python annotation bounds nothing at run time and changes no dispatch. See
+            <a target="_blank" href="Spec_Driven_Design_Python_Dirnav.html">Dirnav</a> Section 2.</li>
+          <li><strong><code>print</code> and <code>sys.stdout</code> are forbidden
+            implementation-wide.</strong> <code>sys.stdout</code> is opened with
+            <code>newline=None</code> and translates <code>\n</code> to <code>\r\n</code> on Windows,
+            so the interpreter's most obvious way to write a line is the one &sect;3.4 forbids. See
+            <a target="_blank" href="Spec_Driven_Design_Python_Output.html">Output</a> Section 2.</li>
+          <li><strong>No deterministic destructor.</strong> CPython's reference counting usually
+            collects at the last reference, and that is an implementation detail rather than a language
+            rule, so the sink implements the context-manager protocol and the binary holds it in a
+            <code>with</code> statement. A flush from <code>__del__</code> is not relied on, for the
+            same reason the C# implementation does not rely on a finalizer.</li>
+          <li><strong>Unrenderable names resolve the opposite way from C#.</strong> The
+            <code>surrogateescape</code> handler means such a file <em>can</em> be opened here, and
+            &sect;3.4 requires it not be searched, so this library runs an explicit test where C# needs
+            none. See <a target="_blank" href="Spec_Driven_Design_Python_Dirnav.html">Dirnav</a>
+            Section 4.</li>
+          <li><strong>No lock and no interior-mutability type.</strong> The skip list is a module-level
+            list built at import time, traversal runs on one thread, and it is handed over as a
+            <code>tuple</code>. The <code>thread_local!</code> and <code>RefCell</code> pair the Rust
+            implementation needs has no counterpart. See
+            <a target="_blank" href="Spec_Driven_Design_Python_Entry.html">Entry</a> Section 5.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        One item on that list runs against this implementation and is stated in the same voice as the
+        rest: <code>_SKIP_LIST</code> and <code>_add_skip_directory</code> carry a leading underscore,
+        which is the whole of Python's access control where C# has <code>private</code> and C++ has
+        internal linkage.
+      </t-b>
+      <t-b>
+        <code>Dirnav</code> holds references to the sink, the skip list, and the parsed commands, and
+        the interpreter keeps them alive as long as it does. The lifetime rule the C++ implementation
+        states in prose and the Rust implementation enforces with a borrow checker therefore has
+        nothing to enforce here, as it has nothing to enforce in C#.
+      </t-b>
+
+      <a id="suites"></a>
+      <h3>6. &nbsp;Suites, Runners, and Launchers</h3>
+      <t-b>
+        <strong>No third-party test framework</strong>, per &sect;6.2 and the dependency rule of
+        &sect;6. <code>unittest</code> is in the standard library, so the suites use it and
+        <code>pytest</code> is rejected by name as third-party.
+      </t-b>
+      <t-b>
+        That is the one place this thread had an easier time than the C# thread, which had to
+        hand-write a runner inside each suite because every .NET test adapter arrives as a NuGet
+        package. Each suite here is a script that runs its cases through <code>unittest</code> and
+        exits with the number that failed, and the runners invoke those scripts.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><code>run_unit_tests.bat</code> - compiles the four packages, then runs one unit suite
+            per library.</li>
+          <li><code>run_integration_tests.bat</code> - compiles, then drives the assembled program end
+            to end.</li>
+          <li><code>run_demo.bat</code> - compiles, supplies the capture date, then runs the
+            demonstration.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        The launchers <code>Python_TextFinder.bat</code> and <code>Python_TextFinder</code> set
+        <code>PYTHONPATH</code>, invoke <code>python -m python_textfinder_entry</code>, forward their
+        arguments, and return the interpreter's exit code unchanged. <code>Python_TextFinder</code> is
+        the name &sect;5.1 substitutes for <code>&lt;executable&gt;</code> in the help text, and that
+        text is fixed rather than derived from <code>sys.argv[0]</code>, which carries the path of
+        <code>__main__.py</code> under <code>python -m</code> and would otherwise put an interpreter
+        path in the usage line.
+      </t-b>
+
+      <a id="layout"></a>
+      <h3>7. &nbsp;The Layout</h3>
+      <t-b>
+        The folder as Project_Tree.md records it. Build output is omitted:
+        <code>__pycache__/</code> is one of the eleven names &sect;3.2's default skip list prunes, so a
+        demonstration rooted here does not report it either, and a path-scoped rule in the repository's
+        root <code>.gitignore</code> keeps it out of the repository.
+      </t-b>
+<pre><code class="language-text">Python_Spec_driven_TextFinder/
+    ├── Python_TextFinder_Structure.md
+    ├── Prompts_Build_Python_TextFinder.md
+    ├── Python_TextFinder.bat
+    ├── Python_TextFinder
+    ├── run_unit_tests.bat
+    ├── run_integration_tests.bat
+    ├── run_demo.bat
+    ├── Demo_9-24-2026.md
+    ├── test/
+    │   └── integration_tests.py
+    ├── demo/
+    │   └── demo.py
+    ├── Python_Spec_driven_TextFinder_Entry/
+    │   ├── Spec_Python_TextFinder_Entry.md
+    │   └── src/
+    │       └── python_textfinder_entry/
+    │           ├── __init__.py
+    │           ├── entry.py
+    │           └── __main__.py
+    ├── Python_Spec_driven_Cmdline/
+    │   ├── Spec_Python_TextFinder_Cmdline.md
+    │   ├── src/
+    │   │   └── python_textfinder_cmdline/
+    │   │       ├── __init__.py
+    │   │       ├── program_commands.py
+    │   │       └── command_line.py
+    │   └── test/
+    │       └── unit_tests.py
+    ├── Python_Spec_driven_Dirnav/
+    │   ├── Spec_Python_TextFinder_Dirnav.md
+    │   ├── src/
+    │   │   └── python_textfinder_dirnav/
+    │   │       ├── __init__.py
+    │   │       ├── output.py
+    │   │       └── dirnav.py
+    │   └── test/
+    │       └── unit_tests.py
+    └── Python_Spec_driven_Output/
+        ├── Spec_Python_TextFinder_Output.md
+        ├── src/
+        │   └── python_textfinder_output/
+        │       ├── __init__.py
+        │       └── stdout_sink.py
+        └── test/
+            └── unit_tests.py</code></pre>
+      <t-b>
+        Eleven source files across four packages, 552 lines of them. Three unit suites and one
+        integration suite add 1,175 lines, so the suites outweigh the implementation by better than two
+        to one - a ratio the
+        <a target="_blank" href="Spec_Driven_Design_Python_Testing.html">Testing page</a> reads
+        against what the suites hold to.
+      </t-b>
+      <t-b>
+        Each <code>__init__.py</code> re-exports its package's public names and declares
+        <code>__all__</code>, so the import lines in every other file name a package rather than a
+        module inside it. The unit suites sit under <code>test/</code> and are not part of any package,
+        so importing a package does not import its suite.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>8. &nbsp;Prompt Records</h3>
+      <t-b>
+        This page carries none. Page_Structure.md &sect;8 assigns it
+        <code>Prompts_Python_TextFinder_Structure.md</code> and its <code>Fix</code> companion, and
+        neither was written: this thread produced one record covering every turn, and it sits on the
+        <a target="_blank" href="Spec_Driven_Design_Python_Process.html">Process page</a>, whose
+        Section 3 lists the twelve places the structure document records Python forcing a different
+        answer.
+      </t-b>
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#shape">four packages</a></menu-elem>
+        <menu-elem class="secElem"><a href="#chain">the chain</a></menu-elem>
+        <menu-elem class="secElem"><a href="#build">no build step</a></menu-elem>
+        <menu-elem class="secElem"><a href="#naming">naming</a></menu-elem>
+        <menu-elem class="secElem"><a href="#language">language differences</a></menu-elem>
+        <menu-elem class="secElem"><a href="#suites">suites and runners</a></menu-elem>
+        <menu-elem class="secElem"><a href="#layout">layout</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenPythonPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 1, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Rust_Output.html - Rust thread, page 5
+-->
+<head>
+  <title>Spec-Driven Rust: Output</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Rust_Output.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/15/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Rust_Spec_driven_TextFinder/Rust_Spec_driven_Output">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Rust: Output</h2>
+        <h4 class="indent" id="subtitle">83 lines that write a line, absorb a failure, and refuse a second sink</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Matching.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Output.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Output.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Output.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>rust_textfinder_output</code>, the sink. It receives fully formed
+          strings, writes each as one line, and adds nothing but the terminator.
+          <ul>
+            <li>
+              Two write methods differing only in what they add, and the placement is the access
+              control - <code>write_text</code> is inherent rather than part of the trait, so
+              traversal cannot emit unterminated text.
+            </li>
+            <li>
+              It takes no configuration. Dirnav formats every line in full, so there is nothing
+              left here to parameterize.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The parent specification requires that the runtime not translate the line terminator.
+            Rust's standard output writes the bytes it is given, so this crate meets the requirement
+            by doing nothing, where the C++ sink needs a mode call, two headers, and a failure path.
+            Both binaries construct the sink before any write to stdout, for different reasons: C++
+            because the mode is a property of the stream, Rust because the sink owns the only stdout
+            handle.
+          </t-b>
+          <t-b>
+            The sink allows one instance per process. <code>new</code> yields <code>Some</code> once
+            and <code>None</code> thereafter, because two independent buffers over one stdout would
+            reorder the output, silently and only under load. <code>Default</code> is deliberately
+            not implemented, since it would offer callers a constructor that silently produces a
+            second buffer. That <code>None</code> is one of the two paths to exit code 2.
+          </t-b>
+          <t-b>
+            The sink absorbs write failures rather than reporting them, and the specification states
+            three properties of that sequence.
+            <ul class="tight">
+              <li>It flushes stdout before writing its notice, so every buffered line reaches the
+                stream ahead of the explanation.</li>
+              <li>It writes one notice, not one per discarded line, and discards everything after.</li>
+              <li>No caller sees the failure: traversal continues, and the exit code does not
+                change.</li>
+            </ul>
+            A method returning <code>()</code> where the operation returns a <code>Result</code> is
+            usually a smell; here it is the interface the structure document asked for.
+          </t-b>
+          <t-b>
+            The sink buffers output and performs no flush per line. It flushes when the binary drops
+            it on the way out, and an on-demand flush serves the one case that needs the buffer
+            drained earlier. The specification names the flush on drop separately, because it is the
+            write most likely to be the first one that fails. One rule keeps the buffering from
+            reordering output: stdout is flushed before any write to stderr.
+          </t-b>
+          <t-b>
+            The page closes with the source. It carries no prompt records of its own; the three audit
+            items that reach this component sit on the Process page.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Spec_Rust_TextFinder_Output.md</summary>
+<div class="mdview">
+<h2>Spec_Rust_TextFinder_Output — Output Library Specification</h2>
+<p>Specification for the <code>rust_textfinder_output</code> library of the Rust TextFinder implementation. It is the output component that <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> §3.4 routes block lines and announcements through, and it implements the <code>Output</code> trait defined in <a href="../Rust_Spec_driven_TextFinder/Rust_Spec_driven_Dirnav/Spec_Rust_TextFinder_Dirnav.md" target="_blank">Spec_Rust_TextFinder_Dirnav.md</a> §4. It inherits structural decisions from <a href="../Rust_Spec_driven_TextFinder/Rust_TextFinder_Structure.md" target="_blank">Rust_TextFinder_Structure.md</a> and is constructed by <a href="../Rust_Spec_driven_TextFinder/Rust_Spec_driven_TextFinder_Entry/Spec_Rust_TextFinder_Entry.md" target="_blank">Spec_Rust_TextFinder_Entry.md</a>.</p>
+<h3>1. Purpose</h3>
+<p><code>rust_textfinder_output</code> is the sink. It receives fully formed strings from <code>rust_textfinder_dirnav</code>, writes each as one line to stdout, and absorbs any write failure so that neither the traversal nor the binary has to reason about it.</p>
+<h3>2. Scope</h3>
+<p>This spec covers only the library. What is emitted, in what form, and under what gating is fixed by Spec_TextFinder.md §3.4 and produced by <code>rust_textfinder_dirnav</code>; this library chooses none of it.</p>
+<h3>3. Responsibilities</h3>
+<p>The library:</p>
+<ul>
+<li>Is implemented as a Rust library crate targeting edition 2021, using idiomatic Rust constructs.</li>
+<li>Implements the <code>Output</code> trait and its one method.</li>
+<li>Owns the process's only handle to stdout, and accepts the binary's own already-terminated text as well as the traversal's lines, so that one value controls the order everything reaches the stream in.</li>
+<li>Buffers stdout and flushes it when dropped.</li>
+</ul>
+<h3>4. Public Interface</h3>
+<p>The crate root <code>lib.rs</code> declares package <code>rust_textfinder_output</code> and exports the following:</p>
+<pre><code class="language-rust">use std::cell::Cell;
+
+thread_local! {
+    static SINK_TAKEN: Cell&lt;bool&gt; = Cell::new(false);
+}
+
+pub struct StdoutSink { /* private */ }
+
+impl StdoutSink {
+    pub fn new() -&gt; Option&lt;Self&gt;;
+    pub fn write_text(&amp;mut self, text: &amp;str);
+    pub fn flush(&amp;mut self);
+}
+
+impl Output for StdoutSink {
+    fn output(&amp;mut self, text: &amp;str);
+}
+
+impl Drop for StdoutSink {
+    fn drop(&amp;mut self);
+}
+</code></pre>
+<p><code>new</code> takes no arguments and yields <code>Some</code> the first time it is called and <code>None</code> every time after, so that the process holds one sink and one only. §7 records why a second would corrupt the output. The flag lives in a <code>thread_local!</code> <code>Cell</code> for the reason Spec_Rust_TextFinder_Entry.md §5 gives for the skip list: interior mutability without <code>unsafe</code> and without a synchronization primitive, on a value only one thread reaches. <code>Drop</code> clears the flag, so a sink dropped before another is created releases the right to make one.</p>
+<p><code>None</code> is the only way construction fails. <code>rust_textfinder_entry</code> builds exactly one sink, so its own code cannot provoke it; it handles the case all the same, per Spec_Rust_TextFinder_Entry.md §4 step 3, because a constructor with a failure mode that callers ignore is a constructor whose failure mode will eventually be reached. <code>Default</code> is not implemented: <code>Default::default</code> must return <code>Self</code>, and this type cannot promise one.</p>
+<p><code>flush</code> writes the buffer through to stdout. <code>rust_textfinder_entry</code> calls it at §4 step 8, where a diagnostic on stderr must follow text already written to stdout; nothing else needs it, since §7 flushes on <code>Drop</code>.</p>
+<p>The type takes no configuration. <code>rust_textfinder_dirnav</code> formats every line in full before emitting it, so there is nothing left here to parameterize.</p>
+<p>Three methods write, and the first two differ only in what they add:</p>
+<ul>
+<li><code>output</code>, the trait method, writes the string it is given followed by the single LF Spec_TextFinder.md §3.4 fixes. It is the method <code>rust_textfinder_dirnav</code> reaches, and the trait is the only thing that library knows about this one.</li>
+<li><code>write_text</code> writes the string verbatim, adding nothing. It exists for the help text of Spec_TextFinder.md §5.1 and the option listing of §5.3, which <code>rust_textfinder_cmdline</code> returns already newline-terminated. It is an inherent method rather than part of the trait, so <code>rust_textfinder_dirnav</code> cannot reach it and cannot emit unterminated text.</li>
+</ul>
+<p>Once constructed, neither method panics and neither reports failure to a caller.</p>
+<h3>5. Destination and Line Termination</h3>
+<p>Output goes to stdout, the destination Spec_TextFinder.md §3.4 names.</p>
+<p>Spec_TextFinder.md §3.4 obliges an implementation to prevent its runtime translating the LF terminator to CRLF. Rust's standard output writes the bytes it is given on every platform and performs no such translation, so this implementation meets that requirement by doing nothing. The C++ implementation has to put its stream into binary mode and can fail trying; there is no corresponding step here, and nothing in this crate needs a <code>#[cfg]</code> on the target platform.</p>
+<p>One failure mode remains, and it is about this library rather than about the stream: a second <code>StdoutSink</code> while one already exists (§4). That is the failure Spec_TextFinder.md §3.4's exit code 2 names, so the code has a path in this implementation after all, and Spec_Rust_TextFinder_Entry.md §6 records the two ways it is reached.</p>
+<p><code>output</code> adds the terminator and nothing else — no prefix, no separator, no trailing content — because the string arrives fully formatted.</p>
+<h3>6. Error Handling</h3>
+<p>A write that fails — a closed pipe, a full disk — sets an internal failed state. On the first such failure the library flushes stdout and then writes the single line <code>output failed</code> to stderr. The flush comes first so that every line already buffered reaches the stream ahead of the notice explaining why the lines stop; it is best-effort, since whatever broke the write may break it too. Thereafter the library discards every string it is given and writes nothing more, to stdout or stderr. The failed state is permanent and one notice is written, not one per discarded line, so a broken pipe does not turn a long search into a long stderr transcript.</p>
+<p>The flush performed when the value is dropped (§7) obeys the same rule. A failure there sets the failed state and writes the one notice, if no earlier failure has already written it, because the final flush is the write most likely to be the first one that fails: it is the only one that must reach the stream, and on a short search it is the only one that reaches it at all. Nothing follows it, so nothing is left to discard.</p>
+<p>All three methods swallow the <code>io::Result</code> their writes return. The library never panics, never returns a status, and never lets the failure reach <code>rust_textfinder_dirnav</code>, which goes on traversing; <code>unwrap</code> and <code>expect</code> appear nowhere in it. A failed write does not affect the exit code, which Spec_Rust_TextFinder_Entry.md §6 reserves for command-line failures: a run whose output went nowhere still exits 0, the exit code answering whether TextFinder could do what it was asked rather than whether the reader received it.</p>
+<h3>7. Buffering and Flushing</h3>
+<p><code>std::io::stdout</code> returns a handle that flushes on every newline, and every line this library writes ends in one, so writing through it directly would flush once per emitted line and that cost would dominate a search that emits many. The sink therefore holds a <code>std::io::BufWriter</code> wrapping that handle, which defers the write until its buffer fills.</p>
+<p>No flush is performed per line. The stream is flushed when the value is dropped, and <code>rust_textfinder_entry</code> reaches that drop on every path out of the program, since each of its exits returns from <code>main</code> rather than calling <code>std::process::exit</code> (Spec_Rust_TextFinder_Entry.md §4). <code>Drop</code> is implemented explicitly rather than left to <code>BufWriter</code>'s own, which discards a failing flush without notice; §6 fixes what this one does with it instead. <code>flush</code> (§4) performs the same write on demand, for the one case that needs the buffer drained before the process ends.</p>
+<p>This buffer is why the process holds one sink and one only (§4). Two would wrap the same stdout with two independent buffers, and their contents would reach the stream in the order the buffers happened to fill rather than the order the lines were written — which would break the emission order Spec_TextFinder.md §3.4 fixes, silently and only under load.</p>
+<p>One rule keeps the deferral from reordering the output: <strong>stdout is flushed before any write to stderr.</strong> This library applies the rule to its own <code>output failed</code> notice (§6), and <code>rust_textfinder_entry</code> applies it to the diagnostic that follows the option listing on an invalid <code>/r</code> (Spec_Rust_TextFinder_Entry.md §4 step 8). Because this value owns the only stdout handle in the process, the binary's help text and option listing pass through <code>write_text</code>, share this buffer, and reach the stream in the order written; that rule is the only coordination needed.</p>
+<h3>8. Build</h3>
+<p>Per <a href="../Rust_Spec_driven_TextFinder/Rust_TextFinder_Structure.md" target="_blank">Rust_TextFinder_Structure.md</a>:</p>
+<ul>
+<li>Cargo library package <code>rust_textfinder_output</code>.</li>
+<li>Depends on the standard library and on <code>rust_textfinder_dirnav</code> for the <code>Output</code> trait. Nothing depends on this package except <code>rust_textfinder_entry</code>, which supplies it as the generic argument to <code>Dirnav</code>.</li>
+</ul>
+<h3>9. Non-Goals</h3>
+<ul>
+<li>The library does not format block lines or announcements, does not know one from the other, does not indent a detail line, and does not apply <code>/h</code>, <code>/n</code>, or <code>/L</code>; all of that is settled before a string reaches it.</li>
+<li>The library does not read files, paths, or the command line.</li>
+<li>The library does not write usage diagnostics; those go to stderr from <code>rust_textfinder_entry</code>.</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Rust_Output.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Rust: Output</h2>
+<p><code>Spec_Driven_Design_Rust_Output.html</code> cites 7 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Page_Structure.md
+├── Spec_TextFinder.md
+└── Rust_Spec_driven_TextFinder/
+    ├── Rust_TextFinder_Structure.md
+    ├── Rust_Spec_driven_Dirnav/
+    │   └── Spec_Rust_TextFinder_Dirnav.md
+    ├── Rust_Spec_driven_Output/
+    │   ├── Spec_Rust_TextFinder_Output.md
+    │   └── src/
+    │       └── lib.rs
+    └── Rust_Spec_driven_TextFinder_Entry/
+        └── Spec_Rust_TextFinder_Entry.md
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="sink"></a>
+      <h3>1. &nbsp;The Sink</h3>
+      <t-b>
+        <code>rust_textfinder_output</code> receives fully formed strings from
+        <code>rust_textfinder_dirnav</code>, writes each as one line to stdout, and absorbs any
+        write failure so that neither the traversal nor the binary has to reason about it.
+      </t-b>
+<pre><code class="language-rust">pub struct StdoutSink { /* private */ }
+
+impl StdoutSink {
+    pub fn new() -&gt; Option&lt;Self&gt;;
+    pub fn write_text(&amp;mut self, text: &amp;str);
+    pub fn flush(&amp;mut self);
+}
+
+impl Output for StdoutSink {
+    fn output(&amp;mut self, text: &amp;str);
+}
+
+impl Drop for StdoutSink {
+    fn drop(&amp;mut self);
+}</code></pre>
+      <t-b>
+        Two methods write, and they differ only in what they add.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><code>output</code>, the trait method, writes the string it is given followed by the
+            single LF Spec_TextFinder.md &sect;3.4 fixes. It is the method
+            <code>rust_textfinder_dirnav</code> reaches, and the trait is the only thing that
+            library knows about this one.</li>
+          <li><code>write_text</code> writes the string verbatim, adding nothing. It exists for the
+            help text of &sect;5.1 and the option listing of &sect;5.3, which
+            <code>rust_textfinder_cmdline</code> returns already newline-terminated.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        <code>write_text</code> is an inherent method rather than part of the trait, and that
+        placement is the access control: <code>rust_textfinder_dirnav</code> holds an
+        <code>O: Output</code> and can reach only what the trait declares, so it cannot emit
+        unterminated text. Both route through one private <code>emit(text, terminate)</code>, so the
+        failed-state check and the write have one definition.
+      </t-b>
+      <t-b>
+        The type takes no configuration. <code>rust_textfinder_dirnav</code> formats every line in
+        full before emitting it - a block's path line, a block's indented detail lines, and every
+        announcement alike - so there is nothing left here to parameterize. The library does not
+        know a block line from an announcement, does not indent a detail line, and does not apply
+        <code>/h</code>, <code>/n</code>, or <code>/L</code>.
+      </t-b>
+      <t-b>
+        Once constructed, neither method panics and neither reports failure to a caller.
+      </t-b>
+
+      <a id="nomode"></a>
+      <h3>2. &nbsp;No Stream Mode to Set</h3>
+      <t-b>
+        Spec_TextFinder.md &sect;3.4 obliges an implementation to prevent its runtime translating
+        the LF terminator to CRLF. Rust's standard output writes the bytes it is given on every
+        platform and performs no such translation, so this implementation meets the requirement by
+        doing nothing. No <code>#[cfg]</code> on the target platform appears in this crate.
+      </t-b>
+      <t-b>
+        That is worth a section because the
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Output.html">C++ sink</a> meets the same
+        requirement with a constructor that calls <code>_setmode(1, _O_BINARY)</code>, can fail
+        trying, and needs two headers in a global module fragment to do it. One requirement, one
+        parent specification, and two components whose constructors have nothing in common.
+      </t-b>
+      <t-b>
+        The comparison also explains a difference in the startup sequences. C++ must construct its
+        sink before any write to stdout, because the mode is a property of the stream and the help
+        text would otherwise carry CRLF; Rust must construct its sink before any write to stdout for
+        a different reason, because the sink owns the only handle. Both specifications place the
+        step identically and give different reasons, which is what &sect;2's delegation to each
+        language's idiom looks like in practice.
+      </t-b>
+      <t-b>
+        <code>output</code> adds the terminator and nothing else - no prefix, no separator, no
+        trailing content - because the string arrives fully formatted.
+      </t-b>
+
+      <a id="onesink"></a>
+      <h3>3. &nbsp;One Sink, One Buffer</h3>
+      <t-b>
+        <code>new</code> takes no arguments and yields <code>Some</code> the first time it is called
+        and <code>None</code> every time after, so that the process holds one sink and one only. The
+        flag lives in a <code>thread_local!</code> <code>Cell&lt;bool&gt;</code>, and
+        <code>Drop</code> clears it, so a sink dropped before another is created releases the right
+        to make one.
+      </t-b>
+<pre><code class="language-rust">thread_local! {
+    static SINK_TAKEN: Cell&lt;bool&gt; = Cell::new(false);
+}</code></pre>
+      <t-b>
+        The reason is the buffer of Section 5. Two sinks would wrap the same stdout with two
+        independent <code>BufWriter</code>s, and their contents would reach the stream in the order
+        the buffers happened to fill rather than the order the lines were written - which would
+        break the emission order &sect;3.4 fixes, silently and only under load. A rule against a
+        second sink is cheaper to enforce than a defect that appears only on long searches.
+      </t-b>
+      <t-b>
+        <code>None</code> is the only way construction fails, and
+        <code>rust_textfinder_entry</code> builds exactly one sink, so its own code cannot provoke
+        it. It handles the case all the same, and the specification gives the reason: a constructor
+        with a failure mode that callers ignore is a constructor whose failure mode will eventually
+        be reached. That <code>None</code> is one of the two paths to exit code 2, which
+        Spec_TextFinder.md &sect;3.4 fixes for a failure that is not about the command line.
+      </t-b>
+      <t-b>
+        <code>Default</code> is not implemented, and the omission is deliberate rather than an
+        oversight: <code>Default::default</code> must return <code>Self</code>, and this type cannot
+        promise one. A <code>#[derive(Default)]</code> here would offer callers a constructor that
+        silently produces a second buffer.
+      </t-b>
+      <t-b>
+        The <code>thread_local!</code> choice is the same one the binary makes for its skip list,
+        and for the same reason: interior mutability without <code>unsafe</code> and without a
+        synchronization primitive, on a value only one thread reaches. A plain <code>static</code>
+        would require <code>Sync</code>, and <code>Cell</code> is not.
+      </t-b>
+
+      <a id="errors"></a>
+      <h3>4. &nbsp;Error Handling</h3>
+      <t-b>
+        A write that fails - a closed pipe, a full disk - sets an internal failed state. On the
+        first such failure the library flushes stdout and then writes the single line
+        <code>output failed</code> to stderr. Thereafter it discards every string it is given and
+        writes nothing more, to stdout or stderr.
+      </t-b>
+      <t-b>
+        Three properties of that sequence are stated in the specification rather than left to the
+        code.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>The flush comes first</strong>, so every line already buffered reaches the
+            stream ahead of the notice explaining why the lines stop. It is best-effort: whatever
+            broke the write may break the flush too, and the code discards that
+            <code>Result</code> with <code>let _ =</code> rather than acting on it.</li>
+          <li><strong>The failed state is permanent.</strong> One notice, not one per discarded
+            line, which is what keeps a broken pipe from turning a long search into a long stderr
+            transcript.</li>
+          <li><strong>The failure reaches no caller.</strong> All three methods swallow the
+            <code>io::Result</code> their writes return. The library never panics, never returns a
+            status, and never lets the failure reach <code>rust_textfinder_dirnav</code>, which goes
+            on traversing. <code>unwrap</code> and <code>expect</code> appear nowhere in it.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        A method returning <code>()</code> where the operation returns a <code>Result</code> is
+        usually a smell, and here it is the interface the structure document asked for. The
+        <code>Output</code> trait's method returns nothing, so absorbing the failure is the
+        contract; the alternative is a trait method returning <code>Result</code> and a traversal
+        that must decide what to do about a sink it was given rather than chose.
+      </t-b>
+      <t-b>
+        The flush performed when the value is dropped obeys the same rule, and &sect;6 of the
+        specification explains why that case is named separately: the final flush is the write most
+        likely to be the first one that fails, being the only one that must reach the stream and, on
+        a short search, the only one that reaches it at all. Nothing follows it, so nothing is left
+        to discard.
+      </t-b>
+      <t-b>
+        A failed write does not affect the exit code, which the Entry specification reserves for
+        command-line and startup failures. A run whose output went nowhere still exits 0: the exit
+        code answers whether TextFinder could do what it was asked, not whether the reader received
+        it.
+      </t-b>
+
+      <a id="buffering"></a>
+      <h3>5. &nbsp;Buffering and the One Flush</h3>
+      <t-b>
+        <code>std::io::stdout</code> returns a handle that flushes on every newline, and every line
+        this library writes ends in one, so writing through it directly would flush once per emitted
+        line. A search emitting 60 lines would pay 60 system calls for nothing. The sink therefore
+        holds a <code>std::io::BufWriter</code> wrapping that handle, which defers the write until
+        its buffer fills.
+      </t-b>
+      <t-b>
+        No flush is performed per line. The stream is flushed when the value is dropped, and
+        <code>rust_textfinder_entry</code> reaches that drop on every path out of the program, since
+        each of its exits returns from <code>main</code> rather than calling
+        <code>std::process::exit</code>. Those two facts are one requirement stated in two
+        documents, and the
+        <a target="_blank" href="Spec_Driven_Design_Rust_Entry.html">Entry page</a> covers the other
+        half.
+      </t-b>
+      <t-b>
+        <code>Drop</code> is implemented explicitly rather than left to <code>BufWriter</code>'s
+        own, and the specification says why: <code>BufWriter</code> discards a failing flush without
+        notice, and &sect;6 fixes what this one does with it instead. The inherent
+        <code>flush</code> performs the same write on demand, for the one case that needs the buffer
+        drained before the process ends.
+      </t-b>
+      <t-b>
+        One rule keeps the deferral from reordering the output:
+      </t-b>
+      <t-b>
+        <strong>stdout is flushed before any write to stderr.</strong>
+      </t-b>
+      <t-b>
+        This library applies the rule to its own <code>output failed</code> notice, and
+        <code>rust_textfinder_entry</code> applies it to the diagnostic that follows the option
+        listing on an invalid <code>/r</code>. Invocation 10 of the demonstration is that case: nine
+        listing lines on stdout, then two diagnostic lines on stderr, in that order.
+      </t-b>
+      <t-b>
+        Because this value owns the only stdout handle in the process, the binary's help text and
+        option listing pass through <code>write_text</code> rather than through a handle of their
+        own. They therefore share this buffer and reach the stream in the order written, and the
+        ordering rule above is the only coordination needed.
+      </t-b>
+
+      <a id="source"></a>
+      <h3>6. &nbsp;Source</h3>
+      <t-b>
+        <code>lib.rs</code> in full. It is the smallest library source in the project at 83 lines, and the
+        ratio to its 104-line specification is the point of the component: a sink that does one
+        thing can be specified exhaustively.
+      </t-b>
+      <h5 class="indent">Rust_Spec_driven_Output/src/lib.rs</h5>
+<pre><code class="language-rust">//! rust_textfinder_output - the process's one stdout sink.
+//! Implements Spec_Rust_TextFinder_Output.md.
+
+use rust_textfinder_dirnav::Output;
+use std::cell::Cell;
+use std::io::{BufWriter, Stdout, Write};
+
+#[cfg(test)]
+mod unit_tests;
+
+thread_local! {
+    static SINK_TAKEN: Cell&lt;bool&gt; = Cell::new(false);
+}
+
+pub struct StdoutSink {
+    writer: BufWriter&lt;Stdout&gt;,
+    failed: bool,
+}
+
+impl StdoutSink {
+    pub fn new() -&gt; Option&lt;Self&gt; {
+        let available = SINK_TAKEN.with(|taken| {
+            let free = !taken.get();
+            taken.set(true);
+            free
+        });
+        if available {
+            Some(StdoutSink { writer: BufWriter::new(std::io::stdout()), failed: false })
+        } else {
+            None
+        }
+    }
+
+    /// Writes the text verbatim. The help text and option listing arrive already terminated.
+    pub fn write_text(&amp;mut self, text: &amp;str) {
+        self.emit(text, false);
+    }
+
+    pub fn flush(&amp;mut self) {
+        if self.failed {
+            return;
+        }
+        if self.writer.flush().is_err() {
+            self.fail();
+        }
+    }
+
+    fn emit(&amp;mut self, text: &amp;str, terminate: bool) {
+        if self.failed {
+            return;
+        }
+        let mut wrote = self.writer.write_all(text.as_bytes());
+        if wrote.is_ok() &amp;&amp; terminate {
+            wrote = self.writer.write_all(b"\n");
+        }
+        if wrote.is_err() {
+            self.fail();
+        }
+    }
+
+    /// Spec section 6: flush what is buffered, then write one notice, then discard everything after.
+    fn fail(&amp;mut self) {
+        self.failed = true;
+        let _ = self.writer.flush();
+        let _ = writeln!(std::io::stderr(), "output failed");
+    }
+}
+
+impl Output for StdoutSink {
+    fn output(&amp;mut self, text: &amp;str) {
+        self.emit(text, true);
+    }
+}
+
+impl Drop for StdoutSink {
+    fn drop(&amp;mut self) {
+        if !self.failed &amp;&amp; self.writer.flush().is_err() {
+            self.failed = true;
+            let _ = writeln!(std::io::stderr(), "output failed");
+        }
+        SINK_TAKEN.with(|taken| taken.set(false));
+    }
+}</code></pre>
+      <t-b>
+        <code>Drop</code> repeats the failure handling rather than calling <code>fail</code>,
+        because <code>fail</code> flushes first and the flush is what has just been attempted. The
+        duplication is four lines and the alternative is a flush of a buffer that was reported
+        unwritable one statement earlier.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>7. &nbsp;Prompt Records</h3>
+      <t-b>
+        This page carries none. Page_Structure.md &sect;8 assigns it
+        <code>Prompts_Spec_Rust_TextFinder_Output.md</code> and its <code>Fix</code> companion, and
+        neither was written: the Output specification was produced in the same turn as the other
+        four documents, recorded at the project level. Three audit items reach this component - the
+        missing <code>flush</code>, the unspecified failing flush in <code>Drop</code>, and the
+        second sink nothing prevented - and all three sit on the
+        <a target="_blank" href="Spec_Driven_Design_Rust_Process.html">Process page</a>.
+      </t-b>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#sink">the sink</a></menu-elem>
+        <menu-elem class="secElem"><a href="#nomode">no stream mode</a></menu-elem>
+        <menu-elem class="secElem"><a href="#onesink">one sink</a></menu-elem>
+        <menu-elem class="secElem"><a href="#errors">error handling</a></menu-elem>
+        <menu-elem class="secElem"><a href="#buffering">buffering</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenRustPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 5, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

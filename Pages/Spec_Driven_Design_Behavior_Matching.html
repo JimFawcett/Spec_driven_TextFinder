@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Behavior_Matching.html - Behavior thread, page 3
+-->
+<head>
+  <title>Spec-Driven Behavior: Matching and Output</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Behavior_Matching.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../README.md">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Behavior: Matching and Output</h2>
+        <h4 class="indent" id="subtitle">one compilation, three terminators, four block forms, and the case that reads nothing</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Dirnav.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers what happens once a file is admitted - how it is split, how it is
+          matched, and what the block that results looks like.
+          <ul>
+            <li>
+              The expression compiles once per invocation, before traversal, so a malformed
+              pattern is refused before any file is opened.
+            </li>
+            <li>
+              A line is bounded by LF, CRLF, or bare CR, and an unterminated final line is a line.
+              Splitting happens before matching, which is why <code>.</code>, <code>^</code>, and
+              <code>$</code> agree across the four engines.
+            </li>
+            <li>
+              A match is one occurrence anywhere in the line. TextFinder asks the engine one
+              question and uses one bit of the answer, so greediness and capture groups are
+              unobservable.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The specification names one regex engine per language, and the Contracts page covers
+            where the four agree. The expression must not be empty; the default <code>.</code> is the
+            way to match every line. Line numbers count every line, matching or not, so a number
+            reported under <code>/n</code> is the number an editor shows, and a line holding several
+            occurrences of the pattern still produces one detail line.
+          </t-b>
+          <t-b>
+            <code>/n</code> and <code>/L</code> give four block forms: a detail line carrying the line
+            number, the line text, both joined by a spaced hyphen, or no detail line at all. With
+            neither switch set, the path line says everything the block can say, so TextFinder stops
+            evaluating a file at its first match. Emission is incremental: TextFinder writes each
+            block line and each announcement as it deals with the entry, and buffers nothing to the end
+            of a file, a directory, or the run.
+          </t-b>
+          <t-b>
+            The form with no detail lines, combined with the default expression, needs no file
+            content at all.
+            TextFinder reports every selected file of non-zero size without opening it, and only the
+            size test, which reads metadata, still applies. The specification names the two costs it
+            accepts for that speed rather than claiming there are none: a file the content tests
+            would have rejected, a binary file among them, is reported, and so is a file whose lines
+            are all empty.
+          </t-b>
+          <t-b>
+            Every traversing run ends with a summary line counting what it reached, and no switch
+            suppresses it. The line separates an empty result from a search that reached nothing, and
+            in the no-content case its file count includes zero-length files that produced neither a
+            block nor an announcement.
+          </t-b>
+          <t-b>
+            The page closes with a rule that binds the implementation rather than describing the
+            platform: every line on stdout ends in a single LF on every platform. Three of the four
+            target runtimes translate line endings by default or by idiom, so each implementation
+            must prevent that translation. The rule governs stdout alone and leaves the stderr
+            terminator to the runtime and platform.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Behavior_Matching.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Behavior: Matching and Output</h2>
+<p><code>Spec_Driven_Design_Behavior_Matching.html</code> cites one file. <code>Spec_driven_TextFinder/</code> is the highest directory holding it.</p>
+<p>The page cites sections of <code>Spec_TextFinder.md</code> by number and never spells the file name.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+└── Spec_TextFinder.md
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="compile"></a>
+      <h3>1. &nbsp;One Compilation per Invocation</h3>
+      <t-b>
+        Each implementation compiles the <code>/r</code> expression exactly once per invocation and
+        reuses the compiled engine for every line of every file across every root path (&sect;3.3).
+        A build that compiled per file would do the same work once per candidate rather than once,
+        and the requirement exists to rule that out.
+      </t-b>
+      <t-b>
+        The rule has a structural consequence every implementation shares: compilation happens
+        before traversal begins, so a malformed expression is refused before any file is opened.
+        &sect;5.2 gives that its own diagnostic, <code>invalid regex for switch: /r</code>, and
+        exit code 1. A run with a bad pattern reads no files at all.
+      </t-b>
+      <t-b>
+        &sect;6.1 names the engine per language rather than leaving it to the implementation -
+        <code>std::regex</code> with <code>std::regex::ECMAScript</code> for C++, the
+        <code>regex</code> crate for Rust, <code>System.Text.RegularExpressions.Regex</code> for
+        C#, and the <code>re</code> module for Python. What those four agree on, and what a pattern
+        outside the agreement costs, is on the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Contracts.html">Contracts page</a>.
+      </t-b>
+      <t-b>
+        The expression must not be empty. The default <code>.</code> is the way to match every
+        line, and <code>/r ""</code> draws <code>empty expression for switch: /r</code> rather than
+        matching everything.
+      </t-b>
+
+      <a id="lines"></a>
+      <h3>2. &nbsp;Lines and Their Terminators</h3>
+      <t-b>
+        A line is a maximal run of characters bounded by a line terminator. Three terminators are
+        recognized, which covers the Windows, Linux, and macOS conventions:
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:12rem;" />
+          <col style="width:18rem;" />
+          <col style="width:26rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Terminator</th>
+          <th class="darkItem">Bytes</th>
+          <th class="darkItem">Convention</th>
+        </tr>
+        <tr>
+          <td class="lightItem">LF</td>
+          <td class="lightItem">U+000A</td>
+          <td class="lightItem">Linux, macOS</td>
+        </tr>
+        <tr>
+          <td class="lightItem">CRLF</td>
+          <td class="lightItem">U+000D U+000A</td>
+          <td class="lightItem">Windows</td>
+        </tr>
+        <tr>
+          <td class="lightItem">bare CR</td>
+          <td class="lightItem">U+000D</td>
+          <td class="lightItem">classic Mac OS</td>
+        </tr>
+      </table>
+      <t-b>
+        If the final line of a file lacks a terminator, it is treated as a line all the same. Line
+        numbers count every line, including the ones that do not match, so a number reported under
+        <code>/n</code> is the number an editor shows.
+      </t-b>
+      <t-b>
+        Splitting happens before matching, and that ordering does more work than it appears to.
+        &sect;6.1 leans on it: <code>.</code>, <code>^</code>, and <code>$</code> agree across the
+        four engines because a line holds no terminator by the time the engine sees it, so the
+        engines' differing treatment of a terminator inside the subject never arises.
+      </t-b>
+
+      <a id="anywhere"></a>
+      <h3>3. &nbsp;The Anywhere-in-the-Line Match</h3>
+      <t-b>
+        The expression signifies a match by finding at least one occurrence anywhere within the
+        line. It is not anchored, and a pattern that should be anchored says so with
+        <code>^</code> or <code>$</code>.
+      </t-b>
+      <t-b>
+        TextFinder asks the engine one question and uses one bit of the answer. Under
+        <code>/L</code> it reports the whole line, never a match position, a matched substring, or
+        a capture group. Greediness, alternation preference, and capture-group numbering are
+        therefore unobservable, which is the ground &sect;6.1 stands on when it claims the four
+        engines differ on nothing TextFinder observes so long as the pattern is one they all
+        accept.
+      </t-b>
+      <t-b>
+        One consequence shows up in the output. A line holding three occurrences of the pattern
+        produces one detail line, not three: &sect;3.4 says one detail line is emitted for every
+        matching line, however many occurrences that line holds.
+      </t-b>
+
+      <a id="forms"></a>
+      <h3>4. &nbsp;Block Forms and Their Gating</h3>
+      <t-b>
+        <code>/n</code> and <code>/L</code> select the fields a detail line carries, and their four
+        combinations give four block forms. Both default to <code>false</code>.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:6rem;" />
+          <col style="width:6rem;" />
+          <col style="width:20rem;" />
+          <col style="width:24rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">/n</th>
+          <th class="darkItem">/L</th>
+          <th class="darkItem">Detail line carries</th>
+          <th class="darkItem">Detail lines per block</th>
+        </tr>
+        <tr>
+          <td class="lightItem">false</td>
+          <td class="lightItem">false</td>
+          <td class="lightItem">nothing - the block has none</td>
+          <td class="lightItem">0; the path line says everything</td>
+        </tr>
+        <tr>
+          <td class="lightItem">true</td>
+          <td class="lightItem">false</td>
+          <td class="lightItem">the line number, after its indent</td>
+          <td class="lightItem">one per matching line</td>
+        </tr>
+        <tr>
+          <td class="lightItem">false</td>
+          <td class="lightItem">true</td>
+          <td class="lightItem">the line text, after its indent</td>
+          <td class="lightItem">one per matching line</td>
+        </tr>
+        <tr>
+          <td class="lightItem">true</td>
+          <td class="lightItem">true</td>
+          <td class="lightItem">number, <code>&nbsp;-&nbsp;</code>, text</td>
+          <td class="lightItem">one per matching line</td>
+        </tr>
+      </table>
+      <t-b>
+        The three-character separator <code>&nbsp;-&nbsp;</code> appears only when both fields are
+        present. Each detail line is indented exactly two spaces, and the indent is fixed in
+        &sect;3.4 rather than left to the implementation, because a comparison of two runs would
+        otherwise diff on whitespace.
+      </t-b>
+      <t-b>
+        The first row is the interesting one. With no detail lines, a block's path line says
+        everything the block can say, so one block is emitted per matching file and evaluation of
+        that file stops at its first match. A 4,000-line file whose second line matches costs two
+        lines of evaluation, though the admission tests of &sect;3.3 have already read all of it.
+      </t-b>
+      <t-b>
+        Emission is incremental. A block's path line is written the moment that file's first match
+        is found, ahead of the detail line for that same match, and each further detail line as its
+        own line is evaluated. Nothing is buffered to the end of a file, a directory, or the run.
+        Announcements go out the same way, at the point TextFinder deals with the entry they name,
+        so none waits on the directory holding it to finish.
+      </t-b>
+      <t-b>
+        The gating interacts with <code>/h</code> exactly once. A file that matched is never
+        announced, its block already naming it, so a file announcement reports only a file that
+        produced no block. Under the default <code>/h true</code> the output holds blocks and error
+        announcements; under <code>/h false</code> every examined file appears exactly once, as
+        either a block or an announcement.
+      </t-b>
+
+      <a id="nocontent"></a>
+      <h3>5. &nbsp;The No-Content Case and Its Two Costs</h3>
+      <t-b>
+        One state needs no file content at all. When the expression is the default <code>.</code>
+        and <code>/n</code> and <code>/L</code> are both <code>false</code> - the state any command
+        line reaches that overrides none of the three - a block carries only its path line and a
+        single match settles it. TextFinder reports every selected file of non-zero size without
+        opening it.
+      </t-b>
+      <t-b>
+        The size test still applies, since it reads only filesystem metadata, but the NUL and UTF-8
+        tests do not. No file is opened, so no file announcement arises: not <code>searched</code>,
+        which reports a file that was read and matched nothing, and not <code>skipped</code>, which
+        reports one a content test rejected. Every selected file matches, so every one produces a
+        block instead. A selected file of zero size produces neither a block nor an announcement,
+        having no line to match.
+      </t-b>
+      <t-b>
+        &sect;3.3 names the two costs it accepts for the speed this buys:
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li>A file the content tests would have rejected, a binary file among them, is
+            reported.</li>
+          <li>So is a file whose lines are all empty, which <code>.</code> would not in fact have
+            matched.</li>
+        </ol>
+      </t-b>
+      <t-b>
+        Invocation 2 of the C++ demonstration shows the case at the scale of the project tree. It
+        uses the default expression, and in the capture dated 2026-10-09 it reports 75 path lines,
+        one per selected non-empty file, followed by its run summary, and it opens none of them.
+      </t-b>
+      <t-b>
+        The error announcements still work in this case, because they rest on metadata too: a file
+        above the size limit draws <code>too large</code>, and one whose metadata cannot be read
+        draws <code>cannot open</code>.
+      </t-b>
+
+      <a id="summary"></a>
+      <h3>6. &nbsp;The Line That Closes a Run</h3>
+      <t-b>
+        A run that traversed writes one more line after its last block or announcement, and
+        &sect;3.6 fixes its text:
+      </t-b>
+<pre><code class="language-text">accessed &lt;fileCount&gt; files, &lt;dirCount&gt; directories</code></pre>
+      <t-b>
+        It counts what the run reached rather than what it found, so it is not a record of matching
+        and nothing in &sect;3.4 governs it. It names no path, which is why none of this page's
+        rendering and gating rules reach it: <code>/h</code> leaves it in place, no switch
+        suppresses it, and the two-level block form does not apply to a line that belongs to no
+        file. The
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Overview.html">Overview page</a>
+        states what each count includes.
+      </t-b>
+      <t-b>
+        Two of this page's cases meet it in a way worth naming. The no-content case of &sect;5 opens
+        no file, yet every file it selects is counted, so a run under the default expression reports
+        a file count equal to the number of selected files whose size it read - including the
+        zero-length ones that produced no block at all. And a run whose expression matched nothing
+        still writes the line, so an empty result is now distinguishable from a search that never
+        reached a file: the first ends <code>accessed 40 files, 7 directories</code>, the second
+        <code>accessed 0 files, 0 directories</code>.
+      </t-b>
+      <t-b>
+        The counts move with the tree, which is why every demonstration capture in this project
+        states the date it was taken.
+      </t-b>
+
+      <a id="terminator"></a>
+      <h3>7. &nbsp;The LF Terminator</h3>
+      <t-b>
+        Every line of a block, every announcement, and the run summary of &sect;3.6 is terminated by
+        a single LF on every platform. An implementation must prevent its runtime from translating that terminator to
+        CRLF, or the same tree would yield byte-different output on Windows and POSIX and the
+        comparison of &sect;6 would hold only within a platform.
+      </t-b>
+      <t-b>
+        The rule binds the implementation rather than describing the platform, and that phrasing is
+        deliberate: three of the four target runtimes translate by default or by idiom. C#'s
+        <code>Console.WriteLine</code> uses <code>Environment.NewLine</code>; the C runtime behind
+        C++'s <code>std::cout</code> translates on Windows unless the descriptor is put into binary
+        mode. The rule lived in the C++ output specification for several turns, where it bound one
+        language, and was moved to the parent for exactly the C# reason.
+      </t-b>
+      <t-b>
+        The rule governs stdout alone. What terminator an implementation writes to stderr is
+        whatever its runtime and platform produce, and the specification does not fix it. The
+        reasoning is stated: comparing one implementation against another means comparing stdout,
+        a run that writes to stderr has written a usage diagnostic and traversed nothing, so it
+        has no search output to compare, and holding its stderr to the byte would test the platform
+        rather than the implementation.
+      </t-b>
+      <t-b>
+        One boundary case follows from the binary-mode requirement and caught the C++
+        implementation. Text the binary writes itself - help and the option listing - reaches the
+        same stdout, so it must be written after the output component has configured the stream,
+        not before. The C++ Entry specification states that as a step ordering with the reason
+        attached, and the integration suite tests it: "help text carries LF only, being written
+        after the sink configures stdout."
+      </t-b>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#compile">one compilation</a></menu-elem>
+        <menu-elem class="secElem"><a href="#lines">lines</a></menu-elem>
+        <menu-elem class="secElem"><a href="#anywhere">anywhere</a></menu-elem>
+        <menu-elem class="secElem"><a href="#forms">block forms</a></menu-elem>
+        <menu-elem class="secElem"><a href="#nocontent">no-content case</a></menu-elem>
+        <menu-elem class="secElem"><a href="#summary">run summary</a></menu-elem>
+        <menu-elem class="secElem"><a href="#terminator">LF terminator</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenBehaviorPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 3, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

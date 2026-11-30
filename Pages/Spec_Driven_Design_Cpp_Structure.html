@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Cpp_Structure.html - C++ thread, page 1
+-->
+<head>
+  <title>Spec-Driven C++: Structure</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Cpp_Structure.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/15/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Cpp_Spec_driven_TextFinder">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven C++: Structure</h2>
+        <h4 class="indent" id="subtitle">three libraries, one binary, a chain rather than a star</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Structure.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>Cpp_TextFinder_Structure.md</code>, which fixes the components,
+          the dependency direction, and the build.
+          <ul>
+            <li>
+              Three modules and one translation unit - Cmdline, Dirnav, Output, and the Entry
+              binary that wires them together and owns the skip list.
+            </li>
+            <li>
+              The libraries form a chain rather than a star, and the direction is what lets
+              Dirnav be tested against a <code>Recorder</code> instead of a real sink.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            Constitution rule 1 names structure documents, alongside specifications, as
+            authoritative for code. That lets this document declare an interface rather than only
+            describe a layout.
+          </t-b>
+          <t-b>
+            In the chain, Dirnav imports Cmdline for the parsed commands, and Output imports Dirnav
+            for the base class it derives from. Only the binary imports Output, and it supplies the
+            concrete sink to Dirnav as a template argument. The document stated no inter-library
+            dependencies until the cross-document review flagged the omission.
+          </t-b>
+          <t-b>
+            The one interface the document declares is the seam between traversal and the sink.
+            <ul class="tight">
+              <li>An abstract <code>Output</code> base class, which Dirnav binds through a template
+                parameter rather than a base-class pointer.</li>
+              <li>A concept constraint on that parameter makes the base class the requirement, and
+                the template parameter makes the call direct.</li>
+              <li>The document records the rejected alternative, a type-erased wrapper, as viable and
+                not adopted, so a later reader knows the choice was a choice.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            Later decisions settled the details of that declaration. The structure review turned a
+            first-draft <code>std::String&amp;</code> into <code>const std::string&amp;</code>, and
+            the parameter name <code>match_str</code> became <code>text</code> once the Output
+            specification showed that announcements flow through the same function.
+          </t-b>
+          <t-b>
+            The three libraries are C++23 modules, and every component, the binary included, uses
+            <code>import std;</code>.
+            <ul class="tight">
+              <li>A trimming pass found the language level and toolchain floors repeated in three
+                component specifications and left them in the structure document alone.</li>
+              <li>The CMake opt-in for <code>import std;</code> is the fragile part of the build: its
+                value is a version-specific token, and a CMake release that withdraws it will need
+                that line updated.</li>
+              <li>Modules caused the build's only real failure: helpers that a class template calls
+                need module linkage, not internal linkage.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            The page closes with the structure document, the top-level build file, and the two
+            conversations that produced the document.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Cpp_Structure.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven C++: Structure</h2>
+<p><code>Spec_Driven_Design_Cpp_Structure.html</code> cites 17 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Spec_TextFinder.md
+└── Cpp_Spec_driven_TextFinder/
+    ├── Cpp_TextFinder_Structure.md
+    ├── Prompts_Cpp_TextFinder_Structure.md
+    ├── Prompts_Fix_Cpp_TextFinder_Structure.md
+    ├── Cpp_Spec_driven_Cmdline/
+    │   ├── CMakeLists.txt
+    │   ├── Spec_Cpp_TextFinder_Cmdline.md
+    │   └── src/
+    │       ├── Cpp_TextFinder_Cmdline_TestDriver.cpp
+    │       ├── Cpp_TextFinder_Cmdline_UnitTest.ixx
+    │       └── Cpp_TextFinder_Cmdline.ixx
+    ├── Cpp_Spec_driven_Dirnav/
+    │   └── Spec_Cpp_TextFinder_Dirnav.md
+    ├── Cpp_Spec_driven_Output/
+    │   └── Spec_Cpp_TextFinder_Output.md
+    ├── Cpp_Spec_driven_TextFinder_Entry/
+    │   └── Spec_Cpp_TextFinder_Entry.md
+    └── src/
+        ├── Cpp_TextFinder_Demo_Driver.cpp
+        ├── Cpp_TextFinder_Demo.ixx
+        ├── Cpp_TextFinder_IntegrationTest_Driver.cpp
+        └── Cpp_TextFinder_IntegrationTest.ixx
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="components"></a>
+      <h3>1. &nbsp;Three Libraries and One Binary</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Structure.md</code> fixes the components, the dependency direction,
+        and the build. It is one of the two file patterns Constitution.md rule 1 names as
+        authoritative for code, which is what lets it declare an interface rather than only
+        describe a layout.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:20rem;" />
+          <col style="width:8rem;" />
+          <col style="width:28rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Component</th>
+          <th class="darkItem">Kind</th>
+          <th class="darkItem">Responsibility</th>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Cpp_TextFinder_Cmdline</code></td>
+          <td class="lightItem">module</td>
+          <td class="lightItem">Parses <code>argc</code>/<code>argv</code> into <code>ProgramCommands</code>. Opens no stream, touches no filesystem</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Cpp_TextFinder_Dirnav</code></td>
+          <td class="lightItem">module</td>
+          <td class="lightItem">Walks, reads, matches, formats. The only component that touches file contents. Compiles the expression once per run</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Cpp_TextFinder_Output</code></td>
+          <td class="lightItem">module</td>
+          <td class="lightItem">Writes each string to stdout as one line. Absorbs every write failure</td>
+        </tr>
+        <tr>
+          <td class="lightItem"><code>Cpp_TextFinder_Entry</code></td>
+          <td class="lightItem">translation unit</td>
+          <td class="lightItem">Produces the executable <code>Cpp_TextFinder</code>. Owns the skip list and wires the three together</td>
+        </tr>
+      </table>
+      <t-b>
+        Each library's CMake target name matches its component name. The binary project is
+        <code>Cpp_TextFinder_Entry</code> and the executable it produces is
+        <code>Cpp_TextFinder</code> - two names for two things, settled by decision after a review
+        asked which the one name meant.
+      </t-b>
+      <t-b>
+        The division matches the boundaries the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Overview.html">Behavior thread</a>
+        uses, and that is not a coincidence: those pages are organized by this pipeline because
+        every implementation planned so far divides the work the same way.
+      </t-b>
+
+      <a id="chain"></a>
+      <h3>2. &nbsp;Dependency Direction</h3>
+      <t-b>
+        The binary imports all three libraries. The libraries themselves form a chain rather than a
+        star.
+      </t-b>
+<pre><code class="language-text">Cpp_TextFinder_Cmdline
+        ^
+        | import (ProgramCommands)
+        |
+Cpp_TextFinder_Dirnav
+        ^
+        | import (Output base class)
+        |
+Cpp_TextFinder_Output
+        ^
+        | import (all three)
+        |
+Cpp_TextFinder_Entry  --->  Cpp_TextFinder.exe</code></pre>
+      <t-b>
+        <code>Cpp_TextFinder_Dirnav</code> imports <code>Cpp_TextFinder_Cmdline</code> for
+        <code>ProgramCommands</code>, and <code>Cpp_TextFinder_Output</code> imports
+        <code>Cpp_TextFinder_Dirnav</code> for the <code>Output</code> base class it derives from.
+        Nothing imports <code>Cpp_TextFinder_Output</code> but the binary, which supplies it as the
+        template argument that binds <code>Cpp_TextFinder_Dirnav</code> to a concrete sink.
+      </t-b>
+      <t-b>
+        The direction is what keeps <code>Cpp_TextFinder_Dirnav</code> testable without a real
+        sink. Its unit suite supplies its own <code>Recorder : public Output</code>, which
+        satisfies the same constraint the real sink does and also demonstrates that the class
+        template binds to any <code>Output</code>.
+      </t-b>
+      <t-b>
+        The chain was not recorded at first. The structure document named the three libraries and
+        the binary but stated no inter-library dependencies, and the cross-document review listed
+        that as a minor item. It also carried a stale claim that the parsed commands control
+        <code>Cpp_TextFinder_Output</code>, true of an earlier design in which the sink took
+        formatting information and false once Dirnav had all the formatting.
+      </t-b>
+
+      <a id="output"></a>
+      <h3>3. &nbsp;The Output Base Class and the Template Parameter</h3>
+      <t-b>
+        The structure document declares one interface, and it is the seam between traversal and
+        the sink:
+      </t-b>
+<pre><code class="language-cpp">class Output {
+public:
+    virtual ~Output() = default;
+    virtual void output(const std::string&amp; text) = 0;
+};</code></pre>
+      <t-b>
+        <code>Cpp_TextFinder_Dirnav</code> binds to a concrete <code>Output</code> through a
+        template parameter rather than through the base-class pointer. Both mechanisms are present
+        at once: the concept constraint <code>std::derived_from&lt;Out, Output&gt;</code> makes the
+        base class the requirement, and the template parameter makes the call direct.
+      </t-b>
+      <t-b>
+        Five review items shaped that declaration. The parameter was <code>std::String&amp;</code>
+        in the first draft - a capital S the reply flagged and preserved verbatim pending
+        confirmation, since a specification is not the place to silently correct the author. It
+        became <code>const std::string&amp;</code> by decision. "Abstract type" became an abstract
+        base class rather than a concept or a type-erased wrapper, also by decision. And the
+        parameter name was <code>match_str</code> until the Output specification pointed out that
+        announcements flow through the same function, which made the name wrong; it is
+        <code>text</code> now.
+      </t-b>
+      <t-b>
+        The rejected alternative is recorded in the document rather than forgotten: a type-erased
+        wrapper, a value type holding a small polymorphic model, decouples callers from
+        inheritance and is named as viable and not adopted. A structure document that records the
+        road not taken tells the next reader that the choice was a choice.
+      </t-b>
+
+      <a id="build"></a>
+      <h3>4. &nbsp;Modules and the Build</h3>
+      <t-b>
+        The three libraries are C++ modules. <code>Cpp_TextFinder_Entry</code> remains a
+        conventional translation unit, since a binary exports nothing and gains nothing from being
+        one.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>C++23, CMake.</strong> The structure document holds the language level and
+            the toolchain floors once, and each component's Build section reads "Per
+            Cpp_TextFinder_Structure.md" and names only its own target. That consolidation was a
+            trimming decision: the floors had appeared verbatim in three component specifications,
+            making any change a four-place edit.</li>
+          <li><strong><code>import std;</code> for the standard library</strong>, in every
+            component including the binary.</li>
+          <li><strong>Toolchain minimums:</strong> GCC 14+, Clang 17+, or MSVC 19.36+ (Visual
+            Studio 2022 17.6+), with CMake 3.28+ for module support. The checked-in build was
+            produced with MSVC and the Ninja generator.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Five <code>CMakeLists.txt</code> files carry it: one per component declaring its target
+        with a <code>FILE_SET CXX_MODULES</code>, and a top-level one setting the standard,
+        <code>CMAKE_CXX_MODULE_STD</code>, and the experimental <code>import std</code> opt-in.
+        Building is three lines from the C++ project directory.
+      </t-b>
+<pre><code class="language-bash">cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+build\Cpp_Spec_driven_TextFinder_Entry\Cpp_TextFinder.exe -H true</code></pre>
+      <t-b>
+        The opt-in line is the fragile part of the build and the source says so. CMake gates
+        <code>import std;</code> behind <code>CMAKE_EXPERIMENTAL_CXX_IMPORT_STD</code>, whose value
+        is a version-specific UUID that CMake neither prints nor documents; a CMake release that
+        withdraws the token will need that line updated.
+      </t-b>
+      <t-b>
+        One structural consequence of modules is worth naming, because it produced the build's only
+        real failure. Helpers inside a module interface that a class template calls must be visible
+        to the translation unit that instantiates the template. An anonymous namespace gives them
+        internal linkage and the link fails; non-exported <code>inline</code> functions at module
+        scope give module linkage plus emission in the instantiating unit, and the link succeeds.
+        The <a target="_blank" href="Spec_Driven_Design_Cpp_Dirnav.html">Dirnav page</a> covers it
+        where the code shows it.
+      </t-b>
+
+      <a id="source"></a>
+      <h3>5. &nbsp;Source</h3>
+      <t-b>
+        The structure document in full, then the top-level build definition. The document is 38
+        lines and fixes everything above; the <code>CMakeLists.txt</code> adds the two test and
+        demonstration targets that drive the assembled executable, which is why they sit at the top
+        level rather than in a component directory.
+      </t-b>
+      <h5 class="indent">Cpp_TextFinder_Structure.md</h5>
+<div class="mdview">
+<h2>Cpp_TextFinder — Project Structure</h2>
+<p>The Cpp_TextFinder project comprises three libraries and one binary. The binary imports all three. The libraries themselves form a chain: <code>Cpp_TextFinder_Dirnav</code> imports <code>Cpp_TextFinder_Cmdline</code> for the program-command struct, and <code>Cpp_TextFinder_Output</code> imports <code>Cpp_TextFinder_Dirnav</code> for the <code>Output</code> base class. Nothing imports <code>Cpp_TextFinder_Output</code> but the binary.</p>
+<h3>Libraries</h3>
+<ul>
+<li><strong>Cpp_TextFinder_Cmdline</strong> — parses the command line into a <code>struct</code> of program commands that control the behavior of <code>Cpp_TextFinder_Dirnav</code>. Specified in <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a>.</li>
+<li><strong>Cpp_TextFinder_Dirnav</strong> — directory navigation. Reads file contents, runs regex matching, and formats matches into a string with fields joined by <code>-</code> (space-hyphen-space, per Spec_TextFinder.md §3.4) before emitting them. Creates the regex state machine once per run, not once per file. Defines the abstract base class:<pre><code class="language-cpp">class Output {
+public:
+    virtual ~Output() = default;
+    virtual void output(const std::string&amp; text) = 0;
+};
+</code></pre>
+<code>Cpp_TextFinder_Dirnav</code> binds to a concrete <code>Output</code> via a template parameter. Specified in <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Dirnav/Spec_Cpp_TextFinder_Dirnav.md" target="_blank">Spec_Cpp_TextFinder_Dirnav.md</a>.</li>
+<li><strong>Cpp_TextFinder_Output</strong> — implements <code>Output::output(...)</code> according to its specification, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Output/Spec_Cpp_TextFinder_Output.md" target="_blank">Spec_Cpp_TextFinder_Output.md</a>. Handles output errors internally.</li>
+</ul>
+<p>Each library's CMake target name matches its component name above.</p>
+<h3>Binary</h3>
+<ul>
+<li><strong>Cpp_TextFinder_Entry</strong> — binary project name; produces the executable <code>Cpp_TextFinder</code>. Imports the three libraries above. Specified in <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>.</li>
+<li>Owns the skip list and passes it to <code>Cpp_TextFinder_Dirnav</code> for use during traversal.</li>
+<li>On execution, the binary command line is parsed into a program-command struct using <code>Cpp_TextFinder_Cmdline</code>.</li>
+<li>An instance of <code>Cpp_TextFinder_Output</code> is created and bound to a <code>Cpp_TextFinder_Dirnav</code> instance via a template parameter.</li>
+<li>The <code>Cpp_TextFinder_Dirnav</code> instance is started at each of the specified (possibly default) root paths in turn and performs a DFS for regex matches on files in each directory tree.</li>
+</ul>
+<h3>Build</h3>
+<ul>
+<li>Language: C++23. Build system: CMake. These apply to every target below, and each component's <code>Spec_*.md</code> names only its own target.</li>
+<li>C++ Modules used for <code>Cpp_TextFinder_Cmdline</code>, <code>Cpp_TextFinder_Dirnav</code>, and <code>Cpp_TextFinder_Output</code>, and for the standard library (<code>import std;</code>). <code>Cpp_TextFinder_Entry</code> remains a conventional translation unit.</li>
+<li>Toolchain minimums for C++ Modules with <code>import std;</code>: GCC 14+, Clang 17+, or MSVC 19.36+ (Visual Studio 2022 17.6+). CMake 3.28+ recommended for module support.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>This forms a data pipeline architecture that emits an output immediately following evaluation of a regex match.</li>
+<li>The abstract base class <code>Output</code> is the current design choice. A type-erased wrapper (a value-type holding a small polymorphic model) is a viable alternative that decouples callers from inheritance; it is not adopted here.</li>
+</ul>
+</div>
+      <h5 class="indent">CMakeLists.txt (top level)</h5>
+<pre><code class="language-cmake">cmake_minimum_required(VERSION 3.28)
+
+# Opt in to CMake's `import std` support, which is still experimental.
+set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "a9e1cf81-9932-4810-974b-6eccaf14e457")
+
+project(Cpp_TextFinder LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_MODULE_STD ON)
+
+enable_testing()
+
+add_subdirectory(Cpp_Spec_driven_Cmdline)
+add_subdirectory(Cpp_Spec_driven_Dirnav)
+add_subdirectory(Cpp_Spec_driven_Output)
+add_subdirectory(Cpp_Spec_driven_TextFinder_Entry)
+
+# Integration tests drive the assembled executable, so they cover Cpp_TextFinder_Entry too.
+add_library(Cpp_TextFinder_IntegrationTest)
+
+target_sources(Cpp_TextFinder_IntegrationTest
+  PUBLIC
+    FILE_SET CXX_MODULES FILES
+      src/Cpp_TextFinder_IntegrationTest.ixx
+)
+
+target_compile_features(Cpp_TextFinder_IntegrationTest PUBLIC cxx_std_23)
+
+add_executable(Cpp_TextFinder_IntegrationTest_Driver src/Cpp_TextFinder_IntegrationTest_Driver.cpp)
+target_link_libraries(Cpp_TextFinder_IntegrationTest_Driver PRIVATE Cpp_TextFinder_IntegrationTest)
+target_compile_definitions(Cpp_TextFinder_IntegrationTest_Driver
+  PRIVATE TEXTFINDER_EXE="$&lt;TARGET_FILE:Cpp_TextFinder&gt;")
+add_dependencies(Cpp_TextFinder_IntegrationTest_Driver Cpp_TextFinder)
+
+add_test(NAME IntegrationTest COMMAND Cpp_TextFinder_IntegrationTest_Driver)
+
+# The demonstration searches this project's own tree, rooted one level up at Spec_driven_TextFinder.
+get_filename_component(DEMO_ROOT_PATH "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+
+add_library(Cpp_TextFinder_Demo)
+
+target_sources(Cpp_TextFinder_Demo
+  PUBLIC
+    FILE_SET CXX_MODULES FILES
+      src/Cpp_TextFinder_Demo.ixx
+)
+
+target_compile_features(Cpp_TextFinder_Demo PUBLIC cxx_std_23)
+
+add_executable(Cpp_TextFinder_Demo_Driver src/Cpp_TextFinder_Demo_Driver.cpp)
+target_link_libraries(Cpp_TextFinder_Demo_Driver PRIVATE Cpp_TextFinder_Demo)
+target_compile_definitions(Cpp_TextFinder_Demo_Driver
+  PRIVATE
+    TEXTFINDER_EXE="$&lt;TARGET_FILE:Cpp_TextFinder&gt;"
+    DEMO_ROOT="${DEMO_ROOT_PATH}")
+add_dependencies(Cpp_TextFinder_Demo_Driver Cpp_TextFinder)</code></pre>
+      <h5 class="indent">Cpp_Spec_driven_Cmdline/CMakeLists.txt</h5>
+<pre><code class="language-cmake">add_library(Cpp_TextFinder_Cmdline)
+
+target_sources(Cpp_TextFinder_Cmdline
+  PUBLIC
+    FILE_SET CXX_MODULES FILES
+      src/Cpp_TextFinder_Cmdline.ixx
+)
+
+target_compile_features(Cpp_TextFinder_Cmdline PUBLIC cxx_std_23)
+
+add_library(Cpp_TextFinder_Cmdline_UnitTest)
+
+target_sources(Cpp_TextFinder_Cmdline_UnitTest
+  PUBLIC
+    FILE_SET CXX_MODULES FILES
+      src/Cpp_TextFinder_Cmdline_UnitTest.ixx
+)
+
+target_link_libraries(Cpp_TextFinder_Cmdline_UnitTest PUBLIC Cpp_TextFinder_Cmdline)
+target_compile_features(Cpp_TextFinder_Cmdline_UnitTest PUBLIC cxx_std_23)
+
+add_executable(Cpp_TextFinder_Cmdline_TestDriver src/Cpp_TextFinder_Cmdline_TestDriver.cpp)
+target_link_libraries(Cpp_TextFinder_Cmdline_TestDriver PRIVATE Cpp_TextFinder_Cmdline_UnitTest)
+
+add_test(NAME Cmdline_UnitTest COMMAND Cpp_TextFinder_Cmdline_TestDriver)</code></pre>
+      <t-b>
+        The component file above is the pattern all three libraries follow: the library target, a
+        <code>*_UnitTest</code> module library beside it, a <code>*_TestDriver</code> executable
+        that runs it, and one <code>add_test</code>. The
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Testing.html">Testing page</a> covers what
+        those targets do.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>6. &nbsp;Prompt Records</h3>
+      <t-b>
+        The two conversations that produced the structure document. The first builds it up over
+        seven turns from a one-line prompt; the second holds the 12-item review, the 12 decisions,
+        and the Constitution amendment that made a structure document authoritative for code.
+      </t-b>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Cpp_TextFinder_Structure.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Cpp_Structure Development</h2>
+<p>This file records the prompts and replies exchanged while drafting <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>create a subdirectory &quot;Cpp_Spec_driven_TextFinder</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created the <a href="../Cpp_Spec_driven_TextFinder" target="_blank">Cpp_Spec_driven_TextFinder/</a> subdirectory under <code>Spec_driven_TextFinder/</code>.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<blockquote>
+<p>In that directory create a file Cpp_Structure.md that defines the structure of the Cpp_TextFinder project as containing libraries: Cpp_Cmdline, Cpp_Dirnav, and Cpp_Output.  It also contains binary project Cpp_TextFinder_Entry</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a> with two sections:</p>
+<ul>
+<li><strong>Libraries</strong> — <code>Cpp_Cmdline</code>, <code>Cpp_Dirnav</code>, <code>Cpp_Output</code> listed with brief placeholder descriptions (command-line parsing, directory navigation, output formatting).</li>
+<li><strong>Binary</strong> — <code>Cpp_TextFinder_Entry</code> as the entry point that links the three libraries.</li>
+</ul>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>The binary imports the three libraries.  The Cpp_Cmdline library parses the command line into commands that control how the Cpp_Dirnav and Cpp_Output libraries behave. The Cpp_Dirnav library defines an abstract type &quot;Output&quot; that defines a function void output(std::String&amp; match_str).  The Cpp_Output library implements the function according to its specification, Spec_Cpp_Output.md.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Rewrote <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a> with fuller library responsibilities:</p>
+<ul>
+<li><code>Cpp_Cmdline</code> — parses the command line into commands that control <code>Cpp_Dirnav</code> and <code>Cpp_Output</code>.</li>
+<li><code>Cpp_Dirnav</code> — defines an abstract type <code>Output</code> with a single function <code>void output(std::String&amp; match_str);</code> (fenced C++ block).</li>
+<li><code>Cpp_Output</code> — implements <code>Output::output(...)</code> per its spec <a href="../Cpp_Spec_driven_TextFinder/Spec_Cpp_Output.md" target="_blank">Spec_Cpp_Output.md</a>.</li>
+<li>Binary now stated to import the three libraries.</li>
+</ul>
+<p>Flagged that the user's wording <code>std::String</code> (capital S) differs from the standard C++ <code>std::string</code>. Preserved verbatim pending confirmation.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>Add to the Binary section at its end the list items: &quot;On execution the binary command line is parsed into program commands using Cpp_Cmdline.  An instance of Cpp_Output is created and bound to a Cpp_Dirnav instance using the output function.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Appended two bullet items to the Binary section describing runtime behavior: command-line parsing via <code>Cpp_Cmdline</code>, and instantiation of <code>Cpp_Output</code> bound to a <code>Cpp_Dirnav</code> instance via the <code>output</code> function.</p>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>add a final note: This builds a data pipeline architecture that emits an output immediately following evaluation of a regex match</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added a <code>## Note</code> section at the end of <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a> stating that the design forms a data pipeline that emits output immediately after each regex match evaluation.</p>
+<hr>
+<h3>Turn 6</h3>
+<h4>User</h4>
+<blockquote>
+<p>add one more element to the Binary section list: The Cpp_Dirnav instance is started at specified (possibly default) path and does a DFS for regex matches on directory tree files</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added a third runtime bullet to the Binary section: the <code>Cpp_Dirnav</code> instance starts at the specified (possibly default) path and performs a depth-first search for regex matches over files in the directory tree.</p>
+<hr>
+<h3>Turn 7</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Cpp_Structure.md that includes the prompts and replies concerning the Cpp_Structure.md file</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Cpp_Spec_driven_TextFinder/Prompts_Cpp_TextFinder_Structure.md" target="_blank">Prompts_Cpp_TextFinder_Structure.md</a>, summarizing each prompt and reply that shaped <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a>. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Fix_Cpp_TextFinder_Structure.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Cpp_Structure Refinement</h2>
+<p>This file records the prompts and replies exchanged while refining <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a> after its initial draft. Turns 1–7 (initial creation and early edits) are recorded in <a href="../Cpp_Spec_driven_TextFinder/Prompts_Cpp_TextFinder_Structure.md" target="_blank">Prompts_Cpp_TextFinder_Structure.md</a>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>are there any ambiguities or improvements needed for Cpp_Structure.md</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Reviewed <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a> and listed twelve items across four groups, without editing. Awaited user decisions.</p>
+<p><strong>Interface signature:</strong></p>
+<ol>
+<li><code>std::String</code> (capital S) — non-standard; should be <code>std::string</code>.</li>
+<li>Parameter <code>std::String&amp;</code> is non-const; suggested <code>const std::string&amp;</code>.</li>
+<li>What does <code>match_str</code> contain — the fully formatted <code>path:line:text</code>, or just the matched text?</li>
+<li>Return type <code>void</code> — no path for output-error signaling. Intentional?</li>
+<li>&quot;Abstract type <code>Output</code>&quot; is ambiguous — abstract base class, <code>concept</code>, or type-erased wrapper?</li>
+</ol>
+<p><strong>Binding mechanism:</strong></p>
+<ol start="6">
+<li>&quot;Bound to a <code>Cpp_Dirnav</code> instance using the <code>output</code> function&quot; — how? Constructor argument, setter, template parameter?</li>
+</ol>
+<p><strong>Responsibility gaps:</strong></p>
+<ol start="7">
+<li>Ownership of regex matching — Cpp_Dirnav or a separate matcher?</li>
+<li>File I/O ownership — silent.</li>
+<li>Skip list, extension filter, recursion toggle — ownership silent.</li>
+<li>Shape of the &quot;commands&quot; produced by <code>Cpp_Cmdline</code> — silent.</li>
+</ol>
+<p><strong>Naming / scope:</strong></p>
+<ol start="11">
+<li><code>Cpp_TextFinder_Entry</code> — project name, executable name, or both?</li>
+<li>Build system, header layout, static-vs-shared libs — silent.</li>
+</ol>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<p>Provided decisions on all twelve items:</p>
+<blockquote>
+<ol>
+<li>fix case</li>
+<li>make const</li>
+<li>formatting is applied by Cpp_Dirnav</li>
+<li>error handling will be handled by Cpp_Output for this design</li>
+<li>use abstract base class with virtual function for this design.  Should add note in doc file that type erased wrapper is an alternative</li>
+<li>use template parameter</li>
+<li>Cpp_Dirnav owns matching.  It should create the regex state machine only once per run, not for each file.</li>
+<li>Cpp_Dirnav reads file contents</li>
+<li>Cpp_TextFinder_Entry owns the skip list. Cpp_Dirnav uses to navigate</li>
+<li>use struct</li>
+<li>binary project name.  Use Cpp_TextFinder for executable name</li>
+<li>I want to use C++23 with CMake using C++ Modules for each of the non-entry parts and for the std::library</li>
+</ol>
+</blockquote>
+<h4>Assistant</h4>
+<p>Rewrote <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_Structure.md</a> applying all twelve decisions:</p>
+<ul>
+<li>Fixed <code>std::String</code> to <code>std::string</code>; parameter is now <code>const std::string&amp;</code>.</li>
+<li>Cpp_Dirnav now stated to format matches into grep-style <code>path:line:text</code> before emitting.</li>
+<li>Cpp_Output stated to handle output errors internally.</li>
+<li>Replaced &quot;abstract type&quot; with an abstract base class declaration (virtual destructor, pure virtual <code>output</code>).</li>
+<li>Cpp_Dirnav binds to a concrete <code>Output</code> via a template parameter.</li>
+<li>Cpp_Dirnav creates the regex state machine once per run and reads file contents.</li>
+<li>Cpp_Cmdline emits a <code>struct</code> of program commands.</li>
+<li>Cpp_TextFinder_Entry owns the skip list and passes it to Cpp_Dirnav.</li>
+<li><code>Cpp_TextFinder_Entry</code> is the project name; produced executable is <code>Cpp_TextFinder</code>.</li>
+<li>New <strong>Build</strong> section: C++23, CMake, C++ Modules for <code>Cpp_Cmdline</code>, <code>Cpp_Dirnav</code>, <code>Cpp_Output</code>, and the standard library (<code>import std;</code>); <code>Cpp_TextFinder_Entry</code> remains a conventional translation unit.</li>
+<li>New <strong>Notes</strong> entry recording that a type-erased wrapper is an alternative to the ABC and is not adopted here.</li>
+</ul>
+<p>Flagged that the Constitution restricted code generation to <code>Spec*.md</code> files, but the rewritten <code>Cpp_Structure.md</code> now contains an interface declaration. Offered three ways to reconcile: treat structure as honorary spec, rename the file, or move the class into a Spec file.</p>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>all the specification parts belong in Spec*.md files but the interface declaration is definately part of the project's structure. My thought was to have the Spec*.md read Cpp_Structure.  But I am concerned that this may make the token count larger than needed.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Proposed three options ranked by token cost:</p>
+<ul>
+<li><strong>Option A</strong> — amend the Constitution: change &quot;must derive from <code>Spec*.md</code> files&quot; to &quot;must derive from <code>Spec*.md</code> and <code>*Structure.md</code> files.&quot; One-line edit; no duplication; no cross-references.</li>
+<li><strong>Option B</strong> — move interfaces into Spec files (e.g., a new <code>Spec_Cpp_Dirnav.md</code> for the <code>Output</code> ABC); <code>Cpp_Structure.md</code> retains only project layout.</li>
+<li><strong>Option C</strong> — Spec files add a boilerplate line referencing <code>Cpp_Structure.md</code> for interface definitions.</li>
+</ul>
+<p>Recommended Option A as the smallest, cleanest change.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>use Option A</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Amended <a href="../Constitution.md" target="_blank">Constitution.md</a>:</p>
+<ul>
+<li>Rule 1 now cites both <code>Spec*.md</code> and <code>*Structure.md</code> files as authoritative code-derivation sources, extended to any subdirectory (so <code>Cpp_Structure.md</code> and future <code>Spec_Cpp_Output.md</code> both qualify).</li>
+<li>Rule 1 now reads &quot;change the spec or structure first&quot; rather than &quot;change the spec first.&quot;</li>
+<li>Ambiguity Note updated to cover both file kinds.</li>
+</ul>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Fix_Cpp_Structure.md with all the prompts and replies not already recorded</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Cpp_Spec_driven_TextFinder/Prompts_Fix_Cpp_TextFinder_Structure.md" target="_blank">Prompts_Fix_Cpp_TextFinder_Structure.md</a>, summarizing the review, twelve decisions, the token-scope discussion, and the Constitution amendment that followed. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#components">components</a></menu-elem>
+        <menu-elem class="secElem"><a href="#chain">the chain</a></menu-elem>
+        <menu-elem class="secElem"><a href="#output">Output seam</a></menu-elem>
+        <menu-elem class="secElem"><a href="#build">modules and build</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenCppPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 1, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

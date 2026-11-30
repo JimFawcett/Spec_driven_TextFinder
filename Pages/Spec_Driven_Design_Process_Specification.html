@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Process_Specification.html - Process thread, page 2
+-->
+<head>
+  <title>Spec-Driven Process: Writing the Project Specification</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Process_Specification.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/15/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../README.md">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven Process: Writing the Project Specification</h2>
+        <h4 class="indent" id="subtitle">how Spec_TextFinder.md reached its form, and what makes it testable</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_Overview.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page documents <code>Spec_TextFinder.md</code>, the language-neutral specification
+          every implementation derives from. It covers how the document reached its form, not
+          what it requires.
+          <ul>
+            <li>
+              The first draft answered an eleven-sentence prompt and guessed at four open points.
+              Each guess was flagged rather than buried, and three were later overridden.
+            </li>
+            <li>
+              Three kinds of turn moved it since - prompted additions, review passes that
+              returned ambiguities instead of edits, and rules promoted up out of a language spec.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The Behavior thread covers what the specification requires. This page follows the
+            turns that shaped it. One prompt about directories to skip produced the skip list, its
+            default names, and a function that extends it. Two review passes returned ambiguities
+            rather than edits - an 18-item review of this document, and a later 15-item pass across
+            all five specifications - and the user answered each item by item. Ten of thirteen
+            items from a review of the C++ traversal specification moved up into this one, because each
+            changes what a user sees and so binds all four implementations.
+          </t-b>
+          <t-b>
+            The document aims to be checked by test rather than by reading, and four properties do
+            most of that work.
+            <ul class="tight">
+              <li>Requirements are stated over what a test sees from outside the process: stdout,
+                stderr, an exit code.</li>
+              <li>Quantities appear as numbers, so each one is a test case rather than a judgment
+                call.</li>
+              <li>Fixed text is quoted in full rather than described, so two implementations cannot
+                drift apart in wording they were handed.</li>
+              <li>The document names the costs it accepts, including what the design gives up for
+                speed and for filesystem ordering.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            The record shows the document tightening and, twice, retreating. A rule that made the
+            usage diagnostics identical across implementations promised more than the project could
+            check, since the document leaves the stderr line terminator to the platform. The
+            specification now binds the diagnostics' shape, destination, exit code, and what each
+            refusal leaves on stdout, and leaves the wording to each implementation. An earlier rule required sorted sibling order, and
+            it gave way when the user asked that traversal visit entries in the order the standard
+            library presents them.
+          </t-b>
+          <t-b>
+            The page closes with the two conversations behind the first draft and the 18-item
+            review. Neither covers the later passes or the rules promoted from the C++ specification.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Spec_TextFinder.md</summary>
+<div class="mdview">
+<h2>Spec_TextFinder — TextFinder Specification</h2>
+<h3>1. Purpose</h3>
+<p>TextFinder is a command-line utility that traverses a directory tree — recursively by default — examining file contents for matches to a user-supplied regular expression. Every match is written to stdout.</p>
+<h3>2. Scope</h3>
+<p>This document specifies behavior common to all TextFinder implementations. Each lives in its own <code>&lt;Lang&gt;_Spec_driven_TextFinder/</code> folder holding a <code>&lt;Lang&gt;_TextFinder_Structure.md</code> and one subfolder per component, and refines this document without redefining it. <a href="../Cpp_Spec_driven_TextFinder" target="_blank">Cpp_Spec_driven_TextFinder/</a> is the first; Rust, C#, and Python follow.</p>
+<p>What this document fixes is what a user sees on stdout: the blocks and announcements of §3.4, the run summary of §3.6, the help text of §5.1, the option listing of §5.3, and the exit codes. Everything else is a component specification's to settle in its own language's idiom and to that language's needs — the argument vector's type and encoding (§4), the signature of the skip-list extension point (§3.5), the wording of any text written to stderr (§5.2), and the standard-library facilities each rule is implemented with. One internal division runs the other way: §3.6 fixes which component holds the run counts, for every implementation alike, because a count kept in a different place in each one would be a count the four could not be held to agree on. A detail fixed in a component specification is a fact about that implementation rather than a departure from this document, and an implementation whose idiom reads badly under a rule written here should say so in its own specification rather than follow the rule into awkward code.</p>
+<p>Higher-level principles that constrain every implementation are recorded in <a href="../Constitution.md" target="_blank">Constitution.md</a> in this folder.</p>
+<h3>3. Functional Requirements</h3>
+<h4>3.1 Input</h4>
+<p>TextFinder accepts a sequence of switch/value pairs, defined in §5 and parsed per §4. Every switch has a default, so any partial command line resolves to a full option set.</p>
+<p>A command line bearing no switch at all names no work. TextFinder writes the resolved option listing of §5.3 to stdout, exits 0, and traverses nothing, so that a user who types the bare executable name learns the settings a real invocation would start from instead of waiting on a search of the current tree.</p>
+<h4>3.2 Traversal</h4>
+<p>Starting at the root path, TextFinder visits every subdirectory and every file that passes the active filters. Recursion is controlled by /s (see §5) and is enabled by default; when /s is set to <code>false</code>, TextFinder searches the files directly within the root path but descends into none of its subdirectories. When the root path resolves to a regular file rather than a directory, TextFinder searches that single file; when it resolves to anything else, it is not searched and is reported per §3.4.</p>
+<p>Symbolic links are never opened. One met during traversal is passed over silently, since TextFinder makes no attempt to open it. A root path that is a symbolic link is reported per §3.4, because the user named it explicitly and it will not be searched.</p>
+<p>Traversal is depth-first: on reaching a directory that is not pruned, TextFinder descends into it and completes its subtree before returning to the next entry of the parent. Within a directory, entries are visited in the order the platform's directory-reading facility presents them, files and directories interleaved rather than grouped — a directory is descended at the point it is reached in that order.</p>
+<p>Two requirements fix that order, and §6's comparison of one implementation against another rests on both. An implementation enumerates a directory through the facility its platform provides — <code>readdir</code> on POSIX, <code>FindFirstFileW</code> and <code>FindNextFileW</code> on Windows, or whatever its own standard library wraps around them — and it does not substitute a facility that imposes an order of its own. It then visits entries in the order that facility yields: it does not sort them, and it does not group files ahead of directories or the reverse. Collecting a directory's entries before visiting any of them is permitted, since it changes no order; reordering them is not. The visit order is therefore the filesystem's own, and it is the same order in every implementation; §6 records what that leaves guaranteed and what it does not.</p>
+<p>TextFinder maintains a skip list of directory names that are never entered during traversal. When a directory whose name appears in the skip list is encountered, its entire subtree is pruned. The default skip list holds directories that typically contain version-control metadata or intermediate build output:</p>
+<pre><code class="language-text">archive, .git, .svn, .hg, build, out, target, bin, obj, __pycache__, node_modules
+</code></pre>
+<p>The skip list is extended at build time, by the function described in §3.5. No command-line switch and no configuration file extends it.</p>
+<p>A skip-list entry is compared against the directory's basename — the final component of its path — and matches when the two strings are equal. Matching is case-sensitive on POSIX systems and case-insensitive on Windows, following the filesystem conventions of each platform. The skip list applies to directory names only; file-name filtering by extension is controlled by /p (see §5).</p>
+<p>The skip list governs directories met during traversal, never a root path the user supplied on /P. A root whose basename appears in the skip list is traversed like any other root, for the reason a root that is a symbolic link is announced rather than passed over: the user named it explicitly, and returning nothing without a word would leave that unexplained. Pruning resumes immediately below the root, so a <code>build</code> directory found beneath a root named <code>build</code> is pruned as usual.</p>
+<h4>3.3 Matching</h4>
+<p>Each candidate file is tested before it is searched. Its size, taken from the filesystem, must not exceed 10 MB (10,485,760 bytes); a file above the limit is never read. A file within the limit is read in full — so that one failing a later test is skipped entirely rather than searched in part — and is admitted only if its content holds no NUL byte and is valid UTF-8. The NUL test is the binary-file test of §7; UTF-8 validity alone does not serve, because a UTF-16 file of ASCII text is valid UTF-8. A leading UTF-8 BOM is consumed and does not belong to the first line. A file that fails any test is not searched and is reported per §3.4.</p>
+<p>TextFinder evaluates the regular expression against each line of an admitted file.</p>
+<p>One case needs no file content at all. When the expression is the default <code>.</code>, and /n and /L are both <code>false</code> — the state any command line reaches that overrides none of the three — a block carries only its path line and a single match settles it, so TextFinder reports every selected file of non-zero size without opening it. The size test still applies, reading only filesystem metadata, but the NUL and UTF-8 tests do not.</p>
+<p>No file is opened in this case, so no file announcement of §3.4 arises — neither <code>searched</code> nor <code>skipped</code>, since every selected file matches and produces a block instead. A selected file of zero size produces neither a block nor an announcement. Two consequences are accepted for the speed this buys: a file those tests would have rejected, a binary file among them, is reported; and so is a file whose lines are all empty, which <code>.</code> would not in fact have matched.</p>
+<p>A line is a maximal run of characters bounded by a line terminator. The recognized terminators are LF (U+000A), CRLF (U+000D U+000A), and bare CR (U+000D); this covers Windows, Linux, and macOS conventions. If the final line of a file lacks a terminator, it is nevertheless treated as a line.</p>
+<p>The regular expression is compiled by the engine §6.1 names for the implementation's language. Each implementation compiles the expression exactly once per invocation and reuses the compiled engine for every line evaluated. §6.1 fixes the pattern syntax every named engine accepts alike and states what a pattern outside that syntax costs.</p>
+<p>The expression signifies a match by finding at least one occurrence anywhere within the line.</p>
+<h4>3.4 Output</h4>
+<p>Matches are written to stdout as blocks, one block per matching file. A block opens with a line naming the file and continues with a detail line for each matching line, when /n or /L asks for one:</p>
+<pre><code class="language-text">&lt;path&gt;
+  &lt;lineNumber&gt; - &lt;matchedLine&gt;
+  &lt;lineNumber&gt; - &lt;matchedLine&gt;
+</code></pre>
+<p>The first line of a block is <code>&lt;path&gt;</code> alone, with nothing before or after it. Each detail line is indented exactly two spaces and carries the fields /n and /L select, joined by the three-character separator <code>-</code> (space, hyphen, space) when both are present.</p>
+<p>The <code>&lt;lineNumber&gt;</code> field appears only when /n is <code>true</code>; the <code>&lt;matchedLine&gt;</code> field only when /L is <code>true</code>. With /n <code>true</code> and /L <code>false</code> a detail line carries the number alone after its indent; with /L <code>true</code> and /n <code>false</code>, the line text alone.</p>
+<p>When both are <code>false</code> — their defaults — a block has no detail lines. Its path line then says everything the block can say, so one block is emitted per matching file and evaluation of that file stops at its first match. When either is <code>true</code>, one detail line is emitted for every matching line, however many occurrences that line holds.</p>
+<p>The two-level form exists to write a path once and once only. A file's path is emitted on its block's first line, whatever the number of its matches, and nothing below repeats it. No announcement below names a file that produced a block, so within a single root no path is ever written twice.</p>
+<p><code>&lt;path&gt;</code> is the path by which the file was reached: it begins with the root path currently being traversed — the /P occurrence whose subtree holds the file, not the first /P given — and continues with the entry names descended through to reach it. The root's own text is part of <code>&lt;path&gt;</code>, so a root of <code>src</code> yields <code>src/foo.cpp</code> rather than <code>foo.cpp</code>, and two roots holding files of the same name yield blocks that differ. A root of <code>.</code> is the one exception: it contributes no leading <code>./</code>. Every <code>&lt;path&gt;</code> is rendered with <code>/</code> separators on every platform.</p>
+<p>Blocks are emitted as they occur — a block's path line is written the moment that file's first match is found, and each detail line as its own line is evaluated, before the next line is evaluated. Blocks therefore appear in the depth-first traversal order of §3.2, and detail lines within a block in line order; §6 records how far that order is reproducible. Nothing is buffered to the end of a file, a directory, or the run.</p>
+<p>Besides blocks, TextFinder announces the files and directories that produced no block, through the same destination. An announcement is emitted as TextFinder deals with the entry it names, before moving on to the next one; none is held back until the directory holding it is finished, nor until the run is. Each announcement is a fixed form followed by a path rendered as above, and falls into one of two kinds.</p>
+<p><strong>File announcements</strong> report a file that was examined and yielded no match. They are emitted only when /h is <code>false</code>; under the default <code>true</code> such a file contributes nothing at all. A file that matched is never announced — its block already names it.</p>
+<table>
+<thead>
+<tr>
+<th>Announcement</th>
+<th>Emitted when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>searched &lt;path&gt;</code></td>
+<td>a file was admitted by §3.3, read, searched, and matched nothing</td>
+</tr>
+<tr>
+<td><code>skipped &lt;path&gt;</code></td>
+<td>a file was rejected by the NUL or UTF-8 test of §3.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Error announcements</strong> report work TextFinder was asked to do and could not. They are emitted whatever /h says:</p>
+<table>
+<thead>
+<tr>
+<th>Announcement</th>
+<th>Emitted when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>too large &lt;path&gt;</code></td>
+<td>a file exceeded the size limit of §3.3</td>
+</tr>
+<tr>
+<td><code>cannot open &lt;path&gt;</code></td>
+<td>a file, directory, or root path could not be opened, is a symbolic link named as a root, is neither a regular file nor a directory, or carries a name the implementation cannot render as text</td>
+</tr>
+</tbody>
+</table>
+<p>A name that cannot be rendered as text is one the filesystem admits and the implementation's string type cannot carry. Which names those are follows from that string type and from the platform's own naming rules, so each language-specific Spec_*.md names them for its own implementation; what this document fixes is what happens when one is met. Such a file is not searched. Its <code>cannot open</code> announcement names it with U+FFFD REPLACEMENT CHARACTER substituted for each unit that will not render, since an announcement that named nothing would leave the user with no way to find the file. Two costs follow, and this specification accepts both: the path reported is not the path on disk, and the set of names that reach this case is not the same in all four implementations, so §6's match set agrees only over trees whose names every implementation can carry.</p>
+<p>Rendering a name is not permitted to end the run. Where an implementation's conversion reports failure by throwing, or by any other means that would propagate out of the walk, it is contained where it arises: the entry draws the announcement above, and traversal continues with the next entry. One unrenderable name costs one file, never the remainder of the search, and a run that meets one still exits 0 — an error announcement does not change the exit code.</p>
+<p>Every file TextFinder examines therefore contributes at most one of two things, never both: a block if it matched, a file announcement if it did not. Under the default /h <code>true</code> the output holds blocks and error announcements, and a file that matched nothing is silent. Under /h <code>false</code> every examined file appears exactly once. Under the default regex every file matches, so /h hides nothing there, and the no-content case of §3.3 reaches that state without opening a file — its block is the path line alone.</p>
+<p>Blocks and announcements are not the whole of what a traversing run writes. After the last root path is finished, TextFinder closes its output with the run summary of §3.6, which counts the files and directories the run reached and names none of them.</p>
+<p>Every line of a block, every announcement, and the run summary of §3.6 is terminated by a single LF (U+000A) on every platform. An implementation must prevent its runtime from translating that terminator to CRLF, or the same tree would yield byte-different output on Windows and POSIX and the comparison of §6 would hold only within a platform.</p>
+<p>That rule governs stdout alone. What terminator an implementation writes to stderr is whatever its runtime and platform produce, and this specification does not fix it: a run that writes to stderr has written a usage diagnostic and traversed nothing, so it has no search output to compare, and holding its stderr to the byte would test the platform rather than the implementation.</p>
+<p>Usage diagnostics, whose shape §5.2 binds and whose wording each implementation owns, are written to stderr. The announcements above are routed through the output component, not to stderr, and nothing announced above affects the exit code.</p>
+<p>The process returns one of three exit codes. The values are fixed here, not left to the implementation, so that two implementations can be compared by exit code as well as by output:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Returned when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>The invocation succeeded. Whether matches were found, and whether any file or root path drew an error announcement, does not change this. /H returns 0 as well, per §5, as does the bare command line of §3.1.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The command line was invalid. TextFinder wrote the usage diagnostic §5.2 calls for, to stderr, and traversed nothing. An invalid /r writes the §5.3 listing to stdout ahead of that diagnostic, per §5.2; every other violation leaves stdout empty.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TextFinder could not start, for a reason that is not about what the user typed — a failure to initialize its output component, for instance. No usage diagnostic is written, and traversal does not begin.</td>
+</tr>
+</tbody>
+</table>
+<p>No other value is returned. Code 2 separates a failure of the program from a failure of the command line, so a test can tell the two apart; §5.2 binds the shape of a code-1 failure and requires it carry a usage line, where a code-2 failure carries none; the wording of both belongs to the implementation.</p>
+<h4>3.5 Skip-List Extension</h4>
+<p>The skip list of §3.2 is extended at build time, not at run time. Each implementation provides a function that adds a directory name to it:</p>
+<pre><code class="language-text">addSkipDirectory(name)
+</code></pre>
+<p>Every call is compiled into the program and takes effect before traversal begins; once traversal begins the list is fixed for the run. Calling addSkipDirectory extends the defaults defined in §3.2 rather than replacing them. Successive calls accumulate. Duplicate entries are ignored.</p>
+<p>Each language-specific Spec_*.md fixes the exact function name, parameter type, and return type in the idiom of the target language, and says whether the function is exported from a library or confined to the component that owns the list. Nothing here requires it to be callable from outside the program.</p>
+<p>A run-time mechanism — a configuration file read at startup, say — may be specified later. Until it is, a deployed build searches with the skip list compiled into it, and the user has no means of changing that.</p>
+<h4>3.6 Run Summary</h4>
+<p>A run that traverses closes its output with a count of what it reached. After the last root path is finished and before the process exits, TextFinder writes one line to stdout, through the same output component the announcements of §3.4 go through:</p>
+<pre><code class="language-text">accessed &lt;fileCount&gt; files, &lt;dirCount&gt; directories
+</code></pre>
+<p>That line is the last thing stdout carries. The form is fixed here, since two implementations free to word it differently could not be compared line-for-line under §6. Both numbers are written in decimal with no grouping separator, and neither noun is inflected: a run that reached one file writes <code>1 files</code>. Inflecting would put a plural rule in four implementations to disagree over, and the cost of not inflecting — one line that reads badly in a case a real search rarely reaches — is accepted instead.</p>
+<p>/h does not suppress the summary. It is neither a block nor an announcement: it names no path and reports no entry, so nothing in §3.4 governs it, and /h, which hides only files that matched nothing, leaves it in place. No switch suppresses it.</p>
+<p><strong>What is counted.</strong> A file counts when TextFinder examines it — when it passed the /p filter of §5 and TextFinder went on to take its size from the filesystem. Every file that reached selection and then produced a block, a file announcement, or an error announcement therefore counts, and so does every selected file in the no-content case of §3.3, though that case opens none of them; a selected file of zero size counts there too, though it produces neither a block nor an announcement. A root path that resolved to a regular file and was searched per §3.2 counts as a file.</p>
+<p>Three things are not counted, each refused before selection. A file the /p list excluded is not counted, TextFinder having learned its name and nothing more; nor is a symbolic link, which §3.2 passes over without opening; nor is any file beneath a pruned directory, which traversal never reaches. Two entries that draw a <code>cannot open</code> announcement are not counted either, for the same reason: one whose name will not render, which §3.4 announces whatever /p holds, and one that is neither a regular file nor a directory. The count is therefore of files put to the tests of §3.3, not of announcements written.</p>
+<p>A directory counts when TextFinder reads its entries or tries to — each root path that resolved to a directory, and each directory descended into per §3.2. A directory whose basename the skip list of §3.2 holds is not counted, pruning meaning it was never entered. A directory that drew a <code>cannot open</code> announcement is counted, because the attempt was made and these are counts of work attempted rather than of work that succeeded. Under /s <code>false</code> the root counts and nothing below it does.</p>
+<p>The counts are of the whole run rather than of one root. They are written once, after the last root, and an entry reached under two /P roots counts once for each, since it was reached twice and each visit did its own work.</p>
+<p><strong>Which component owns the counts.</strong> This one internal division is fixed here rather than left to each component specification, so that all four implementations count in the same place and a count that disagrees is a defect rather than a difference of design. The traversal component holds the two counts as state of the value the entry binary starts at each root, and it increments them as it makes the selection decisions above — no other component sees the entries, so no other component can count them. The counts are never reset between roots, which is what makes them counts of the run. The traversal component also owns the summary's text, as it already owns the text of blocks and announcements, and writes it through the same output component. The entry binary decides when: after the last root is finished it calls the traversal component once, with no argument, to write the summary. Only the entry binary knows which root was the last, and this leaves it one call to make and the traversal component no notion of a run boundary to keep.</p>
+<p>Each language-specific specification fixes the name, parameter list, and return type of that call and of any accessor it exposes, in the idiom of its own language, as §3.5 already does for <code>addSkipDirectory</code>. What it may not do is move the counting to another component.</p>
+<p><strong>When it is written.</strong> Every run that begins traversal writes the summary, and no other run does. The bare command line of §3.1 traverses nothing and writes the §5.3 listing alone; /H prints help and traverses nothing; a code-1 usage diagnostic and a code-2 startup failure both precede traversal. None of those four emits it. A run that begins traversal writes it whatever the traversal found, so a search that matched nothing still reports what it reached, and a run whose one root is a symbolic link writes <code>accessed 0 files, 0 directories</code> beneath that root's <code>cannot open</code> announcement.</p>
+<h3>4. Command-Line Syntax</h3>
+<p>Every switch is a single case-sensitive letter, introduced by either <code>/</code> or <code>-</code>. The two introducer forms are equivalent:</p>
+<pre><code class="language-text">/P        -P
+</code></pre>
+<p>Every switch takes exactly one argument, supplied as the next whitespace-separated token on the command line. There are no bare flags. Boolean switches accept the literal values <code>true</code> or <code>false</code>; boolean values are matched case-insensitively, so <code>TRUE</code>, <code>True</code>, and <code>true</code> are equivalent, as are <code>FALSE</code>, <code>False</code>, and <code>false</code>:</p>
+<pre><code class="language-text">/s true        -s False
+</code></pre>
+<p>Arguments containing whitespace or commas must be double-quoted. The calling shell removes the quotes before TextFinder sees its argv; TextFinder performs no quote processing of its own:</p>
+<pre><code class="language-text">/p &quot;cpp, rs, h&quot;        /r &quot;int\s+main&quot;        /P &quot;src/foo bar&quot;
+</code></pre>
+<p>Because switches are case-sensitive, <code>/h</code> and <code>/H</code> denote different commands.</p>
+<p>A command line that violates these rules causes TextFinder to write the corresponding usage diagnostic from §5.2 to stderr and exit with a non-zero code, without traversing.</p>
+<p>When a switch other than /P appears more than once on the command line, the last occurrence wins; earlier occurrences are silently discarded.</p>
+<p>The form in which the program receives its arguments — the type of the argument vector, and the character encoding it carries — is a property of the language and its platform, not of this specification. Each language-specific Spec_*.md states the argument type its implementation takes and any encoding limit that follows from it; a limit stated there is a fact about that implementation rather than a departure from this document. Where two implementations differ in what an argument can hold, they differ in which command lines reach a search at all, and the consistency guarantee of §6 speaks only to the command lines both accept.</p>
+<h3>5. Defined Switches</h3>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Argument (default)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/P</td>
+<td>path (<code>.</code>)</td>
+<td>Root path for traversal. May be an absolute or a relative path. /P may be given more than once; each occurrence adds a root path, and the paths are traversed in the order given.</td>
+</tr>
+<tr>
+<td>/p</td>
+<td><code>&quot;ext, ext, ...&quot;</code> (<code>&quot;&quot;</code>)</td>
+<td>Comma-separated list of file extensions to search, quoted. The extension of a file is its last dot-suffix, a leading dot on the name notwithstanding: <code>.gitignore</code> has extension <code>gitignore</code>, so a dot-file is searched like any other and is excluded only by /p or by the skip list. Each item is trimmed of surrounding whitespace — space (U+0020), horizontal tab (U+0009), line feed (U+000A), vertical tab (U+000B), form feed (U+000C), and carriage return (U+000D), fixed here so that two implementations trim the same six characters — then loses one leading dot if present, so <code>cpp</code> and <code>.cpp</code> are equivalent, and is then trimmed a second time. The second trim is what keeps whitespace out of the result: without it <code>&quot;. cpp&quot;</code> normalizes to <code>&quot; cpp&quot;</code>, an extension no file can carry and one that puts a second space into the §5.3 listing line, which §5.3 otherwise keeps free of stray whitespace. Empty items are discarded, so <code>&quot;cpp,,rs&quot;</code> and <code>&quot;cpp, rs&quot;</code> name the same two extensions. Extensions compare case-sensitively on POSIX and case-insensitively on Windows, as skip-list entries do. When the resulting list is empty, every file is searched, including files with no extension. When it is non-empty, files with no extension are not searched.</td>
+</tr>
+<tr>
+<td>/r</td>
+<td>regex (<code>&quot;.&quot;</code>)</td>
+<td>Regular expression evaluated against each line. §6.1 names the engine that compiles it and fixes the syntax every engine accepts alike; the expression is compiled once per invocation. It must not be empty — the default <code>.</code> is the way to match every line.</td>
+</tr>
+<tr>
+<td>/s</td>
+<td><code>true</code> | <code>false</code> (<code>true</code>)</td>
+<td>Recursive search. When <code>false</code>, the files directly within the root path are searched but no subdirectory is entered.</td>
+</tr>
+<tr>
+<td>/h</td>
+<td><code>true</code> | <code>false</code> (<code>true</code>)</td>
+<td>Suppress the file announcements of §3.4, which report only files that matched nothing, leaving the blocks of matching files and the error announcements. When <code>false</code>, each file that was searched without matching or was skipped is announced, so that every examined file appears in the output exactly once. Announcements go through the implementation's output component, not to stderr.</td>
+</tr>
+<tr>
+<td>/v</td>
+<td><code>true</code> | <code>false</code> (<code>false</code>)</td>
+<td>When <code>true</code>, list the resolved option set at the top of output, in the form §5.3 fixes.</td>
+</tr>
+<tr>
+<td>/H</td>
+<td><code>true</code> | <code>false</code> (<code>false</code>)</td>
+<td>When <code>true</code>, print help text to stdout, exit with code 0, and do not traverse.</td>
+</tr>
+<tr>
+<td>/n</td>
+<td><code>true</code> | <code>false</code> (<code>false</code>)</td>
+<td>When <code>true</code>, give a block one detail line per matching line, carrying the 1-based line number.</td>
+</tr>
+<tr>
+<td>/L</td>
+<td><code>true</code> | <code>false</code> (<code>false</code>)</td>
+<td>When <code>true</code>, give a block one detail line per matching line, carrying that line's text.</td>
+</tr>
+</tbody>
+</table>
+<p>Omitting a switch is equivalent to supplying its default value. Language-specific specifications may extend this table but must not redefine any switch listed here.</p>
+<h4>5.1 Help Text</h4>
+<p>Every implementation prints exactly this text under /H, and its first line alone as the usage line that terminates a usage diagnostic. <code>&lt;executable&gt;</code> is the implementation's executable name — <code>Cpp_TextFinder</code> for the C++ implementation.</p>
+<p>Every line of it is terminated by the single LF (U+000A) §3.4 fixes for a block line, on every platform, and the text ends with one. The help text is written to stdout and §6 compares stdout byte for byte, so leaving its terminator to the platform would make the same implementation produce two different help texts and neither of them wrong. The usage line carries the same terminator into the usage diagnostic of §5.2, whose destination is stderr and whose terminators that section leaves to the implementation; an implementation that writes LF on stdout and something else on stderr is writing the same string two ways, which §5.2 permits and this document does not recommend.</p>
+<pre><code class="language-text">usage: &lt;executable&gt; [/P path] [/p &quot;ext, ext&quot;] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool]
+
+  /P  path (.)             root path for traversal; repeat to add more root paths
+  /p  &quot;ext, ext&quot; ()        comma-separated bare extensions to search; empty searches every file
+  /r  regex (.)            regular expression evaluated against each line
+  /s  true|false (true)    recurse into subdirectories
+  /h  true|false (true)    hide files that matched nothing; errors always appear
+  /v  true|false (false)   list the resolved option set before traversal
+  /H  true|false (false)   print this help and exit
+  /n  true|false (false)   add a detail line per match, carrying the line number
+  /L  true|false (false)   add a detail line per match, carrying the line text
+
+A matching file prints its path on one line; /n and /L add indented detail
+lines beneath it. A path is never printed twice. A search ends with a line
+counting the files and directories it reached.
+
+Switch introducers / and - are equivalent. Switch letters are case-sensitive,
+so /h and /H differ. Every switch takes exactly one argument; there are no bare
+flags. Arguments containing whitespace or commas must be quoted.
+
+Run with no switches at all to list the resolved options and exit without
+searching.
+</code></pre>
+<h4>5.2 Usage Diagnostics</h4>
+<p>A usage diagnostic reports a command line TextFinder will not act on. Every implementation writes it to stderr as a reason line from the table below, a newline, then the usage line of §5.1, and exits with code 1 per §3.4. <code>&lt;token&gt;</code> is the offending token and <code>&lt;switch&gt;</code> the switch, each reproduced exactly as typed, preserving the introducer.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Reason line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token in switch position has no <code>/</code> or <code>-</code> introducer</td>
+<td><code>not a switch: &lt;token&gt;</code></td>
+</tr>
+<tr>
+<td>Introducer-led token that is not a switch defined in §5</td>
+<td><code>unrecognized switch: &lt;token&gt;</code></td>
+</tr>
+<tr>
+<td>Switch is the last token, with no argument token following</td>
+<td><code>missing argument for switch: &lt;switch&gt;</code></td>
+</tr>
+<tr>
+<td>Boolean switch given a value other than <code>true</code> or <code>false</code></td>
+<td><code>invalid boolean for &lt;switch&gt;: &lt;token&gt;</code></td>
+</tr>
+<tr>
+<td>/P given an empty argument</td>
+<td><code>empty root path for switch: &lt;switch&gt;</code></td>
+</tr>
+<tr>
+<td>/r given an empty argument</td>
+<td><code>empty expression for switch: &lt;switch&gt;</code></td>
+</tr>
+<tr>
+<td>/r given an expression the regex engine will not compile</td>
+<td><code>invalid regex for switch: /r</code></td>
+</tr>
+</tbody>
+</table>
+<p>One diagnostic is preceded by output on stdout. A pattern the regex engine rejects is a pattern whose effect the user cannot see, so before writing <code>invalid regex for switch: /r</code> TextFinder writes the resolved option listing of §5.3 to stdout, whatever /v says — the listing's /r line carries the offending expression verbatim, which is the point of emitting it. Under /v <code>true</code> the listing has already been written and is not repeated. Every other row of the table leaves stdout empty.</p>
+<p>These reason lines are the wording this document supplies, and an implementation that adopts them unchanged is the expected case. They are not binding text: §2 leaves what reaches stderr to each language, so a component specification may fix different wording and then owns it. What this section binds is the shape every implementation shares — a reason line, a newline, the usage line of §5.1 — together with the destination, the exit code, and the stdout behavior of the invalid-regex row above. Two implementations therefore agree on which command lines they refuse and on what each refusal leaves on stdout, and may differ in how they say so.</p>
+<p>Failures that are not about what the user typed — a search that cannot initialize its output component, for instance — are not usage diagnostics at all. They carry no usage line, their text is specified per implementation, and their exit code is not, being the 2 that §3.4 fixes.</p>
+<h4>5.3 Resolved Option Listing</h4>
+<p>Every implementation writes the resolved option set before traversal begins, in three cases:</p>
+<ul>
+<li>under /v <code>true</code>, where it precedes the output it explains and traversal follows;</li>
+<li>on the bare command line of §3.1, where no output follows and the process exits 0;</li>
+<li>ahead of the invalid-regex diagnostic of §5.2, where no output follows and the process exits 1.</li>
+</ul>
+<p>The form is fixed here, since an implementation free to choose it would make the listing of two implementations uncomparable.</p>
+<p>The listing goes to stdout, one key/value pair per line, in the order the §5 table gives, each line formatted <code>&lt;switch&gt; &lt;value&gt;</code> with a single separating space and terminated by the single LF §3.4 fixes. Values render as follows:</p>
+<ul>
+<li>/P emits one line per root path, in traversal order.</li>
+<li>/p emits the normalized extension list — the bare extensions of §5, in the order they survived normalization — joined by <code>, </code>. An empty list emits <code>/p</code> alone, with no separating space and no trailing space, so that no line of the listing ends in whitespace.</li>
+<li>/r emits the expression text verbatim, as typed.</li>
+<li>Every boolean switch emits <code>true</code> or <code>false</code> in lower case.</li>
+</ul>
+<p>A command line of <code>-v true</code> alone therefore produces these nine lines. No line ends in whitespace, so a fixture holding this text survives an editor that strips it:</p>
+<pre><code class="language-text">/P .
+/p
+/r .
+/s true
+/h true
+/v true
+/H false
+/n false
+/L false
+</code></pre>
+<p>The /v line reads <code>true</code> only in the listing /v itself asked for. The other two cases list an option set in which /v was never set, and the line reads <code>false</code> there — a bare command line therefore emits the nine lines above with <code>/v false</code> in place of <code>/v true</code>.</p>
+<h4>5.4 Order of Resolution</h4>
+<p>Several rules above describe what a command line produces, and more than one can apply to a single command line. Where two apply, the order below decides, and it is fixed here rather than left to each implementation: two implementations free to order them differently would disagree on the exit code and on every byte of both streams for the command lines that reach more than one rule, which is the one outcome §6 exists to prevent.</p>
+<ol>
+<li><strong>A command line that violates §4 is refused before anything is written.</strong> Whatever else it carries, the diagnostic of §5.2 goes to stderr, stdout stays empty, and the process exits 1. Nothing below is reached.</li>
+<li><strong>/H is answered before the expression is compiled.</strong> <code>/H true</code> with an expression the engine would reject prints the help text of §5.1 and exits 0. The invalid-regex row of §5.2 is not reached, so stdout carries help and nothing else and stderr stays empty.</li>
+<li><strong>/H is answered before the /v listing is written.</strong> <code>/H true /v true</code> prints the help text alone. §5.3 has the /v listing precede &quot;the output it explains and traversal follows,&quot; and /H traverses nothing, so there is no output for it to explain.</li>
+<li><strong>The bare command line of §3.1 competes with neither.</strong> A command line bearing /H or /v is not bare, so its listing is reached only when no switch was given at all.</li>
+<li><strong>The expression is compiled after the /v listing is written.</strong> This is what lets §5.2 require the listing ahead of the invalid-regex diagnostic and §5.3 require it not be repeated: by the time the engine rejects the pattern, /v has already written the listing or has not asked for one.</li>
+</ol>
+<p>Every rule above precedes traversal, so none of them emits the run summary of §3.6, which §3.6 already confines to a run that traverses.</p>
+<p>This section settles an order the four implementations happened to agree on before it was written. It changes no implementation's behavior; it removes the freedom to change it.</p>
+<h3>6. Non-Functional Requirements</h3>
+<ul>
+<li>Portability: each implementation must run on Windows 10 and later, and on POSIX systems, Linux and macOS among them. No behavior this document fixes turns on a version newer than those, so none is required. Three rules governing stdout turn on which platform a run is on, and they are the only three: a directory's entries are visited in the order the platform's own enumeration facility yields them (§3.2); a skip-list entry compares against a directory basename case-sensitively on POSIX and case-insensitively on Windows (§3.2); and a /p extension compares against a file's extension the same way (§5). Everything else fixed here is the same on every platform named — the single LF terminating every line of stdout and the <code>/</code> separators of every rendered path (§3.4), the content admission tests and line-terminator recognition of §3.3, the extension normalization and its six trim characters of §5, the run summary of §3.6, and the exit codes of §3.4 — and that invariance is what the consistency bullet below rests on, a comparison of stdout bytes not surviving any of them varying. One thing outside stdout is left to vary: the terminator an implementation writes to stderr, which §3.4 declines to fix and the bullet below declines to compare. What varies by implementation rather than by platform goes to the language-specific specs per §2 — the argument vector's type and the encoding it carries (§4), the set of names the implementation's string type cannot render (§3.4), and the engine's reading of a pattern outside the portable subset (§6.1).</li>
+<li>Dependencies: implementations use only the standard library and, where necessary, packages from the language's supported package ecosystem for regex and filesystem access. No third-party TextFinder library is used.</li>
+<li>Consistency: for the same inputs, every implementation produces the same match set, emitted in depth-first traversal order and, within a file, in line order. Three scopes narrow that guarantee: §6.1 holds it to the patterns the four regex engines accept alike and states what a pattern outside them costs; §4 holds it to the command lines every implementation's argument vector can carry; and the filesystem order of the bullet above makes the total emission order reproducible only across runs over the same tree on the same platform and filesystem, where every implementation agrees and runs can be compared line-for-line. Elsewhere the match set still agrees but the order of matches from different directory entries may not. Four further things are fixed rather than left to the implementation, so that a comparison can rest on them: the two-level block form and its indent (§3.4), the exit code (§3.4), the form of the run summary (§3.6), and the form of the option listing (§5.3). The summary's two counts follow from selection rules this document fixes, so two implementations run over the same tree with the same command line report the same pair of numbers, and a disagreement there is a defect in one of them. The guarantee is over stdout: two implementations given the same command line write the same bytes there and return the same exit code, where what they write to stderr is each one's own per §2 and §5.2, so a test that compares two implementations compares stdout and the exit code and leaves stderr alone.</li>
+</ul>
+<h4>6.1 Regular-Expression Portability</h4>
+<p>No regex engine in common use spans these four languages, and no third-party engine gives one syntax across all four without violating the dependency rule above. Each implementation therefore uses the engine its own language uses, and that engine is named here rather than left to the implementation:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Engine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C++</td>
+<td><code>std::regex</code> constructed with <code>std::regex::ECMAScript</code></td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>the <code>regex</code> crate</td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>System.Text.RegularExpressions.Regex</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>the <code>re</code> module of the standard library</td>
+</tr>
+</tbody>
+</table>
+<p>A language-specific <code>Spec_*.md</code> names the engine assigned to it and no other. Substituting a different engine is a change to this table, not a local decision.</p>
+<p><strong>What the four engines agree on.</strong> TextFinder asks one question of a line: does the pattern occur anywhere in it (§3.3). Under /L it reports the whole line, never a match position, a matched substring, or a capture group. Greediness, alternation preference, and capture-group numbering are therefore unobservable, and the four engines differ on nothing TextFinder observes so long as the pattern is one they all accept. That portable subset is:</p>
+<ul>
+<li>literal characters, and <code>\</code> before any of <code>. \ * + ? ( ) [ ] { } | ^ $ /</code></li>
+<li><code>.</code></li>
+<li>the quantifiers <code>*</code>, <code>+</code>, <code>?</code>, <code>{n}</code>, <code>{n,}</code>, and <code>{n,m}</code>, each also in its lazy form</li>
+<li>alternation <code>|</code>, grouping <code>(...)</code>, and non-capturing grouping <code>(?:...)</code></li>
+<li>character classes <code>[...]</code> and <code>[^...]</code>, ranges included</li>
+<li>the anchors <code>^</code> and <code>$</code></li>
+<li>the class escapes <code>\d</code>, <code>\D</code>, <code>\w</code>, <code>\W</code>, <code>\s</code>, <code>\S</code>, <code>\b</code>, <code>\B</code></li>
+<li>the character escapes <code>\n</code>, <code>\r</code>, <code>\t</code>, <code>\f</code>, <code>\v</code>, and <code>\xHH</code></li>
+</ul>
+<p>Two of those rest on rules stated elsewhere. <code>.</code>, <code>^</code>, and <code>$</code> agree because §3.3 splits lines before matching and a line holds no terminator, so the engines' differing treatment of a terminator inside the subject never arises. The rest agree on ASCII lines: <code>std::regex</code> over <code>char</code> matches one byte where the other three engines match one Unicode scalar value, and <code>\d</code>, <code>\w</code>, <code>\s</code>, and <code>\b</code> are Unicode-aware in those three and ASCII-only in <code>std::regex</code>. On a line holding a non-ASCII character, a pattern using <code>.</code>, a character class, or a class escape can match in three implementations and not the fourth.</p>
+<p><strong>What falls outside, and what it costs.</strong> Backreferences, lookahead, lookbehind, named groups, inline flag groups such as <code>(?i)</code>, atomic and possessive quantifiers, Unicode property escapes such as <code>\p{L}</code>, POSIX class names such as <code>[[:alpha:]]</code>, and the anchors <code>\A</code>, <code>\z</code>, and <code>\Z</code> are outside the subset. Each is accepted by some of the four engines and rejected by others, and two that accept the same construct do not always spell it the same way.</p>
+<p>TextFinder accepts a pattern outside the subset. It does not inspect a pattern for portability, and §5.2 defines no diagnostic for one. Two costs follow, and this specification accepts both:</p>
+<ol>
+<li>An engine that rejects the pattern reports the diagnostic §5.2 calls for and exits non-zero, while an engine that accepts it searches the tree and exits 0. The two runs then differ in exit code, in stderr, and in every record. This is the larger cost of the two, and it is not a difference in output so much as a difference in whether there is output.</li>
+<li>Two engines that both accept the pattern may still disagree on which lines it matches.</li>
+</ol>
+<p>The match-set guarantee of §6 holds for a pattern in the subset over ASCII lines. Outside that, each implementation's output is the output of the engine named above for it, and a difference between two implementations is evidence about those engines rather than a defect in either. A test that compares implementations states the pattern it uses and stays inside the subset, or it is testing the engines.</p>
+<h4>6.2 Verification</h4>
+<p>Each implementation provides two kinds of automated test and one demonstration, so that a claim about its behavior can be checked rather than read.</p>
+<ul>
+<li><strong>Unit suites</strong>, one per library component, each living beside the code it tests and exercising that component's own specification.</li>
+<li><strong>One integration suite</strong>, driving the built executable end to end. It covers the entry binary, whose behavior is its startup sequence, its exit codes, and its stream routing, none of which a unit suite reaches.</li>
+<li><strong>One demonstration</strong>, running the built executable against this project's own tree and capturing what it produces. It is a record of observed behavior rather than a test: it asserts nothing and fails nothing.</li>
+</ul>
+<p>Each implementation also provides a runner per kind. A runner announces each suite it starts and the exit status that suite returned, and exits with the number of suites that failed. A suite that was never built counts as a failure rather than passing by absence, so a green run cannot mean that nothing ran.</p>
+<p><strong>A runner builds what it is about to run.</strong> It invokes the implementation's own build before the first suite, so that a fresh checkout needs no separate step and a reader cannot run yesterday's binary against today's source. A build that fails counts every suite the runner would have run as failed, and the runner stops there rather than running what happens to be on disk. The never-built rule above still applies after a build that succeeded: a suite whose executable is absent then is a failure, since the alternative is a runner that reports nothing and exits 0. Where a build needs environment a plain shell lacks, the runner establishes it or reports that it could not.</p>
+<p><strong>A runner holds its console when it finishes.</strong> A reader who starts one from a file manager sees its output rather than a window that closes, so the runner waits for a keystroke after its summary line. The wait comes last and does not change the exit code. It is suppressed when the environment variable <code>TEXTFINDER_NO_PAUSE</code> holds a non-empty value, so that a scripted run and the dated captures of §7.5 are not blocked; that name is fixed here rather than per implementation, so one setting covers all four runners.</p>
+<p>The dependency rule of §6 applies, so a suite uses the standard library and the packages that rule already permits; no third-party test framework is introduced. Assertion wording and assertion counts belong to each implementation. What the suites must agree on across implementations is the observable behavior §3 through §5 already fix.</p>
+<p>A demonstration's output moves as this project's own tree changes. A capture therefore states the date it was taken, and a stale capture is replaced by a fresh one rather than edited, since the same counts appear both in the captured text and in whatever prose surrounds it.</p>
+<p><strong>The shared fixture.</strong> <a href="../Fixture" target="_blank">Fixture/</a> holds one tree, one list of command lines, and the stdout and exit code each is required to produce. Every implementation's integration suite drives it, in addition to whatever cases that suite writes for itself.</p>
+<p>It exists because the consistency requirement above compares implementations with one another, and that is weaker than it looks in two ways. A difference tells a reader that two implementations disagree and nothing about which is wrong. And a misreading shared by two implementations is invisible to it — the likely case, since each implementation after the first is written from documents the earlier ones shaped. A committed artifact turns agreement among the four into agreement with something, and locates a disagreement in one implementation rather than in a pair.</p>
+<p><a href="../Fixture/Fixture.md" target="_blank">Fixture/Fixture.md</a> fixes the tree's contents, the case list's format, and the comparison rule, and states the fixture's provenance. Three points of that rule belong here rather than there, being properties of this document: the comparison is over stdout and the exit code alone, as §6 already scopes its guarantee; stdout is compared as bytes, so the LF requirement of §3.4 is held by every case rather than by a test written for it; and a case whose output spans a directory is compared as a set of lines, since §3.2 leaves a directory's entry order to the platform, with the run summary additionally required to be the line emitted last.</p>
+<p>The fixture is captured output and not a source. Where a case contradicts this document, this document wins and the case is regenerated; Constitution.md rule 1 admits no code derived from it.</p>
+<h3>7. Non-Goals</h3>
+<ul>
+<li>TextFinder does not modify files.</li>
+<li>TextFinder does not follow symbolic links (§3.2) and does not search binary files (§3.3).</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Process_Specification.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven Process: Writing the Project Specification</h2>
+<p><code>Spec_Driven_Design_Process_Specification.html</code> cites 5 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Prompts_Fix_Spec_TextFinder.md
+├── Prompts_Spec_TextFinder.md
+├── Spec_TextFinder.md
+└── Fixture/
+    └── Fixture.md
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="artifact"></a>
+      <h3>1. &nbsp;The Specification as an Artifact</h3>
+      <t-b>
+        <code>Spec_TextFinder.md</code> fixes behavior common to every implementation, in no
+        particular language. It runs seven sections: purpose, scope, functional requirements,
+        command-line syntax, defined switches, non-functional requirements, and non-goals. What
+        it requires is the subject of the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Overview.html">Behavior thread</a>.
+        This page covers how it came to say that.
+      </t-b>
+      <t-b>
+        The document did not start where it ended. The first draft answered an eleven-sentence prompt
+        and guessed at four things the prompt left open: which switch letters to use, whether
+        recursion defaults on or off, a grep-style <code>path:line:text</code> output form, and
+        whether symbolic links and binary files were in scope. Each guess was flagged in the reply
+        rather than buried, and three of the four were later overridden.
+      </t-b>
+
+      <a id="history"></a>
+      <h3>2. &nbsp;How It Reached Its Current Form</h3>
+      <t-b>
+        Three kinds of turn moved the document, and the records show all three.
+      </t-b>
+
+      <a id="prompted"></a>
+      <h4>2.1 &nbsp;Prompted Additions</h4>
+      <t-b>
+        The skip list arrived this way: the user asked for a list of directories never entered
+        during traversal, named five examples, and asked for a function that adds a custom name.
+        That one prompt produced three edits - the skip-list concept and its 11 default names in
+        &sect;3.2, <code>addSkipDirectory(name)</code> in &sect;3.5, and a
+        command-line route to it. The command-line route was withdrawn a turn later, when the
+        switch set was fixed and the list read as exhaustive; extension of the skip list has been
+        build-time only since.
+      </t-b>
+      <t-b>
+        The switch set arrived the same way and cost two turns. The user's first message named
+        <code>/P</code> for the root path and <code>/p</code> for extensions, which collided with
+        the draft's <code>/p</code> for the regular expression. Rather than guess, the reply
+        stopped and offered three ways out; the user answered with the eight switches and their
+        defaults verbatim, and the table was replaced wholesale.
+      </t-b>
+
+      <a id="review"></a>
+      <h4>2.2 &nbsp;Review Passes</h4>
+      <t-b>
+        Twice the user asked for ambiguities rather than for changes. The first pass returned 18
+        items grouped by severity - nine real ambiguities that could produce diverging
+        implementations, three terminology and structural items, six smaller ones - and made no
+        edits. The user answered all 18 in one message, item by item, and the answers were applied
+        in one pass.
+      </t-b>
+      <t-b>
+        Four of those answers still show in the current text. Answer 2 set the encoding to UTF-8.
+        Answer 3 asked for a line delimiter covering Windows, Linux, and macOS, which became the
+        three terminators of &sect;3.3 with the unterminated final line treated as a line. Answer
+        4 named ECMAScript and asked that the regex machine be built once per run. Answer 9 fixed
+        emission order as "as they occur", which is why &sect;3.4 says a block's path line is
+        written the moment the first match is found and nothing is buffered to the end of a file.
+      </t-b>
+      <t-b>
+        The second pass ran after all five specifications existed and found 15 items, four of them
+        contradictions: one inside a single section of the parent specification, and three between
+        documents that each read correctly alone. Those are covered on the
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Process.html">C++ Process page</a>, since
+        the conversation sat at the C++ level.
+      </t-b>
+
+      <a id="promotion"></a>
+      <h4>2.3 &nbsp;Promotion from a Language Spec</h4>
+      <t-b>
+        The third kind of turn moves a rule up. While the C++ Dirnav specification was under
+        review, 13 items came back, and the user's closing line was "It looks like all of these
+        belong in the Project spec." Ten of the thirteen went into
+        <code>Spec_TextFinder.md</code>, because each changes emitted output and so binds all four
+        implementations: symbolic-link and non-file root handling in &sect;3.2; the three admission
+        tests in &sect;3.3; path rendering and the announcement table in &sect;3.4; the dot-file
+        rule and extension case-sensitivity in &sect;5; and the NUL test in &sect;7.
+      </t-b>
+      <t-b>
+        The test is mechanical: if a rule changes what a user sees, it belongs where it binds
+        everyone. The C++ specification kept only the bindings - which standard-library call
+        produces that behavior, and which one looks right and is wrong.
+      </t-b>
+
+      <a id="properties"></a>
+      <h3>3. &nbsp;Four Properties That Make It Testable</h3>
+      <t-b>
+        The specification is written to be checked by test rather than by reading. Four properties
+        do most of that work.
+      </t-b>
+
+      <a id="boundary"></a>
+      <h4>3.1 &nbsp;Requirements Are Observable at the Boundary</h4>
+      <t-b>
+        Every requirement in &sect;3 through &sect;5 is stated over something a test can see from
+        outside the process: a line on stdout, a line on stderr, an exit code, a file opened or not
+        opened. &sect;3.4 fixes the three exit codes rather than leaving them to the implementation,
+        with the reason given in the document: so that two implementations can be compared by exit
+        code as well as by output.
+      </t-b>
+      <t-b>
+        The same discipline shows in what the specification declines to fix. &sect;3.4 governs the
+        stdout terminator and says plainly that the stderr terminator is whatever the runtime and
+        platform produce, because holding stderr to the byte would test the platform rather than
+        the implementation. A rule that cannot be checked is not stated as a rule.
+      </t-b>
+
+      <a id="numbers"></a>
+      <h4>3.2 &nbsp;Quantities Appear as Numbers</h4>
+      <t-b>
+        Each of these is one test case rather than a judgment call.
+      </t-b>
+      <table>
+        <colgroup>
+          <col style="width:18rem;" />
+          <col style="width:10rem;" />
+          <col style="width:28rem;" />
+        </colgroup>
+        <tr>
+          <th class="darkItem">Quantity</th>
+          <th class="darkItem">Value</th>
+          <th class="darkItem">Where</th>
+        </tr>
+        <tr>
+          <td class="lightItem">File size limit</td>
+          <td class="lightItem">10,485,760 bytes</td>
+          <td class="lightItem">&sect;3.3, as 10 MB and as the byte count</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Default skip-list names</td>
+          <td class="lightItem">11</td>
+          <td class="lightItem">&sect;3.2, listed in full</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Defined switches</td>
+          <td class="lightItem">9</td>
+          <td class="lightItem">&sect;5 table</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Line terminators recognized</td>
+          <td class="lightItem">3</td>
+          <td class="lightItem">&sect;3.3: LF, CRLF, bare CR</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Exit codes</td>
+          <td class="lightItem">3</td>
+          <td class="lightItem">&sect;3.4, values fixed</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Usage diagnostics</td>
+          <td class="lightItem">7</td>
+          <td class="lightItem">&sect;5.2, reason lines quoted</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Option-listing lines</td>
+          <td class="lightItem">9</td>
+          <td class="lightItem">&sect;5.3, the example reproduced</td>
+        </tr>
+        <tr>
+          <td class="lightItem">Detail-line indent</td>
+          <td class="lightItem">2 spaces</td>
+          <td class="lightItem">&sect;3.4, "exactly two spaces"</td>
+        </tr>
+      </table>
+      <t-b>
+        The size limit shows what the precision buys. &sect;3.3 gives both the round figure and the
+        byte count, so the C++ unit suite can test a file exactly at the limit and a file one byte
+        above it and expect a different outcome from each.
+      </t-b>
+
+      <a id="fixedtext"></a>
+      <h4>3.3 &nbsp;Fixed Text Is Quoted, Not Described</h4>
+      <t-b>
+        &sect;5.1 does not describe the help text; it reproduces it, 22 lines, with
+        <code>&lt;executable&gt;</code> as the one substitution an implementation makes. &sect;5.2
+        does not describe the diagnostics; it tables the seven reason lines with
+        <code>&lt;token&gt;</code> and <code>&lt;switch&gt;</code> as the substitutions. &sect;5.3
+        does not describe the option listing; it shows the nine lines a bare <code>-v true</code>
+        produces.
+      </t-b>
+      <t-b>
+        Two implementations cannot drift apart in wording they were handed. The alternative was
+        tried: the help text lived in the C++ command-line specification for several turns, where
+        it looked like cross-language determinism but bound one language. Moving it to the parent
+        was the point of one turn, and the diagnostics followed in the next when the user asked to
+        make them byte-identical.
+      </t-b>
+      <t-b>
+        Two of those three are still binding, and one is not. &sect;5.1's help text and &sect;5.3's
+        listing reach stdout, so the specification fixes them. The &sect;5.2 reason lines reach
+        stderr, and a later pass demoted them: they are now the wording the specification supplies,
+        which a language may replace in its own idiom, with each implementation's component
+        specification owning what it emits. The quoting is unchanged; what changed is who the
+        quoted text binds.
+      </t-b>
+      <t-b>
+        That retreat is the same move Section 3.4 describes and worth noticing here, because it
+        ran in the opposite direction from the one above. Fixing the help text tightened the
+        specification and cost nothing. Fixing the diagnostics tightened it past what the project
+        could keep, since &sect;3.4 had always left the stderr line terminator to the platform, so
+        "identical across implementations" was never checkable across platforms. &sect;5.2 now
+        binds the shape, the destination, the exit code, and what each refusal leaves on stdout,
+        and leaves the words alone. All four implementations adopt the supplied wording anyway.
+      </t-b>
+      <t-b>
+        The quoted text carries its own fine print, and that is deliberate too. &sect;5.3 notes
+        that an empty <code>/p</code> list emits <code>/p</code> alone, with no separating space and
+        no trailing space, "so that no line of the listing ends in whitespace" - and gives the
+        reason: a fixture holding this text survives an editor that strips trailing space. A rule
+        with no stated reason gets edited away by someone tidying up.
+      </t-b>
+
+      <a id="costs"></a>
+      <h4>3.4 &nbsp;Accepted Costs Are Stated</h4>
+      <t-b>
+        Two places in the document name what the design gives up rather than claiming it gives up
+        nothing.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>&sect;3.3's no-content case.</strong> With the default expression and neither
+            <code>/n</code> nor <code>/L</code>, a block is its path line alone, so TextFinder
+            reports every selected non-empty file without opening it. The section states both
+            consequences it accepts for that speed: a file the content tests would have rejected,
+            a binary file among them, is reported; and so is a file whose lines are all empty,
+            which <code>.</code> would not in fact have matched.</li>
+          <li><strong>&sect;6's ordering limit.</strong> Because &sect;3.2 leaves a directory's
+            entries in filesystem order, the total emission order is reproducible only across runs
+            over the same tree on the same platform and filesystem. Elsewhere the match set still
+            agrees and the order of matches from different directory entries may not.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        The second of those is a retreat the records show being made. An earlier version required
+        sorted sibling order, which delivered a stronger guarantee. The user objected that
+        depth-first traversal should visit entries in the order the standard library presents them,
+        and the reply agreed on the definition, corrected an overstated risk from the earlier
+        review, and named the three places that had to change together so the document would not
+        claim what it no longer delivered: &sect;3.2, &sect;6, and the C++ Dirnav spec's traversal
+        rule. All three changed in the next turn.
+      </t-b>
+      <t-b>
+        &sect;6.1 is the largest instance of the same habit. No regex engine spans the four
+        languages, so the section names one engine per language, fixes the pattern subset all four
+        accept alike, and then states the two costs of a pattern outside it - including that one
+        implementation may refuse a command line the other three run. That is covered on the
+        <a target="_blank" href="Spec_Driven_Design_Behavior_Contracts.html">Contracts page</a>.
+      </t-b>
+
+      <a id="records"></a>
+      <h3>4. &nbsp;Prompt Records</h3>
+      <t-b>
+        The two conversations that produced <code>Spec_TextFinder.md</code> up to the last-wins
+        rule, in full. The first covers the initial draft through the switch set; the second covers
+        the 18-item review, the 18 decisions, and the last-wins rule for a repeated switch. Neither
+        covers the later changes - the rules promoted from the C++ Dirnav specification, the 15-item
+        pass, or the demotion of the &sect;5.2 reason lines. The 15-item pass is covered on the
+        <a target="_blank" href="Spec_Driven_Design_Cpp_Process.html">C++ Process page</a>.
+      </t-b>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Spec_TextFinder.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Spec_TextFinder Development</h2>
+<p>This file records the prompts and replies exchanged while drafting <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<p><code>/init</code> — asked Claude Code to analyze the codebase and create a CLAUDE.md file for future instances of Claude Code working in this repository.</p>
+<h4>Assistant</h4>
+<p>The project directory <code>c:\github\JimFawcett\NewSite\Code\Projects\Spec_driven_TextFinder</code> was empty — no code, no existing CLAUDE.md. Rather than fabricate architecture details for code that did not exist yet, I offered three options:</p>
+<ol>
+<li><strong>Wait until code exists</strong> — CLAUDE.md is most useful when there's actual architecture to document.</li>
+<li><strong>Create a minimal starter</strong> referencing the parent NewSite/CLAUDE.md and noting this is a spec-driven project with details to be filled in as it develops.</li>
+<li><strong>You tell me the intent</strong> — what language(s), what the spec-driven workflow looks like, whether it's a comparison thread like the Rust/C++ textfinders in your recent commits.</li>
+</ol>
+<p>Asked which the user preferred, and whether this was meant to be a third variant driven from a written spec.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Spec_TextFinder.md. This project will build TextFinders in C++, Rust, C#, and Python. For now, we concentrate on C++ only. TextFinder is a command line tool that recursively visits directories and files looking for a match to a supplied RegEx. All matches are sent to stdout. The command line accepts commands in the form /ch or equivalently -ch, where ch is a case sensitive single character. This Spec_Driven_TextFinder directory has child folders for Cpp_TextFinder and, eventually for Rust_TextFinder, CSharp_TextFinder, and Python_TextFinder. Do not use any code outside Spec_Driven_TextFinder as examples. This is intended to be entirely specification driven. Each language child folder will contain a Spec_<em>.md and Structure_</em>.md. This folder will contain a Constitution_TextFinder.md.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> with sections for purpose, scope, functional requirements (input, traversal, matching, output), command-line syntax, a defined-switch table, non-functional requirements, non-goals, and development order.</p>
+<p>Flagged four judgement calls made in the draft:</p>
+<ul>
+<li><strong>Switch letters</strong> — proposed <code>/p /d /e /s /v /n /h</code>. The user specified the form (<code>/ch</code> or <code>-ch</code>, case-sensitive single letter) but not which letters. Invited adjustment.</li>
+<li><strong>Recursion default</strong> — recursion enabled by default with <code>/s</code> suppressing it, on the reading that &quot;recursively visits directories&quot; describes normal operation. Offered to invert if <code>/r</code> should opt into recursion.</li>
+<li><strong>Output format</strong> — grep-style <code>path:line:text</code>. Offered alternatives.</li>
+<li><strong>Symlinks / binary files</strong> — both marked as non-goals to keep behavior deterministic across the four language implementations.</li>
+</ul>
+<p>Noted the next likely files: Constitution_TextFinder.md at this level, then Cpp_TextFinder/Spec_Cpp_TextFinder.md and Cpp_TextFinder/Structure_Cpp_TextFinder.md.</p>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>add to traversal a skip list, e.g., a list of directories that are not entered while searching. These include archive, .git, .gitignore, build, and any other directories that hold intermediate build files. The public interface needs a function to add a custom skip directory name.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Made three edits to <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>:</p>
+<ul>
+<li><strong>§3.2 Traversal</strong> — added the skip-list concept, a default list (<code>archive</code>, <code>.git</code>, <code>.svn</code>, <code>.hg</code>, <code>build</code>, <code>out</code>, <code>target</code>, <code>bin</code>, <code>obj</code>, <code>__pycache__</code>, <code>node_modules</code>), and case-sensitivity rules that follow the host filesystem.</li>
+<li><strong>§3.5 Public Interface</strong> — new section introducing <code>addSkipDirectory(name)</code>, with per-language naming and typing deferred to each language's Spec_*.md.</li>
+<li><strong>§5 switch table</strong> — added <code>/x &lt;dirname&gt;</code> (repeatable) as the command-line route to the same skip-list extension.</li>
+</ul>
+<p>Flagged two judgement calls:</p>
+<ul>
+<li><code>.gitignore</code> is a file, not a directory, so it was left out of the default skip list. Offered a separate file-name skip mechanism if wanted (<code>/X</code> for repeatable file-name exclusion).</li>
+<li>The default set was expanded to include common metadata dirs (<code>.svn</code>, <code>.hg</code>) and per-language build dirs (<code>target</code>, <code>bin</code>, <code>obj</code>, <code>__pycache__</code>, <code>node_modules</code>) to honor the phrase &quot;any other directories that hold intermediate build files.&quot; Invited trim.</li>
+</ul>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>Command line commands should be: /P . : start path, /p &quot;&quot; : file extension patterns to search of the form /p &quot;cpp, rs, ...</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Recognized a letter collision: my earlier <code>/p</code> was the regex pattern, the new <code>/p</code> is the extensions list. Read <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> to see the current text before editing.</p>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>stop</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Stopped before making any edits — only a Read had been performed this turn. Confirmed the file still showed <code>/p</code> for regex, <code>/d</code> for path, <code>/e</code> for extensions.</p>
+<p>Offered three options for handling the collision:</p>
+<ol>
+<li>Move regex to <code>/r</code> (or another letter) and apply <code>/P</code> for path, <code>/p</code> for extensions.</li>
+<li>Make the regex a positional argument and drop it from the switch table.</li>
+<li>Something else.</li>
+</ol>
+<hr>
+<h3>Turn 6</h3>
+<h4>User</h4>
+<blockquote>
+<p>Here are the commands I want:
+/P . : starting path (default .)
+/p &quot;cpp, rs, ... : file extension patterns to search
+/r &quot;.&quot; : regular expression
+/s true : recursive search
+/h true : do not announce files with no match
+/v false : display these options at top
+/H false : display help text
+/n true : display text line number
+Values given are defaults. Omitting command uses default value</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Applied the new switch model to <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>:</p>
+<ul>
+<li><strong>§3.1 Input</strong> — reframed: every switch has a default; bare command line runs with defaults.</li>
+<li><strong>§3.2 Traversal</strong> — <code>/s false</code> disables recursion; extension filtering attributed to <code>/p</code>; <code>/x</code> reference removed (skip-list extension is programmatic only via §3.5).</li>
+<li><strong>§4 Command-Line Syntax</strong> — every switch takes one argument; booleans are <code>true</code>/<code>false</code>; quoted-string examples for <code>/p</code> and <code>/r</code>.</li>
+<li><strong>§5 Switch table</strong> — replaced with the eight specified switches: <code>/P /p /r /s /h /v /H /n</code> with defaults <code>.</code>, <code>&quot;&quot;</code>, <code>&quot;.&quot;</code>, <code>true</code>, <code>true</code>, <code>false</code>, <code>false</code>, <code>true</code>.</li>
+<li><strong>§7 Non-Goals</strong> — binary-file diagnostic tied to <code>/h false</code> (was <code>/v</code>).</li>
+</ul>
+<p>Left two open items for confirmation:</p>
+<ol>
+<li><strong>Skip list CLI access</strong> — dropped <code>/x</code> since the list read as exhaustive. <code>addSkipDirectory</code> (§3.5) still exists. Confirm whether the CLI route should return under a different letter, or programmatic-only is correct.</li>
+<li><strong><code>/H</code> handling</strong> — wrote &quot;when <code>true</code>, print help and exit; all other switches are ignored.&quot; Confirm.</li>
+</ol>
+<hr>
+<h3>Turn 7</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Spec_Textfinder.md containing all the prompts and replies in this conversation</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Prompts_Spec_Textfinder.md" target="_blank">Prompts_Spec_Textfinder.md</a>, summarizing each prompt and reply in the conversation. User prompts are quoted verbatim where they were user-authored text. Assistant replies are summarized from the actual responses; tool calls (Read/Edit/Write) are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Fix_Spec_TextFinder.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Fixes to Spec_TextFinder</h2>
+<p>This file continues the record begun in <a href="../Prompts_Spec_TextFinder.md" target="_blank">Prompts_Spec_TextFinder.md</a>. Turns numbered here start from Turn 8, immediately after that file was created.</p>
+<hr>
+<h3>Turn 8</h3>
+<h4>User</h4>
+<blockquote>
+<p>are there ambiguities or changes that would improve the Spec_TextFinder.md. Don't make any changes without my authorization</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Re-read <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> and returned an 18-item review, grouped by severity, with no file changes.</p>
+<p><strong>Real ambiguities (could produce diverging implementations):</strong></p>
+<ol>
+<li>Windows path collision in the <code>&lt;path&gt;:&lt;lineNumber&gt;:&lt;matchedLine&gt;</code> output form — Windows paths contain <code>:</code> and cannot be split reliably.</li>
+<li>Text encoding not specified in §3.3 — the largest source of implementation drift across C++, Rust, C#, and Python defaults.</li>
+<li>Line delimiter not specified — LF only, CRLF, both? Final unterminated line?</li>
+<li>Regex dialect not normative — §6 acknowledged differences but named no baseline.</li>
+<li>Extension semantics undefined for <code>foo.tar.gz</code>, <code>Makefile</code>, or <code>.gitignore</code>.</li>
+<li>Skip-list match target — basename or full path? Not explicit.</li>
+<li>Duplicate, unknown, or malformed switches — behavior undefined.</li>
+<li>Boolean literal case — is <code>True</code> accepted, or only <code>true</code>?</li>
+<li>Match ordering across implementations — same set required but same order?</li>
+</ol>
+<p><strong>Terminology / structural:</strong></p>
+<ol start="10">
+<li>Three phrases used for the same concept: &quot;root path&quot; (§3.2), &quot;starting path&quot; (§3.1), &quot;current directory&quot; (§5).</li>
+<li>§1 &quot;recursively traverses&quot; is stronger than the actual semantics now that /s can disable recursion.</li>
+<li>§3.5 title &quot;Public Interface&quot; is broader than its single-function content.</li>
+</ol>
+<p><strong>Smaller items:</strong></p>
+<ol start="13">
+<li>Path form for /P — absolute, relative, or either?</li>
+<li>Which quote character(s) are recognized?</li>
+<li>/v output format not specified.</li>
+<li>Exit-code coverage doesn't address per-file read failures or root-is-a-file.</li>
+<li>Root-is-a-file case — single-file search or error?</li>
+<li>/H help exit code not stated.</li>
+</ol>
+<hr>
+<h3>Turn 9</h3>
+<h4>User</h4>
+<blockquote>
+<ol>
+<li>change seperator to &quot; - &quot;. Make the display of the matchedLine optional with option /L false.</li>
+<li>set encoding to UTF-8.</li>
+<li>choose a line delimiter that works with Windows, Linux, and MacOS. Final unterminated line is treated like a line.</li>
+<li>Use ECMAScript. Also, where appropriate required the regex machine to be evaluated only once for each run of any of the TextFinders.</li>
+<li>last dot-sufix. Search extension-less files only if no patterns are specified.</li>
+<li>say so explicitly</li>
+<li>a and b must be relative paths, all others are errors</li>
+<li>make case-insensitive</li>
+<li>list matches as they occur, so that will be directory traversal order. &quot;as they occur&quot; is the definitive spec, e.g., sent to output as soon as evaluated.</li>
+<li>Root path</li>
+<li>adopt your suggestion</li>
+<li>leave as is</li>
+<li>either</li>
+<li>use double quotes</li>
+<li>one key/value per line</li>
+<li>That is left to the textfinder parts, e.g., DirNav, ...</li>
+<li>treat as single-file search
+18 Exit code 0</li>
+</ol>
+</blockquote>
+<h4>Assistant</h4>
+<p>Applied all 18 answers to <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>:</p>
+<ul>
+<li><strong>§1</strong> — softened &quot;recursively traverses&quot; to &quot;recursively by default.&quot;</li>
+<li><strong>§3.2</strong> — adopted &quot;root path&quot; terminology; added single-file handling for /P; multi-/P accumulates root paths in the order given; skip-list explicitly compares against directory basename.</li>
+<li><strong>§3.3</strong> — content read as UTF-8; a line is a maximal run bounded by LF (U+000A), CRLF, or bare CR; unterminated final line is a line; regex syntax is ECMAScript; expression compiled exactly once per invocation.</li>
+<li><strong>§3.4</strong> — separator changed to <code>-</code> (space-hyphen-space); full form <code>&lt;path&gt; - &lt;lineNumber&gt; - &lt;matchedLine&gt;</code>; <code>/L</code> controls emission of the matched-line field; <code>/n</code> controls the line-number field; both false → path-only; matches emitted as they occur (streamed, not buffered); <code>/H true</code> exits 0 with help on stdout.</li>
+<li><strong>§4</strong> — boolean values matched case-insensitively (<code>TRUE</code>, <code>True</code>, <code>true</code> all valid); only double quotes are recognized as quoting characters; unrecognized switch, malformed boolean, and missing following-token all produce a stderr diagnostic and non-zero exit.</li>
+<li><strong>§5 table</strong> — updated /P, /p, /r, /s, /v, /H, /n; added new /L row (default <code>true</code>).</li>
+<li><strong>§6</strong> — ECMAScript dialect fixed; same match set and same order required across implementations.</li>
+<li><strong>§7</strong> — binary-skip criterion is UTF-8 decode failure.</li>
+</ul>
+<p>Flagged one interpretation choice:</p>
+<ul>
+<li>Answer #7 said <code>a and b must be relative paths, all others are errors</code>, while answer #13 said <code>/P</code> path form is &quot;either.&quot; Read #7's &quot;must be relative paths&quot; as an affirmation that the two example values in the duplicate-<code>/P</code> case were fine (and duplicates are allowed and accumulate), not as a rule constraining every <code>/P</code> value. <code>/P</code> row now reads: &quot;may be an absolute or a relative path&quot; and &quot;may be given more than once.&quot; Invited correction if the user meant <code>/P</code> values must be relative in all cases.</li>
+</ul>
+<p>Also raised one item not covered by the 18 answers: duplicate handling for non-<code>/P</code> boolean/value switches (e.g., <code>/s true /s false</code>). Asked whether to make it last-wins, first-wins, or error.</p>
+<hr>
+<h3>Turn 10</h3>
+<h4>User</h4>
+<blockquote>
+<p>last-wins</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added a sentence to §4 of <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>:</p>
+<blockquote>
+<p>When a switch other than /P appears more than once on the command line, the last occurrence wins; earlier occurrences are silently discarded. (/P accumulates root paths as described in §5.)</p>
+</blockquote>
+<p>The parenthetical preserves the <code>/P</code> exception documented in §5.</p>
+<hr>
+<h3>Turn 11</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Fix_Spec_TextFinder.md with the prompts and responses that follow those written to Prompts_Spec_TextFinder.md</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Prompts_Fix_Spec_TextFinder.md" target="_blank">Prompts_Fix_Spec_TextFinder.md</a>, following the same format as <a href="../Prompts_Spec_TextFinder.md" target="_blank">Prompts_Spec_TextFinder.md</a>: user prompts quoted verbatim, assistant replies condensed to record the substance of what was said and the edits made, rather than reproduced word-for-word.</p>
+</div>
+        </details>
+      </indent-blocks>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#artifact">artifact</a></menu-elem>
+        <menu-elem class="secElem"><a href="#history">history</a></menu-elem>
+        <menu-elem class="secElem"><a href="#prompted">prompted</a></menu-elem>
+        <menu-elem class="secElem"><a href="#review">review</a></menu-elem>
+        <menu-elem class="secElem"><a href="#promotion">promotion</a></menu-elem>
+        <menu-elem class="secElem"><a href="#properties">properties</a></menu-elem>
+        <menu-elem class="secElem"><a href="#boundary">boundary</a></menu-elem>
+        <menu-elem class="secElem"><a href="#numbers">numbers</a></menu-elem>
+        <menu-elem class="secElem"><a href="#fixedtext">fixed text</a></menu-elem>
+        <menu-elem class="secElem"><a href="#costs">costs</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenProcessPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 2, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>

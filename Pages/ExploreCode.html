@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Spec_driven_TextFinder</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <iframe id="page" title="Spec_driven_TextFinder documentation"></iframe>
+  <script>
+    /* holds one page full-window; a page opened on its own redirects here */
+    const START = 'Spec_Driven_Design_Introduction.html';
+    const PAGE = /^[\w.-]+\.html$/;
+    const frame = document.getElementById('page');
+    const src = new URLSearchParams(location.search).get('src');
+    const name = src ? new URL(src, location.href).pathname.split('/').pop() : START;
+    frame.src = PAGE.test(name) && name !== 'ExploreCode.html' ? name : START;
+    frame.addEventListener('load', () => frame.focus());
+    /* each page posts its file name on load; keep the address on the page shown */
+    window.addEventListener('message', e => {
+      if (typeof e.data === 'string' && PAGE.test(e.data)) {
+        document.title = e.data;
+        history.replaceState(null, '', '?src=' + e.data);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Cpp_Spec_driven_TextFinder/build/
+Rust_Spec_driven_TextFinder/target/
+CSharp_Spec_driven_TextFinder/**/bin/
+CSharp_Spec_driven_TextFinder/**/obj/
+Python_Spec_driven_TextFinder/**/__pycache__/

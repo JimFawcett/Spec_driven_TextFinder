@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html id="top" lang="en">
+<!--
+  Spec_Driven_Design_Cpp_Cmdline.html - C++ thread, page 3
+-->
+<head>
+  <title>Spec-Driven C++: Cmdline</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ContentMenus.css" />
+  <link rel="stylesheet" href="../css/Content.css" />
+  <link rel="stylesheet" href="../css/StylesPhoto.css" />
+  <link rel="stylesheet" href="../css/StylesSizerComp.css" />
+  <link rel="stylesheet" href="../css/StylesWebComponents.css" />
+  <script src="../js/ScriptsWebComponents.js"></script>
+  <script src="../js/Content.js"></script>
+  <script src="../js/ContentMenus.js"></script>
+  <link rel="stylesheet" href="../css/FigureSizer.css" />
+  <link rel="stylesheet" href="../css/link-nav.css" />
+  <link rel="stylesheet" href="../css/content-links.css" />
+  <script src="../js/cookies.js"></script>
+  <script src="../js/contentElements.js"></script>
+  <script src="../js/contentMessages.js"></script>
+  <link rel="stylesheet" href="../css/prism.css" />
+  <script src="../js/prism.js"></script>
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
+  <style>
+    #github ul.tight, #github ol.tight { margin-left: 1.5rem; }
+    #github pre { width: max-content; max-width: 100%; padding: 1rem 2rem; overflow-x: auto; }
+    #github details { border: 1px solid var(--atten); padding: 0.25rem 0.75rem; margin: 0.5rem 0; }
+    #github table { table-layout: fixed; }
+    #github .preScrollWrap { width: max-content; max-width: 100%; }
+    #github .preScroll { position: sticky; top: 0.15rem; z-index: 1; text-align: right;
+      height: 2.2rem; padding: 1rem 1.3rem 0 0; margin-bottom: -2.2rem; }
+    #github .preScroll button { width: 1.5rem; margin-left: 0.15rem; padding: 0;
+      font-size: 0.85rem; line-height: 1.2rem; cursor: pointer;
+      color: var(--dark); background: var(--atten); border: 1px solid var(--dark); }
+      #github .mdview { font-size: 0.95rem; border: 2px solid var(--dark); padding: 0.75rem 1rem; }
+    #github .mdview h2 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+    #github .mdview h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    #github .mdview h4 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    #github .mdview h5 { font-size: 1rem; margin: 0.75rem 0 0.3rem; }
+    #github .mdview p, #github .mdview li { max-width: 90ch; margin: 0.5rem 0; }
+    #github .mdview ul, #github .mdview ol { margin-left: 1.75rem; }
+    #github .mdview li, #github .mdview li > p { margin: 0.25rem 0; }
+    #github .mdview code { font-size: 0.95rem; }
+    #github .mdview :not(pre) > code { background: var(--atten); padding: 0 0.25rem; }
+    #github .mdview blockquote { border-left: 3px solid var(--dark); margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; }
+    #github .mdview table { table-layout: auto; width: max-content; max-width: 100%; border-collapse: collapse; }
+    #github .mdview th, #github .mdview td { border: 1px solid var(--dark); }
+    #github .mdview hr { margin: 1rem 0; }
+  </style>
+  <script>
+    function loadInExplorer() {
+      const loc = window.location;
+      if(loc === window.top.location) {
+        window.location = "ExploreCode.html?src=" + loc;
+      }
+    }
+    function load() {
+      loadInExplorer();
+      buildBottomMenu();
+      postFileName();
+      setPersistantElements();
+    }
+  </script>
+  <style>
+    .synopsis {
+      border: 2px dashed var(--dark);
+      margin: 2rem 0rem;
+      padding: 0.25rem 1rem;
+    }
+    div.synopsis ul {
+      margin: 0rem 0rem;
+    }
+    div.synopsis ul li {
+      margin: 0.1rem 2rem;
+    }
+  </style>
+</head>
+<body id="github" onload="load()">
+
+  <div id="about" class="hidden" onclick="toggleAbout()">
+    Spec_Driven_Design_Cpp_Cmdline.html<br />
+    copyright &copy; James Fawcett<br />
+    Revised: 09/16/2026
+  </div>
+
+  <content-block>
+    <header>
+      <a target="_blank" class="repoLink" style="margin:2.0em 1.0em; font-size:0.9em;"
+        href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline">Spec-Driven</a>
+      <div id="pagetitle" class="header">
+        <h2 id="title">Spec-Driven C++: Cmdline</h2>
+        <h4 class="indent" id="subtitle">argc and argv to ProgramCommands, with the defaults in the initializers</h4>
+      </div>
+      <div class="header" style="position:relative; padding:0.0em 0em 0.25em 0em; margin-top:0.05em; border:2px solid var(--dark);">
+        <a class="repoLinks" href="Spec_Driven_Design_Introduction.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Process</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Behavior_CommandLine.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Behavior</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Cpp_Process.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C++</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Rust_Cmdline.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Rust</a>
+        <a class="repoLinks" href="Spec_Driven_Design_CSharp_Cmdline.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">C#</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Python_Cmdline.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">Python</a>
+        <a class="repoLinks" href="Spec_Driven_Design_Context.html" style="color:var(--atten); margin-top:0.25em; margin-left:1.5em;">References</a>
+      </div>
+    </header>
+
+    <div class="indent">
+      <div class="synopsis">
+        <strong>Synopsis:</strong><br>
+        <t-b>
+          This page covers <code>Cpp_TextFinder_Cmdline</code>, the single place in the C++
+          implementation where switch letters, argument syntax, and defaults are known.
+          <ul>
+            <li>
+              Four exported functions and one struct, at global scope - a module name is not a
+              namespace, and an earlier draft that qualified the calls would not have compiled.
+            </li>
+            <li>
+              <code>parse</code> returns <code>std::expected</code> because the binary needs two
+              things from a failure: the signal, and the text to write.
+            </li>
+            <li>
+              It opens no stream and touches no filesystem, which is what lets its unit suite check
+              rendered text as a string rather than by capturing output.
+            </li>
+          </ul>
+        </t-b>
+      </div>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page Summary</summary>
+          <t-b>
+            The struct's member initializers are the sole authority in code for the nine defaults. A
+            default-constructed <code>ProgramCommands</code> equals the result of parsing an empty
+            command line, which reduces the binary's bare-command-line case to one line. The words
+            "in code" carry weight: the project specification remains the authority overall, and a
+            disagreement between the two is a defect in this library.
+          </t-b>
+          <t-b>
+            That single authority came from deleting two others. A review found the switch table in
+            four places and the <code>/P</code> accumulation rule stated five times. The C++ table
+            went, and the verbatim help block moved up to the project specification, where it binds
+            all four languages instead of one.
+          </t-b>
+          <t-b>
+            The parser reads switches left to right, stops at the first violation, and never checks
+            whether paths exist. Several of its rules carry a decision the record accounts for.
+            <ul class="tight">
+              <li>The specification partitions the first two diagnostics, which once overlapped, so
+                <code>/ss</code> and a bare <code>/</code> each have one answer.</li>
+              <li>The first <code>/P</code> clears the default root path. The code tracks that with
+                one bit of state rather than inferring it from the vector, because a typed
+                <code>-P .</code> matches the default by value.</li>
+              <li>Extension normalization keeps duplicates. An earlier version deduplicated before
+                stripping the leading dot; a review moved that step after the strip, and a later
+                trimming pass dropped it, since duplicates do no harm to the membership test.</li>
+            </ul>
+          </t-b>
+          <t-b>
+            The library renders the help text, the usage line, and the option listing, but writes
+            none of them. Its specification owns the wording of the six reason lines
+            <code>parse</code> produces, while the project specification binds the shape of a usage
+            diagnostic. The page closes with the source and the two conversations that produced the
+            specification.
+          </t-b>
+        </details>
+        <details>
+          <summary class="labelStyle darkItem">Spec_Cpp_TextFinder_Cmdline.md</summary>
+<div class="mdview">
+<h2>Spec_Cpp_TextFinder_Cmdline — Command-Line Library Specification</h2>
+<p>Specification for the <code>Cpp_TextFinder_Cmdline</code> library of the C++ TextFinder implementation. This document is the C++ binding of <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a> §4–§5, which remain the authority for switch syntax, meanings, and defaults; it inherits structural decisions from <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>. Its consumer is <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>.</p>
+<h3>1. Purpose</h3>
+<p><code>Cpp_TextFinder_Cmdline</code> converts <code>argc</code>/<code>argv</code> into a program-command <code>struct</code> that controls the behavior of <code>Cpp_TextFinder_Dirnav</code>; <code>Cpp_TextFinder_Output</code> takes no configuration from it. It is the single place in the C++ implementation where switch letters, argument syntax, and defaults are known. It performs no traversal, no matching, no file I/O, and no stream writing.</p>
+<h3>2. Scope</h3>
+<p>This spec covers only the library. Consumption of the parsed result — instantiation order, exit codes, which stream receives a diagnostic — is specified in Spec_Cpp_TextFinder_Entry.md.</p>
+<h3>3. Responsibilities</h3>
+<p>The library:</p>
+<ul>
+<li>Is implemented as a C++ module targeting C++23, using modern idiomatic C++ constructs.</li>
+<li>Exports a <code>ProgramCommands</code> struct and a parse entry that converts <code>argc</code>/<code>argv</code> into it, applying the syntax rules, defaults, and multiple-occurrence rules of Spec_TextFinder.md §4–§5.</li>
+<li>Reports every command-line error by returning a diagnostic string; it opens no stream and does not terminate the process.</li>
+<li>Renders the help text of Spec_TextFinder.md §5.1, its usage line, and the resolved-option listing as strings, for <code>Cpp_TextFinder_Entry</code> to write — help and options to stdout, the usage line to stderr within a diagnostic.</li>
+</ul>
+<h3>4. Public Interface</h3>
+<p>The module interface unit <code>Cpp_TextFinder_Cmdline.ixx</code> declares module <code>Cpp_TextFinder_Cmdline</code> and exports the following at global scope, matching the unqualified type usage in Spec_Cpp_TextFinder_Entry.md:</p>
+<pre><code class="language-cpp">export module Cpp_TextFinder_Cmdline;
+
+import std;
+
+export struct ProgramCommands {
+    std::vector&lt;std::string&gt; rootPaths{&quot;.&quot;};          // /P
+    std::vector&lt;std::string&gt; extensions{};            // /p
+    std::string              regexText{&quot;.&quot;};          // /r
+    bool                     recurse{true};           // /s
+    bool                     suppressOnNoMatch{true}; // /h
+    bool                     verbose{false};          // /v
+    bool                     help{false};             // /H
+    bool                     lineNumbers{false};      // /n
+    bool                     matchedLine{false};      // /L
+};
+
+export std::expected&lt;ProgramCommands, std::string&gt; parse(int argc, char* argv[]);
+export std::string usageLine();
+export std::string helpText();
+export std::string optionsText(const ProgramCommands&amp; commands);
+</code></pre>
+<p>The field comments are the switch-to-field mapping, and the initializers are the sole authority in code for the defaults of Spec_TextFinder.md §5; a default-constructed <code>ProgramCommands</code> equals the result of parsing an empty command line.</p>
+<p><code>ProgramCommands</code> is a copyable value type with no invariants: every field combination the parser can produce is valid. <code>Cpp_TextFinder_Dirnav</code> holds a reference to the instance owned by <code>Cpp_TextFinder_Entry</code> rather than a copy, so that instance must outlive the <code>Cpp_TextFinder_Dirnav</code> it was passed to.</p>
+<p><code>parse</code> returns the resolved commands on success and a usage diagnostic (§6) on failure; it writes nothing. <code>regexText</code> is the <code>/r</code> argument verbatim — compilation happens at <code>Cpp_TextFinder_Dirnav</code> construction, per Spec_Cpp_TextFinder_Entry.md §4 step 7.</p>
+<h3>5. Parsing Rules</h3>
+<p><code>parse</code> scans <code>argv[1]</code> through <code>argv[argc-1]</code> left to right, alternating switch token and argument token. It stops at the first violation and returns that diagnostic; no partial result is produced. It touches no filesystem: root paths are not tested for existence, and extensions are not compared against any file.</p>
+<ol>
+<li><strong>Switch tokens.</strong> A token in switch position is valid only when it is exactly two characters, the first <code>/</code> or <code>-</code>, the second one of the nine letters in Spec_TextFinder.md §5. A token with no introducer is <em>not a switch</em>; any other introducer-led token, including a bare <code>/</code> or <code>-</code>, is an <em>unrecognized switch</em>.</li>
+<li><strong>Arguments.</strong> Each switch consumes the following token verbatim, including when that token begins with <code>/</code> or <code>-</code>, since there are no bare flags. A switch with no following token is <em>missing its argument</em>.</li>
+<li><strong>Conversion.</strong> Boolean switches (<code>/s</code>, <code>/h</code>, <code>/v</code>, <code>/H</code>, <code>/n</code>, <code>/L</code>) accept only <code>true</code> or <code>false</code> under ASCII case folding. <code>/r</code> and <code>/P</code> take the token verbatim, and each rejects an empty argument — <em>an empty root path</em> for <code>/P</code>, <em>an empty expression</em> for <code>/r</code>. <code>/p</code> is normalized per §7.</li>
+<li><strong>Accumulation.</strong> <code>/P</code> clears the default <code>{&quot;.&quot;}</code> on its first occurrence and appends thereafter, preserving argv order. Every other switch overwrites any earlier value, silently discarding it.</li>
+</ol>
+<h3>6. Error Conditions</h3>
+<p>Every violation in §5 is a usage error. <code>parse</code> returns a usage diagnostic in the shape Spec_TextFinder.md §5.2 binds — a reason line, a newline, then <code>usageLine()</code>. <code>Cpp_TextFinder_Entry</code> writes the returned string to stderr unaltered and exits with code <code>1</code> (Spec_Cpp_TextFinder_Entry.md §4 step 1).</p>
+<p>Spec_TextFinder.md §2 leaves the wording of stderr text to each language, and §5.2 supplies reason lines without binding them. This implementation adopts §5.2's six parse-time reason lines verbatim, and that adoption is what fixes them for C++: the table in §5.2 is this library's own wording, and the integration suite compares its expectations against it on that basis rather than against a text the parent binds for anyone. <code>&lt;token&gt;</code> is the offending token and <code>&lt;switch&gt;</code> the switch, each reproduced exactly as typed, preserving the introducer.</p>
+<p>The seventh condition of §5.2, a malformed <code>/r</code>, is detected later: <code>Cpp_TextFinder_Dirnav</code> compiles the expression and lets the failure propagate, and <code>Cpp_TextFinder_Entry</code> composes that diagnostic, drawing its usage line from <code>usageLine()</code> below (§8). Spec_Cpp_TextFinder_Entry.md §6 fixes its reason line, since the binary is what writes it. Neither this library nor <code>Cpp_TextFinder_Dirnav</code> composes it — the one supplies a string, the other raises the failure, and the binary joins them.</p>
+<p>There is no error condition for a duplicated switch or an empty <code>/p</code> list: duplicates resolve by §5 rule 4, and an empty extension list means every file is searched.</p>
+<h3>7. Extension-List Normalization</h3>
+<p>The <code>/p</code> argument arrives as one token; the shell has already removed the quotes. Normalization implements the <code>/p</code> rules of Spec_TextFinder.md §5: split the token on commas, trim each item, strip one leading <code>.</code> if present, trim it a second time, discard empty items, and preserve the order of the survivors. Spec_TextFinder.md §5 fixes which characters are trimmed, naming six of them, so this document chooses none of them. <code>std::isspace</code> in the C locale reports exactly those six and is what the implementation calls, through a cast to <code>unsigned char</code> — passing a negative <code>char</code> to it is undefined, and a path holding a byte above 0x7F produces one.</p>
+<p>The second trim is not redundant; Spec_TextFinder.md §5 gives the reason and the worked example, and this library chooses neither. An item reduced to nothing by either trim is discarded, so the empties test comes last.</p>
+<p>Duplicates are retained — they are harmless to the membership test <code>Cpp_TextFinder_Dirnav</code> performs. Case folding is not applied here; the platform-dependent comparison fixed by Spec_TextFinder.md §5 is performed by <code>Cpp_TextFinder_Dirnav</code> when it matches a file name against the list.</p>
+<h3>8. Help Text and Option Listing</h3>
+<p><code>helpText()</code> returns the text fixed by Spec_TextFinder.md §5.1 with <code>&lt;executable&gt;</code> replaced by <code>Cpp_TextFinder</code>. <code>usageLine()</code> returns its first line — the line that terminates every usage diagnostic (§6), exported so that <code>Cpp_TextFinder_Entry</code> can compose the malformed-regex diagnostic.</p>
+<p><code>optionsText(commands)</code> returns the resolved option set in the form Spec_TextFinder.md §5.3 fixes, reproducing the nine lines §5.3 gives for a bare <code>-v true</code>. It chooses none of that form and must not be read as the place the form is decided.</p>
+<p>One function serves all three cases §5.3 calls for, the text being the same in each and only the caller's next move differing. The listing reflects whatever <code>commands</code> holds, so its <code>/v</code> line reads <code>false</code> in the two cases <code>/v</code> did not itself ask for.</p>
+<p>All three functions end their returned string with a newline; none writes to a stream.</p>
+<h3>9. Build</h3>
+<p>Per <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>:</p>
+<ul>
+<li>CMake library target <code>Cpp_TextFinder_Cmdline</code>.</li>
+<li>Implemented as a C++ module; consumes the standard library via <code>import std;</code>. Depends on neither <code>Cpp_TextFinder_Dirnav</code> nor <code>Cpp_TextFinder_Output</code>.</li>
+</ul>
+<h3>10. Non-Goals</h3>
+<ul>
+<li>The library does not compile the regular expression; it checks only that the argument is non-empty.</li>
+<li>The library does not access the filesystem or verify that a root path exists.</li>
+<li>The library does not support non-ASCII characters in argv (on Windows, system-codepage <code>argv</code> is not decoded to Unicode).</li>
+</ul>
+</div>
+        </details>
+      </indent-blocks>
+
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Page_Tree_Cpp_Cmdline.md</summary>
+<div class="mdview">
+<h2>Page Tree — Spec-Driven C++: Cmdline</h2>
+<p><code>Spec_Driven_Design_Cpp_Cmdline.html</code> cites 9 files. The tree below places each one under <code>Spec_driven_TextFinder/</code>, the highest directory holding a cited file. A directory holding none of them does not appear.</p>
+<pre><code class="language-text">Spec_driven_TextFinder/
+├── Constitution.md
+├── Project_Tree.md
+├── Spec_TextFinder.md
+└── Cpp_Spec_driven_TextFinder/
+    ├── Cpp_TextFinder_Structure.md
+    ├── Cpp_Spec_driven_Cmdline/
+    │   ├── Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md
+    │   ├── Prompts_Spec_Cpp_TextFinder_Cmdline.md
+    │   ├── Spec_Cpp_TextFinder_Cmdline.md
+    │   └── src/
+    │       └── Cpp_TextFinder_Cmdline.ixx
+    └── Cpp_Spec_driven_TextFinder_Entry/
+        └── Spec_Cpp_TextFinder_Entry.md
+</code></pre>
+</div>
+        </details>
+      </indent-blocks>
+
+      <a id="interface"></a>
+      <h3>1. &nbsp;Public Interface</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Cmdline</code> converts <code>argc</code>/<code>argv</code> into a
+        struct that controls <code>Cpp_TextFinder_Dirnav</code>; <code>Cpp_TextFinder_Output</code>
+        takes no configuration from it. It is the single place in the C++
+        implementation where switch letters, argument syntax, and defaults are known, and it
+        performs no traversal, no matching, no file I/O, and no stream writing.
+      </t-b>
+      <t-b>
+        The module interface unit <code>Cpp_TextFinder_Cmdline.ixx</code> exports four functions
+        and one struct, at global scope rather than in a namespace.
+      </t-b>
+<pre><code class="language-cpp">export struct ProgramCommands {
+    std::vector&lt;std::string&gt; rootPaths{"."};          // /P
+    std::vector&lt;std::string&gt; extensions{};            // /p
+    std::string              regexText{"."};          // /r
+    bool                     recurse{true};           // /s
+    bool                     suppressOnNoMatch{true}; // /h
+    bool                     verbose{false};          // /v
+    bool                     help{false};             // /H
+    bool                     lineNumbers{false};      // /n
+    bool                     matchedLine{false};      // /L
+};
+
+export std::expected&lt;ProgramCommands, std::string&gt; parse(int argc, char* argv[]);
+export std::string usageLine();
+export std::string helpText();
+export std::string optionsText(const ProgramCommands&amp; commands);</code></pre>
+      <t-b>
+        Global scope is a requirement rather than a preference. A module name is not a namespace,
+        and an earlier draft of the Entry specification called
+        <code>Cpp_TextFinder_Cmdline::helpText()</code> in three places; the cross-document review
+        listed it under "will not compile" and the qualification came out.
+      </t-b>
+      <t-b>
+        <code>parse</code> returns <code>std::expected</code> because
+        <code>Cpp_TextFinder_Entry</code> needs two things from a failure: the signal, and the text
+        to write. A <code>bool</code> plus an out-parameter would carry the same information and
+        make the caller's error path two statements instead of one.
+      </t-b>
+      <t-b>
+        <code>ProgramCommands</code> is a copyable value type with no invariants: every field
+        combination the parser can produce is valid. <code>Cpp_TextFinder_Dirnav</code> holds a
+        reference to the instance <code>Cpp_TextFinder_Entry</code> owns rather than a copy, so that
+        instance must outlive the <code>Cpp_TextFinder_Dirnav</code> it was passed to - a lifetime
+        rule fixed here and relied on there.
+      </t-b>
+
+      <a id="defaults"></a>
+      <h3>2. &nbsp;Defaults Live in the Initializers</h3>
+      <t-b>
+        The field comments are the switch-to-field mapping, and the initializers are the sole
+        authority in code for the defaults of Spec_TextFinder.md &sect;5. A default-constructed
+        <code>ProgramCommands</code> equals the result of parsing an empty command line, which is
+        what makes step 4 of the Entry startup sequence a one-liner: the bare command line prints
+        the listing of a default-constructed struct.
+      </t-b>
+      <t-b>
+        That single authority was won by deleting two others. A review found the switch table in
+        four places - the project specification's &sect;5, these field comments, a table in the C++
+        specification, and the verbatim help block - and the <code>/P</code> accumulation rule
+        stated five times. The C++ table went; the help block moved to the project specification,
+        where it binds four languages instead of one; and the field comments stayed.
+      </t-b>
+      <t-b>
+        The C++ specification says so in as many words, and the wording is load-bearing: the
+        initializers are the sole authority <em>in code</em>. Spec_TextFinder.md &sect;5 remains the
+        authority overall, and a disagreement between the two is a defect in this file.
+      </t-b>
+      <t-b>
+        The field names are the switch meanings spelled out rather than the switch letters.
+        <code>suppressOnNoMatch</code> for <code>/h</code> is the one worth pausing on: it names
+        what the flag does rather than what it is called, so the gating check in
+        <code>Cpp_TextFinder_Dirnav</code> reads as a sentence.
+      </t-b>
+
+      <a id="parsing"></a>
+      <h3>3. &nbsp;Parsing Rules</h3>
+      <t-b>
+        <code>parse</code> scans <code>argv[1]</code> through <code>argv[argc-1]</code> left to
+        right, alternating switch token and argument token. It stops at the first violation and
+        returns that diagnostic; no partial result is produced. It touches no filesystem: root paths
+        are not tested for existence, and extensions are not compared against any file.
+      </t-b>
+      <t-b>
+        Four rules govern it.
+      </t-b>
+      <t-b>
+        <ol class="tight">
+          <li><strong>Switch tokens.</strong> A token in switch position is valid only when it is
+            exactly two characters, the first <code>/</code> or <code>-</code>, the second one of
+            the nine letters. A token with no introducer is <em>not a switch</em>; any other
+            introducer-led token, including a bare <code>/</code> or <code>-</code>, is an
+            <em>unrecognized switch</em>.</li>
+          <li><strong>Arguments.</strong> Each switch consumes the following token verbatim,
+            including when that token begins with <code>/</code> or <code>-</code>, since there are
+            no bare flags. A switch with no following token is <em>missing its argument</em>.</li>
+          <li><strong>Conversion.</strong> Boolean switches accept only <code>true</code> or
+            <code>false</code> under ASCII case folding. <code>/r</code> and <code>/P</code> take
+            the token verbatim and each rejects an empty argument. <code>/p</code> is
+            normalized.</li>
+          <li><strong>Accumulation.</strong> <code>/P</code> clears the default
+            <code>{"."}</code> on its first occurrence and appends thereafter, preserving argv
+            order. Every other switch overwrites any earlier value, silently discarding it.</li>
+        </ol>
+      </t-b>
+      <t-b>
+        Rule 1 partitions the first two diagnostics of &sect;5.2 rather than leaving them to
+        overlap. Before the partition, <code>/ss</code>, <code>-abc</code>, and a bare
+        <code>/</code> each satisfied both conditions, and two implementations could have reported
+        different reason lines for the same token while both following the specification. The
+        code reads the partition directly: the introducer test comes first and returns
+        <code>not a switch</code>, then the length-and-letter test returns
+        <code>unrecognized switch</code>.
+      </t-b>
+      <t-b>
+        Rule 4's first-occurrence-clears behavior needs one bit of state, <code>sawRootPath</code>,
+        and the code carries it as a local rather than inferring it from the vector's contents.
+        Inferring would work until a user typed <code>-P .</code>, which is indistinguishable from
+        the default by value.
+      </t-b>
+      <t-b>
+        Every violation returns the complete usage diagnostic Spec_TextFinder.md &sect;5.2 fixes -
+        its reason line verbatim, a newline, then <code>usageLine()</code> - so
+        <code>Cpp_TextFinder_Entry</code> writes the returned string to stderr unaltered. Six of
+        the seven rows are the library's. The seventh, a malformed <code>/r</code>, is detected
+        later: <code>Cpp_TextFinder_Dirnav</code> compiles the expression and lets the failure
+        propagate, and the binary composes the diagnostic from the same table. Neither library
+        composes it - the one supplies a string, the other raises the failure, and the binary joins
+        them.
+      </t-b>
+      <t-b>
+        There is no error condition for a duplicated switch or an empty <code>/p</code> list.
+        Duplicates resolve by rule 4, and an empty extension list means every file is searched.
+      </t-b>
+
+      <a id="normalization"></a>
+      <h3>4. &nbsp;Extension-List Normalization</h3>
+      <t-b>
+        The <code>/p</code> argument arrives as one token, the shell having already removed the
+        quotes. Normalization implements the <code>/p</code> rules of Spec_TextFinder.md &sect;5:
+        split on commas, trim each item, strip one leading <code>.</code> if present, discard empty
+        items, and preserve the order of the survivors.
+      </t-b>
+      <t-b>
+        <code>" .cpp , , txt "</code> therefore normalizes to <code>cpp, txt</code>, which is the
+        pair the option listing reports and the build verification checked by hand.
+      </t-b>
+      <t-b>
+        Two choices in that list are stated rather than left to the implementer.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><strong>Whitespace is what <code>std::isspace</code> reports in the C locale.</strong>
+            A review asked what "whitespace" meant and the answer named the function, so the code
+            calls it through a cast to <code>unsigned char</code> - the cast being the part a
+            specification cannot supply and an implementer must not forget.</li>
+          <li><strong>Duplicates are retained.</strong> They are harmless to the membership test
+            <code>Cpp_TextFinder_Dirnav</code> performs. An earlier version deduplicated, and the
+            review found the dedup ran before the dot-strip, so <code>/p ".cpp, cpp"</code> kept
+            both. Moving the dedup after the strip fixed the order; dropping it entirely was
+            simpler and changed no behavior.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        Case folding is not applied here. The platform-dependent comparison Spec_TextFinder.md
+        &sect;5 fixes is performed by <code>Cpp_TextFinder_Dirnav</code> when it matches a file name
+        against the list, because that is where the platform question arises.
+      </t-b>
+
+      <a id="text"></a>
+      <h3>5. &nbsp;Help Text and Option Listing</h3>
+      <t-b>
+        Three functions render text the binary writes, and none of them writes it.
+      </t-b>
+      <t-b>
+        <ul class="tight">
+          <li><code>helpText()</code> returns the text Spec_TextFinder.md &sect;5.1 fixes with
+            <code>&lt;executable&gt;</code> replaced by <code>Cpp_TextFinder</code>. The code holds
+            it as a raw string literal, so the fixture and the source agree by construction.</li>
+          <li><code>usageLine()</code> returns its first line - the line that terminates every
+            usage diagnostic. <code>helpText()</code> is built from it, so the synopsis has one
+            definition.</li>
+          <li><code>optionsText(commands)</code> returns the resolved option set in the form
+            &sect;5.3 fixes.</li>
+        </ul>
+      </t-b>
+      <t-b>
+        One function serves all three cases &sect;5.3 calls for, since the text is the same in each
+        and only the caller's next move differs: <code>/v true</code>, after which traversal
+        follows; the bare command line, after which the process exits 0; and the invalid-regex
+        diagnostic, where the listing precedes that diagnostic whatever <code>/v</code> says and
+        the process then exits 1. The listing reflects whatever <code>commands</code> holds, so its
+        <code>/v</code> line reads <code>false</code> in the latter two unless <code>/v</code> was
+        itself typed.
+      </t-b>
+      <t-b>
+        The C++ specification adds one sentence about <code>optionsText</code> that is worth more
+        than it looks: it chooses none of that form and must not be read as the place the form is
+        decided. A reader who wants to change the listing changes Spec_TextFinder.md &sect;5.3.
+      </t-b>
+      <t-b>
+        <code>usageLine()</code> was dropped from the interface for one turn and restored in the
+        next. Dropping it followed from treating a malformed regex as an ordinary error with a bare
+        reason line; restoring it followed from the decision to hold the seven reason lines to one
+        wording, which put the malformed regex back into the same table as the other six and gave
+        the usage line a real caller in the binary.
+      </t-b>
+      <t-b>
+        That table has since moved into this library's own specification. &sect;2 of the project
+        specification leaves the wording of anything reaching stderr to each language, so
+        Spec_Cpp_TextFinder_Cmdline.md &sect;6 now carries the six reason lines
+        <code>parse</code> produces and owns them; the seventh sits with the binary that writes it.
+        C++ adopts the supplied wording unchanged, so <code>parse</code> returns exactly what it
+        returned before. What &sect;5.2 still binds is the shape this function builds - a reason
+        line, a newline, then <code>usageLine()</code> - along with the destination, the exit code,
+        and what each refusal leaves on stdout.
+      </t-b>
+      <t-b>
+        All three functions end their returned string with a newline, and none writes to a stream.
+        The library opens no stream at all, which is what lets its unit suite check the rendered
+        text as a string rather than by capturing output.
+      </t-b>
+
+      <a id="source"></a>
+      <h3>6. &nbsp;Source</h3>
+      <t-b>
+        <code>Cpp_TextFinder_Cmdline.ixx</code> in full. The section comments cite the C++
+        specification, which cites Spec_TextFinder.md in turn.
+      </t-b>
+      <h5 class="indent">Cpp_TextFinder_Cmdline.ixx</h5>
+<pre><code class="language-cpp">// Cpp_TextFinder_Cmdline.ixx - converts argc/argv into ProgramCommands per Spec_Cpp_TextFinder_Cmdline.md
+
+export module Cpp_TextFinder_Cmdline;
+
+import std;
+
+// §4: the initializers are the sole authority in code for the defaults of Spec_TextFinder.md §5,
+// so a default-constructed ProgramCommands equals the result of parsing an empty command line.
+export struct ProgramCommands {
+    std::vector&lt;std::string&gt; rootPaths{"."};          // /P
+    std::vector&lt;std::string&gt; extensions{};            // /p
+    std::string              regexText{"."};          // /r
+    bool                     recurse{true};           // /s
+    bool                     suppressOnNoMatch{true}; // /h
+    bool                     verbose{false};          // /v
+    bool                     help{false};             // /H
+    bool                     lineNumbers{false};      // /n
+    bool                     matchedLine{false};      // /L
+};
+
+export std::expected&lt;ProgramCommands, std::string&gt; parse(int argc, char* argv[]);
+export std::string usageLine();
+export std::string helpText();
+export std::string optionsText(const ProgramCommands&amp; commands);
+
+namespace {
+
+// §5 rule 1: the nine letters of Spec_TextFinder.md §5, in that table's order.
+constexpr std::string_view switchLetters = "PprshvHnL";
+
+// §7: whitespace is what std::isspace reports in the C locale.
+bool isSpace(char c) { return std::isspace(static_cast&lt;unsigned char&gt;(c)) != 0; }
+
+std::string trim(std::string_view text) {
+    while (!text.empty() &amp;&amp; isSpace(text.front())) text.remove_prefix(1);
+    while (!text.empty() &amp;&amp; isSpace(text.back())) text.remove_suffix(1);
+    return std::string{text};
+}
+
+// §7: split on commas, trim, strip one leading dot, discard empties, keep order and duplicates.
+std::vector&lt;std::string&gt; normalizeExtensions(std::string_view argument) {
+    std::vector&lt;std::string&gt; items;
+    for (std::size_t pos = 0; pos &lt;= argument.size();) {
+        const std::size_t comma = argument.find(',', pos);
+        const std::size_t end = (comma == std::string_view::npos) ? argument.size() : comma;
+
+        std::string item = trim(argument.substr(pos, end - pos));
+        if (!item.empty() &amp;&amp; item.front() == '.') item.erase(0, 1);
+        if (!item.empty()) items.push_back(std::move(item));
+
+        if (comma == std::string_view::npos) break;
+        pos = comma + 1;
+    }
+    return items;
+}
+
+// §5 rule 3: true or false only, under ASCII case folding.
+std::optional&lt;bool&gt; toBool(std::string_view token) {
+    std::string folded;
+    for (char c : token) folded += static_cast&lt;char&gt;(std::tolower(static_cast&lt;unsigned char&gt;(c)));
+    if (folded == "true") return true;
+    if (folded == "false") return false;
+    return std::nullopt;
+}
+
+// §6: a reason line from Spec_TextFinder.md §5.2, a newline, then the usage line.
+std::string diagnostic(std::string_view reason) { return std::string{reason} + "\n" + usageLine(); }
+
+} // namespace
+
+std::string usageLine() {
+    return R"(usage: Cpp_TextFinder [/P path] [/p "ext, ext"] [/r regex] [/s bool] [/h bool] [/v bool] [/H bool] [/n bool] [/L bool])"
+           "\n";
+}
+
+// §8: the text Spec_TextFinder.md §5.1 fixes, with &lt;executable&gt; replaced by Cpp_TextFinder.
+std::string helpText() {
+    return usageLine() + R"HELP(
+  /P  path (.)             root path for traversal; repeat to add more root paths
+  /p  "ext, ext" ()        comma-separated bare extensions to search; empty searches every file
+  /r  regex (.)            regular expression evaluated against each line
+  /s  true|false (true)    recurse into subdirectories
+  /h  true|false (true)    hide files that matched nothing; errors always appear
+  /v  true|false (false)   list the resolved option set before traversal
+  /H  true|false (false)   print this help and exit
+  /n  true|false (false)   add a detail line per match, carrying the line number
+  /L  true|false (false)   add a detail line per match, carrying the line text
+
+A matching file prints its path on one line; /n and /L add indented detail
+lines beneath it. A path is never printed twice. A search ends with a line
+counting the files and directories it reached.
+
+Switch introducers / and - are equivalent. Switch letters are case-sensitive,
+so /h and /H differ. Every switch takes exactly one argument; there are no bare
+flags. Arguments containing whitespace or commas must be quoted.
+
+Run with no switches at all to list the resolved options and exit without
+searching.
+)HELP";
+}
+
+// §8: the form Spec_TextFinder.md §5.3 fixes. This function chooses none of it.
+std::string optionsText(const ProgramCommands&amp; commands) {
+    const auto boolText = [](bool value) { return value ? "true" : "false"; };
+
+    std::string text;
+    for (const std::string&amp; path : commands.rootPaths) text += "/P " + path + "\n";
+
+    text += "/p";
+    for (std::size_t i = 0; i &lt; commands.extensions.size(); ++i) {
+        text += (i == 0) ? " " : ", ";
+        text += commands.extensions[i];
+    }
+    text += "\n";
+
+    text += "/r " + commands.regexText + "\n";
+    text += std::string{"/s "} + boolText(commands.recurse) + "\n";
+    text += std::string{"/h "} + boolText(commands.suppressOnNoMatch) + "\n";
+    text += std::string{"/v "} + boolText(commands.verbose) + "\n";
+    text += std::string{"/H "} + boolText(commands.help) + "\n";
+    text += std::string{"/n "} + boolText(commands.lineNumbers) + "\n";
+    text += std::string{"/L "} + boolText(commands.matchedLine) + "\n";
+    return text;
+}
+
+// §5: scans left to right, alternating switch token and argument token, stopping at the
+// first violation with no partial result. Touches no filesystem.
+std::expected&lt;ProgramCommands, std::string&gt; parse(int argc, char* argv[]) {
+    ProgramCommands commands;
+    bool sawRootPath = false;
+
+    for (int i = 1; i &lt; argc; ++i) {
+        const std::string token = argv[i];
+
+        if (token.empty() || (token.front() != '/' &amp;&amp; token.front() != '-'))
+            return std::unexpected(diagnostic("not a switch: " + token));
+        if (token.size() != 2 || switchLetters.find(token[1]) == std::string_view::npos)
+            return std::unexpected(diagnostic("unrecognized switch: " + token));
+        if (i + 1 &gt;= argc)
+            return std::unexpected(diagnostic("missing argument for switch: " + token));
+
+        const std::string argument = argv[++i];
+
+        const auto asBool = [&amp;](bool&amp; field) -&gt; std::optional&lt;std::string&gt; {
+            const std::optional&lt;bool&gt; value = toBool(argument);
+            if (!value) return diagnostic("invalid boolean for " + token + ": " + argument);
+            field = *value;
+            return std::nullopt;
+        };
+
+        std::optional&lt;std::string&gt; failure;
+        switch (token[1]) {
+        case 'P':
+            if (argument.empty()) {
+                failure = diagnostic("empty root path for switch: " + token);
+                break;
+            }
+            // §5 rule 4: the first /P clears the default, later ones append in argv order.
+            if (!sawRootPath) {
+                commands.rootPaths.clear();
+                sawRootPath = true;
+            }
+            commands.rootPaths.push_back(argument);
+            break;
+        case 'p':
+            commands.extensions = normalizeExtensions(argument);
+            break;
+        case 'r':
+            if (argument.empty()) {
+                failure = diagnostic("empty expression for switch: " + token);
+                break;
+            }
+            commands.regexText = argument;   // verbatim; Cpp_TextFinder_Dirnav compiles it
+            break;
+        case 's': failure = asBool(commands.recurse); break;
+        case 'h': failure = asBool(commands.suppressOnNoMatch); break;
+        case 'v': failure = asBool(commands.verbose); break;
+        case 'H': failure = asBool(commands.help); break;
+        case 'n': failure = asBool(commands.lineNumbers); break;
+        case 'L': failure = asBool(commands.matchedLine); break;
+        }
+
+        if (failure) return std::unexpected(*failure);
+    }
+
+    return commands;
+}</code></pre>
+
+      <a id="records"></a>
+      <h3>7. &nbsp;Prompt Records</h3>
+      <t-b>
+        The two conversations that produced <code>Spec_Cpp_TextFinder_Cmdline.md</code>. The first
+        covers the initial 11-section draft and the four decisions taken where the parent
+        specification was silent; the second covers the 12-item review, the renames that gave the
+        libraries their current names, a complexity analysis of 295 lines of specification around
+        60 lines of parser, the seven cuts that followed, and the turn that made the diagnostics
+        byte-identical.
+      </t-b>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Spec_Cpp_TextFinder_Cmdline.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Spec_Cpp_TextFinder_Cmdline Development</h2>
+<p>This file records the prompts and replies that produced the initial draft of <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a>. The library was named <code>Cpp_Cmdline</code> during these turns; a later turn renamed it to <code>Cpp_TextFinder_Cmdline</code>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Spec_Cpp_TextFinder_Cmdline.md in Cpp_Spec_driven_Cmdline directory. Contents are specifications for the Cmdline library. You may use the project level Spec_TextFinder.md as an example of content and Spec_Cpp_TextFinder_Entry.md as example of structure and style.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Read <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>, <a href="../Constitution.md" target="_blank">Constitution.md</a>, and the two Entry prompts files, then created <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a> with eleven sections following the Entry spec's structure:</p>
+<ol>
+<li><strong>Purpose</strong> — converts <code>argc</code>/<code>argv</code> into a program-command struct; no traversal, matching, file I/O, or stream writing.</li>
+<li><strong>Scope</strong> — covers only the library; switch meanings stay in the parent Spec.</li>
+<li><strong>Responsibilities</strong> — exports the struct and parser, recognizes both introducers, applies the multiple-occurrence rules, normalizes <code>/p</code>, reports errors without writing.</li>
+<li><strong>Public Interface</strong> — <code>ProgramCommands</code> struct with one field per switch, plus <code>parse</code>, <code>helpText</code>, and <code>optionsText</code>.</li>
+<li><strong>Program Commands and Defaults</strong> — switch-to-field mapping table with types, defaults, and accumulation.</li>
+<li><strong>Parsing Algorithm</strong> — eight steps from token classification through the resolved result.</li>
+<li><strong>Error Conditions and Diagnostics</strong> — four exact diagnostic strings; no error for duplicates or empty <code>/p</code> and <code>/r</code>.</li>
+<li><strong>Extension-List Normalization</strong> — split, trim, strip one leading dot, discard empties, dedupe.</li>
+<li><strong>Help Text and Option Listing</strong> — content of <code>/H</code> help and <code>/v</code> option listing.</li>
+<li><strong>Build</strong> — C++23, CMake library target, C++ module, toolchain minimums.</li>
+<li><strong>Non-Goals</strong> — no regex compilation, no filesystem access, no stream writing, no quote removal, no skip-list switch, no non-ASCII argv.</li>
+</ol>
+<p>Flagged four decisions made where the parent specs were silent:</p>
+<ul>
+<li><strong>Help text ownership</strong> — the Entry spec gives the binary <code>/H</code> and <code>/v</code> handling but never says where the text comes from. Placed <code>helpText()</code> and <code>optionsText()</code> in the library, since it owns the switch table, with Entry doing the writing.</li>
+<li><strong>Return type</strong> — <code>std::expected&lt;ProgramCommands, std::string&gt;</code>, because Entry needs both a failure signal and a diagnostic to write.</li>
+<li><strong>Leading dot in <code>/p</code></strong> — parent §5 says extensions are bare but is silent on <code>.cpp</code>; specified stripping one leading dot so both forms work.</li>
+<li><strong>Diagnostic wording</strong> — fixed four message forms in a table rather than leaving the strings to the implementer.</li>
+</ul>
+<p>Also noted that the parent's &quot;files with no extension are not searched&quot; rule is <code>Cpp_Dirnav</code> behavior, referenced but not specified here.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<blockquote>
+<p>add to Responsibilities list: Implement as a module using C++23, and modern idomatic C++ constructs</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added &quot;Is implemented as a C++ module targeting C++23, using modern idiomatic C++ constructs&quot; as the first bullet of Section 3 in <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a>. Noted that it restates what Section 10 says about the module and language level, which is acceptable: Build covers the toolchain, Responsibilities now states the implementation obligation.</p>
+</div>
+        </details>
+      </indent-blocks>
+      <indent-blocks>
+        <details>
+          <summary class="labelStyle darkItem">Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md</summary>
+<div class="mdview">
+<h2>Prompts and Replies — Spec_Cpp_TextFinder_Cmdline Refinement</h2>
+<p>This file records the prompts and replies exchanged while refining <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Spec_Cpp_TextFinder_Cmdline.md</a> after its initial draft. The two turns that created it are recorded in <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Prompts_Spec_Cpp_TextFinder_Cmdline.md</a>. Several turns below also changed <a href="../Spec_TextFinder.md" target="_blank">Spec_TextFinder.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_TextFinder_Entry/Spec_Cpp_TextFinder_Entry.md" target="_blank">Spec_Cpp_TextFinder_Entry.md</a>, <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a>, and <a href="../Project_Tree.md" target="_blank">Project_Tree.md</a>.</p>
+<hr>
+<h3>Turn 1</h3>
+<h4>User</h4>
+<blockquote>
+<p>Are there any ambiguities or other issues with this spec</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Reviewed the spec and listed twelve items in five groups, without editing. Awaited user decisions.</p>
+<p><strong>Switch classification:</strong></p>
+<ol>
+<li>The two &quot;not a switch&quot; and &quot;unrecognized switch&quot; error rows overlap — <code>/ss</code>, <code>-abc</code>, and a bare <code>/</code> satisfy both. Needs a deterministic rule.</li>
+<li>The claim that each error condition maps to a failure mode in parent §4 overreaches; parent §4 names three, and <code>not a switch</code> was a fourth introduced by this spec.</li>
+</ol>
+<p><strong>Cross-document gaps:</strong></p>
+<ol start="3">
+<li>Entry §4 step 1 says the binary writes a <em>usage</em> diagnostic, but <code>parse</code> returns only a one-line reason. Ownership of the usage portion undefined.</li>
+<li><code>/P &quot;&quot;</code> unspecified — usage error, or pass through to <code>cannot open []</code>?</li>
+<li>Entry passes the parsed commands to Dirnav, but nothing says whether Dirnav copies or references.</li>
+</ol>
+<p><strong>Normalization precision:</strong></p>
+<ol start="6">
+<li>Duplicates discarded &quot;after trimming&quot; should be after the dot-strip, or <code>/p &quot;.cpp, cpp&quot;</code> keeps both.</li>
+<li>&quot;Whitespace&quot; undefined.</li>
+<li>The empty <code>/p</code> listing line leaves a trailing space ambiguous.</li>
+</ol>
+<p><strong>Underspecified for code generation:</strong></p>
+<ol start="9">
+<li><code>helpText()</code> content described but not fixed, so two builds differ.</li>
+<li>The interface code block omits <code>export module</code> and names no interface unit.</li>
+<li>Defaults live in three places — parent §5, this spec's §5 table, and the §4 initializers.</li>
+</ol>
+<p><strong>Naming:</strong></p>
+<ol start="12">
+<li>The file is <code>Spec_Cpp_TextFinder_Cmdline.md</code> but the library is <code>Cpp_Cmdline</code>; <code>Cpp_Structure.md</code> links to <code>Spec_Cpp_Output.md</code> as a sibling, resolving to the wrong directory. Parent §2 and §8 link to <code>Cpp_TextFinder/</code> and <code>Constitution_TextFinder.md</code>, neither of which exists.</li>
+</ol>
+<p>Also noted, without listing it, that parent §5 sent <code>/h false</code> announcements to stderr while Entry §7 routed them through the output component — a conflict already tracked in the Entry prompts file.</p>
+<hr>
+<h3>Turn 2</h3>
+<h4>User</h4>
+<p>Provided decisions on all twelve items:</p>
+<blockquote>
+<ol>
+<li>implement</li>
+<li>implement</li>
+<li>I can't find &quot;usage diagnostic&quot; please advise</li>
+<li>Usage error</li>
+<li>Dirnav should reference</li>
+<li>fix</li>
+<li>std::isspace</li>
+<li>use trailing space</li>
+<li>pin verbatim</li>
+<li>fix</li>
+<li>Make contents of 5. a note instead of binding specc</li>
+<li>Change library name to Cpp_TextFinder_Cmdline. Change Cpp_Structure.md to Cpp_TextFinder_Structure.md. Change target names to link form.  Make parent /h false  announcements should be routed to Cpp_TextFinder_Output</li>
+</ol>
+</blockquote>
+<h4>Assistant</h4>
+<p>Answered item 3: &quot;usage diagnostic&quot; does appear — in Spec_TextFinder.md §4 and in Entry §4 steps 1, 4, 6 and §7 — but no document defined its content. Resolved it by adding <code>usageLine()</code> to the library and defining a usage diagnostic as <em>reason line + newline + <code>usageLine()</code></em>, with <code>helpText()</code>'s first line being <code>usageLine()</code> so the synopsis has one definition. <code>parse</code> returns that complete string; Entry writes it unaltered and composes the same form itself for the two failures the library cannot see.</p>
+<p>Applied the remaining eleven decisions:</p>
+<ul>
+<li>Introducer-present versus introducer-absent now partitions the two classification errors (1, 2).</li>
+<li><code>/P &quot;&quot;</code> became a fifth error condition (4).</li>
+<li><code>ProgramCommands</code> declared a copyable value type with no invariants; Dirnav holds a reference and Entry owns the instance for its lifetime (5).</li>
+<li>Dedup moved after the dot-strip (6); whitespace fixed as <code>std::isspace</code> in the C locale (7); the empty <code>/p</code> line keeps its trailing space (8).</li>
+<li><code>usageLine()</code> and <code>helpText()</code> pinned verbatim (9).</li>
+<li>The code block gained <code>export module Cpp_TextFinder_Cmdline;</code> and named <code>Cpp_TextFinder_Cmdline.ixx</code> (10).</li>
+<li>Section 5 marked non-binding, with the §4 initializers as sole authority (11).</li>
+</ul>
+<p>For item 12, renamed <code>Cpp_Structure.md</code> to <a href="../Cpp_Spec_driven_TextFinder/Cpp_TextFinder_Structure.md" target="_blank">Cpp_TextFinder_Structure.md</a> with <code>git mv</code>; renamed the three libraries and their CMake targets to <code>Cpp_TextFinder_Cmdline</code>, <code>Cpp_TextFinder_Dirnav</code>, and <code>Cpp_TextFinder_Output</code>; repointed the structure doc's component links into the component subfolders; repaired the parent §2 and §8 links. Read &quot;change target names to link form&quot; as both the <code>Cpp_TextFinder_*</code> naming and the link repair. Prompts records kept their original prose, with only link targets repointed.</p>
+<p>Flagged two judgment calls: the parent's <code>/h</code> routing change was phrased language-neutrally, naming <code>Cpp_TextFinder_Output</code> only as the C++ binding, because the parent governs four languages; and <code>Prompts_Cpp_Structure.md</code> and <code>Prompts_Fix_Cpp_Structure.md</code> were left unrenamed since only one file had been named.</p>
+<hr>
+<h3>Turn 3</h3>
+<h4>User</h4>
+<blockquote>
+<p>The combination of Spec_TextFinder.md and Spec_Cpp_TextFinder_Cmdline.md see quite complex for the relatively simple parser.  Thinking carefully analyze these files to see if they can be simplified, perhaps by removing some of the spec details from the parent spec.  Do not make any changes without my authorization.</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Analyzed both — 295 lines of specification around roughly 60 lines of parser — and reported without editing.</p>
+<p>Two findings beyond bulk:</p>
+<ul>
+<li>The <code>/p</code> dot-strip and empty-item rules change which files get searched, so parent §6 Consistency makes them binding on all four implementations, yet they lived only in the C++ spec.</li>
+<li>The previous turn's <code>/h</code> edit had put <code>Cpp_TextFinder_Output</code> into a language-neutral parent table.</li>
+</ul>
+<p>Measured the duplication: the switch table existed four times (parent §5, the struct's field comments, this spec's §5 table, the verbatim help block); the <code>/P</code> accumulation rule was stated five times; the syntax rules twice.</p>
+<p>Proposed seven cuts with line estimates — drop the verbatim help block, delete the §5 table, collapse the five-row error table, replace the eight procedural steps with four declarative rules, trim §3 and §11, drop dedup, and remove the parent's duplicate <code>/P</code> statements — projecting 295 lines down to about 213. Noted that pinning help text in the C++ spec looks like cross-language determinism but binds only C++, so the alternative to dropping it is moving it to the parent. Separately proposed dropping the <code>usageLine()</code> export by treating the malformed regex and output-construction failures as ordinary errors rather than usage diagnostics.</p>
+<hr>
+<h3>Turn 4</h3>
+<h4>User</h4>
+<blockquote>
+<p>implement all changes. move block to parent instead of dropping</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Applied all seven cuts, both findings, and the <code>usageLine()</code> simplification.</p>
+<ul>
+<li>Parent gained <a href="../Spec_TextFinder.md" target="_blank">§5.1 Help Text</a> holding the verbatim block, parameterized on <code>&lt;executable&gt;</code> so it binds every implementation. The <code>/p</code> row absorbed the trim, dot-strip, and empty-item rules; the <code>/h</code> row lost the C++ type name; the duplicate <code>/P</code> statements in §3.2 and §4 were removed, the quoting paragraph compressed, and §4's restatement of &quot;every switch has a default&quot; dropped.</li>
+<li>This spec lost its §5 table — the struct's field comments carry the mapping and its initializers the defaults. The eight-step algorithm became four declarative rules, the five-row error table became one paragraph, normalization became two sentences with dedup dropped, and §3 and §11 were cut to four bullets each. Sections renumbered 1–10.</li>
+<li>Entry dropped <code>usageLine()</code> from the interface: a parse failure wrote the diagnostic the library had composed, while the malformed regex and output-construction failures wrote plain reason lines.</li>
+</ul>
+<p>Result: 295 lines to 245, with the switch table down from four copies to two. Noted that diagnostic wording was now deliberately unfixed, and that making it byte-identical would mean moving it to the parent alongside §5.1.</p>
+<hr>
+<h3>Turn 5</h3>
+<h4>User</h4>
+<blockquote>
+<p>yes, make them byte-identical</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Added <a href="../Spec_TextFinder.md" target="_blank">§5.2 Usage Diagnostics</a> to the parent: a six-row table of exact reason lines, with the format fixed as reason line + newline + the §5.1 usage line. Parent §3.4 and §4 now point at it instead of re-enumerating conditions.</p>
+<p>This forced a reversal of the previous turn's simplification for one case. Once the reason lines are byte-fixed cross-language, <code>invalid regex for switch: /r</code> belongs in the same table as the other five — it complains about what the user typed — so a malformed regex became a full usage diagnostic again and <code>usageLine()</code> was re-exported, with a real caller in Entry §4 step 6. Regex compilation happens in Dirnav rather than the library, so §6 records that the library owns rows 1–5 and Entry composes row 6 from the same table.</p>
+<p><code>cannot initialize output</code> stayed out of the table and remains a bare line: it reports a runtime failure, not a bad command line. Its wording is fixed in the Entry spec, which binds C++ only.</p>
+<p>Totals: parent 143 to 158 lines, this spec unchanged at 103, Entry 72.</p>
+<hr>
+<h3>Turn 6</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Spec_Cpp_TextFinder_Cmdline.md containing the first two prompts in today's conversation</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Prompts_Spec_Cpp_TextFinder_Cmdline.md</a> covering the two turns that produced the initial draft, and added it to <a href="../Project_Tree.md" target="_blank">Project_Tree.md</a>. Noted that the library was named <code>Cpp_Cmdline</code> during those turns, and that the section list recorded there describes the spec as it stood at that point — several parts have since changed.</p>
+<hr>
+<h3>Turn 7</h3>
+<h4>User</h4>
+<blockquote>
+<p>create Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md containing the remaining prompts and replies</p>
+</blockquote>
+<h4>Assistant</h4>
+<p>Created this file, <a href="../Cpp_Spec_driven_TextFinder/Cpp_Spec_driven_Cmdline/Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md" target="_blank">Prompts_Fix_Spec_Cpp_TextFinder_Cmdline.md</a>, documenting the twelve-item review, the decisions applied, the renames, the complexity analysis, the seven cuts, and the byte-identical diagnostics. User prompts are quoted verbatim. Assistant replies are summarized from the actual responses; tool calls are noted as effects rather than transcribed.</p>
+</div>
+        </details>
+      </indent-blocks>
+
+    </div>
+    <spacer-25></spacer-25>
+  </content-block>
+  <div style="height:15rem;"></div>
+
+  <a id="bottom"></a>
+  <div id="bottomMenu">
+    <div id="keys" class="hidden"></div>
+    <div id="sections" class="hidden">
+      <div class="darkItem listheader" onclick="toggleSections()">Sections</div>
+      <div class="menuBody">
+        <a href="#top">top</a>
+        <menu-elem class="secElem"><a href="#interface">interface</a></menu-elem>
+        <menu-elem class="secElem"><a href="#defaults">defaults</a></menu-elem>
+        <menu-elem class="secElem"><a href="#parsing">parsing rules</a></menu-elem>
+        <menu-elem class="secElem"><a href="#normalization">normalization</a></menu-elem>
+        <menu-elem class="secElem"><a href="#text">help and listing</a></menu-elem>
+        <menu-elem class="secElem"><a href="#source">source</a></menu-elem>
+        <menu-elem class="secElem"><a href="#records">records</a></menu-elem>
+        <a href="#bottom">bottom</a>
+      </div>
+    </div>
+    <div id="pages" class="hidden"></div>
+    <div id="url" class="hidden">url</div>
+    <div id="goto" class="hidden">url</div>
+  </div>
+  <script src="../js/SpecDrivenCppPages.js"></script>
+  <script>buildPages()</script>
+  <script>createSiteNavMenu('goto')</script>
+  <script src="../js/link-nav.js" defer></script>
+  <script>
+    setCookie('#pages', 3, 10);
+  </script>
+  <script>
+    /* arrows at the top right of each pre block, to reach the right-hand content
+       without hunting for the scrollbar at the bottom of the block. They precede
+       the pre and are sticky, so they stay in view while the block scrolls past.
+       A block whose content fits needs no arrows, so they stay hidden until it
+       overflows, and are rechecked whenever its width changes. */
+    document.querySelectorAll('#github pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'preScrollWrap';
+      pre.before(wrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'preScroll';
+      arrows.innerHTML = '<button type="button" title="move text left">&#9664;</button>' +
+                         '<button type="button" title="move text right">&#9654;</button>';
+      wrap.append(arrows);
+      wrap.append(pre);
+
+      /* the 1px allowance keeps subpixel rounding from showing arrows that cannot move */
+      const showArrows = () => {
+        arrows.style.display = pre.scrollWidth - pre.clientWidth > 1 ? '' : 'none';
+      };
+      showArrows();
+      /* the splitter resizes the panel and prism rewrites the content, so one
+         measurement at load is not enough */
+      new ResizeObserver(showArrows).observe(pre);
+      window.addEventListener('resize', showArrows);
+
+      const pan = (dir, smooth) => pre.scrollBy({
+        left: dir * pre.clientWidth * 0.2, behavior: smooth ? 'smooth' : 'auto' });
+
+      /* a click shifts once; holding the button repeats the shift */
+      const hold = (button, dir) => {
+        let delay, repeat, repeated = false;
+        const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+        button.addEventListener('pointerdown', () => {
+          repeated = false;
+          delay = setTimeout(() => {
+            repeated = true;
+            repeat = setInterval(() => pan(dir, false), 200);
+          }, 400);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(name =>
+          button.addEventListener(name, stop));
+        button.addEventListener('click', () => {
+          if (repeated) { repeated = false; return; }   /* the hold already moved it */
+          pan(dir, true);
+        });
+      };
+      hold(arrows.children[0], 1);
+      hold(arrows.children[1], -1);
+    });
+  </script>
+</body>
+</html>
