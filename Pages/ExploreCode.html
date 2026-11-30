@@ -3,15 +3,49 @@
 <head>
   <meta charset="utf-8" />
   <title>Spec_driven_TextFinder</title>
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/ThemeCode.css" />
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; }
-    iframe { display: block; width: 100%; height: 100%; border: none; }
+    html, body { height: 100%; overflow: hidden; }
+    iframe { display: block; width: 100%; height: calc(100% - var(--bottommenuh)); border: none; }
+    #bottomMenu {
+      position: fixed; left: 0; bottom: 0;
+      width: 100%; height: var(--bottommenuh);
+      display: flex; justify-content: flex-end;
+      padding: 0 1rem;
+      background: #ccc;
+      border: 1px solid var(--dark);
+    }
+    #filename {
+      width: max-content;
+      align-self: center;
+      margin: 0 1rem;
+      font-family: Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.90rem;
+      white-space: nowrap;
+    }
+    .bottomMenuButton {
+      width: 5em;
+      margin: 0 0.05em;
+      padding: 0.25em 0.5em;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <iframe id="page" title="Spec_driven_TextFinder documentation"></iframe>
+  <div id="bottomMenu">
+    <div id="filename"></div>
+    <button class="bottomMenuButton" data-key="sections">Sections</button>
+    <button class="bottomMenuButton" data-key="pages">Pages</button>
+    <button class="bottomMenuButton" data-key="prev">Prev</button>
+    <button class="bottomMenuButton" data-key="next">Next</button>
+  </div>
   <script>
-    /* holds one page full-window; a page opened on its own redirects here */
+    /* holds one page above a button row; a page opened on its own redirects here */
     const START = 'Spec_Driven_Design_Introduction.html';
     const PAGE = /^[\w.-]+\.html$/;
     const frame = document.getElementById('page');
@@ -19,10 +53,17 @@
     const name = src ? new URL(src, location.href).pathname.split('/').pop() : START;
     frame.src = PAGE.test(name) && name !== 'ExploreCode.html' ? name : START;
     frame.addEventListener('load', () => frame.focus());
-    /* each page posts its file name on load; keep the address on the page shown */
+    /* buttons send the same { key, value } messages the original explorer sends; focus returns to the page so its keys keep working */
+    document.querySelectorAll('#bottomMenu button').forEach(b =>
+      b.addEventListener('click', () => {
+        frame.contentWindow.postMessage({ key: b.dataset.key, value: null }, '*');
+        frame.focus();
+      }));
+    /* each page posts its file name on load; show it and keep the address on the page shown */
     window.addEventListener('message', e => {
       if (typeof e.data === 'string' && PAGE.test(e.data)) {
         document.title = e.data;
+        document.getElementById('filename').textContent = e.data;
         history.replaceState(null, '', '?src=' + e.data);
       }
     });
