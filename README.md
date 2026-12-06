@@ -150,6 +150,9 @@ Each directory carries the same three runners as the C++ one: `run_unit_tests.ba
 
 `Pages/` holds the pages that document this project, built to [Page_Structure.md](Page_Structure.md). They form seven threads, each a sequence of pages read in order: Process, Behavior, one thread for each language - C++, Rust, C#, and Python - and References. Most pages carry the full text of the prompt records behind the documents they discuss, in collapsed blocks at the end.
 
+<a target="_blank" href="/Pages/Spec_Driven_Design_Introduction.html">
+Spec_Driven_Design_Process_Introduction.html</a><br><br>
+
 The pages keep their menu state in cookies, and a browser may keep no cookies for a file opened from disk, so serve the pages rather than opening them directly. From the repository root, with Python 3 installed:
 
 ```
