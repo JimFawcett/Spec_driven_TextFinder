@@ -2,6 +2,18 @@
 
 TextFinder is a command-line utility that walks a directory tree, evaluates a regular expression against the lines of each file it selects, and writes every match to stdout.
 
+## Purpose
+
+Its functionality is similar to a subset of grep's with simpler command line interface. 
+The default values for command line arguments are chosen to easily generate common activities with a brief command line.
+
+I built it for three reasons:
+- I needed it for my own software development activities
+- It demonstrates the benefits of Spec Driven Design
+- To compare implementations in four common programming languages, e.g., Rust, C++, C#, and Python
+
+## Spec Driven Design
+
 This project builds TextFinder from its specifications. Every line of code derives from a `Spec*.md` or `*Structure.md` document in this tree, and a change to the code starts as a change to one of those documents. The specifications are not a description written after the fact - they are the input the code is built from.
 
 Four implementations are complete - C++, Rust, C#, and Python - each refining [Spec_TextFinder.md](Spec_TextFinder.md) without redefining it.
