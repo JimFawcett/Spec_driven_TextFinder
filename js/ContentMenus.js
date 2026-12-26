@@ -116,6 +116,8 @@ function toggleSections() {
     setCookie('sections', 'false', 1);
   } else {
     setCookie('sections', 'true', 1);
+    hideButton('pages');   // the two lists overlap, so only one shows at a time
+    setCookie('pages', 'false', 1);
   }
 }
 /*---------------------------------------------------------
@@ -237,11 +239,12 @@ function align(ida, idp) {
 */
 function setPersistantElements() {
   setElements('sections');
-  /* a page in no thread builds no page list, and an empty #pages shows
-     as a bare border, so it stays hidden whatever the cookie says */
+  /* a page in a thread always opens showing its page list, which closes any
+     sections list carried over; a page in no thread builds no list, and an
+     empty #pages shows as a bare border, so it stays hidden */
   const pgs = document.getElementById('pages');
   if(isDefined(pgs) && pgs.children.length > 0) {
-    setElements('pages');
+    showElement('pages');
   }
   // setElements('compare');
   setElements('blogs');
