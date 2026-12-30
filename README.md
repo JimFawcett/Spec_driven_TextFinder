@@ -2,6 +2,8 @@
 
 TextFinder is a command-line utility that walks a directory tree, evaluates a regular expression against the lines of each file it selects, and writes every match to stdout.
 
+For an introduction to the process that built it, see the slide deck: [Spec-Driven Design (PDF)](https://jimfawcett.github.io/Spec_driven_TextFinder/Spec_Driven_Design.pdf).
+
 ## Purpose
 
 Its functionality is similar to a subset of grep's with simpler command line interface. 
